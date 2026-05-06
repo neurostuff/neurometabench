@@ -296,11 +296,25 @@ def _build_annotation(
     if unknown_in_ann:
         raise ValueError(f"Annotation rows reference unknown study IDs: {unknown_in_ann}")
 
+    # Rewrite study IDs to PMID values while preserving annotation joins on original IDs.
+    study_id_to_pmid: Dict[str, str] = {}
+    seen_pmids: Dict[str, str] = {}
+    for sid in study_to_analysis_ids:
+        pmid = pmids_by_study.get(sid, "")
+        if pmid == "":
+            raise ValueError(f"Missing PMID value for study ID: {sid!r}")
+        if pmid in seen_pmids:
+            raise ValueError(
+                f"Duplicate PMID value {pmid!r} for study IDs {seen_pmids[pmid]!r} and {sid!r}"
+            )
+        seen_pmids[pmid] = sid
+        study_id_to_pmid[sid] = pmid
+
     notes: List[Dict[str, Any]] = []
     for study in studyset["studies"]:
         sid = study["id"]
         note_values = note_by_study[sid]
-        pmids = pmids_by_study.get(sid, "")
+        pmids = study_id_to_pmid[sid]
         for analysis_id in study_to_analysis_ids[sid]:
             notes.append(
                 {
@@ -309,9 +323,12 @@ def _build_annotation(
                     "annotation": ANNOTATION_ID,
                 }
             )
-            # Keep pmids on study metadata to preserve source context.
-            if pmids:
-                study["metadata"]["pmids"] = pmids
+
+        # Keep pmids on study metadata and also make it the study id.
+        study["metadata"]["pmids"] = pmids
+        study["id"] = pmids
+        for analysis in study.get("analyses", []):
+            analysis["study_id"] = pmids
 
     annotation = {
         "id": ANNOTATION_ID,

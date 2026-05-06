@@ -4,7 +4,7 @@
   "description": "Merged from Tahmasian dementia spreadsheet pair.",
   "studies": [
     {
-      "id": "Lee_2014_Seeley_2008_Mandelli_2016_Agosta_2009_Chiong_2013",
+      "id": "25273996, 18268196, 26673947, 19164761, 23576128",
       "name": "Lee_2014_Seeley_2008_Mandelli_2016_Agosta_2009_Chiong_2013",
       "authors": "",
       "publication": "",
@@ -1430,12 +1430,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Lee_2014_Seeley_2008_Mandelli_2016_Agosta_2009_Chiong_2013"
+          "study_id": "25273996, 18268196, 26673947, 19164761, 23576128"
         }
       ]
     },
     {
-      "id": "Lagarde_2013_Lagarde_2016",
+      "id": "24278277, 25518957",
       "name": "Lagarde_2013_Lagarde_2016",
       "authors": "",
       "publication": "",
@@ -1589,12 +1589,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Lagarde_2013_Lagarde_2016"
+          "study_id": "24278277, 25518957"
         }
       ]
     },
     {
-      "id": "Kumfor_2018a_Kamminga_2015_Kumfor_2014_Kumfor_2015_Kumfor_2018b_Kumfor_2017_Hutchings_2015_kumfor_2013_Ahmed_2016_Devenney_2015_Ahmed_2019_Donnelly_2019_Kumfor_2018c_Wei_2019_Wilson_2019_Irish_2013a_Irish_2014a_Irish_2016_Dermody_2016_Hornberger_2011_Chen_2018a_Kumfor_2013_Chen_2018b_Irish_2013b_Irish_2014b_OCallaghan_2019_Tu_2015",
+      "id": "29394332, 25511791, 25009480, 25797589, 29704671, 28662418, 26401935, 25009480, 26810632, 26501846, 31461580, 31497638, 28662418, 31873787, 31887311, 23582296, 25396740, 27252632, 26682697, 27258418, 21785117, 30014499, 25009480, 23670951, 24523434, 30718430, 25913063",
       "name": "Kumfor_2018a_Kamminga_2015_Kumfor_2014_Kumfor_2015_Kumfor_2018b_Kumfor_2017_Hutchings_2015_kumfor_2013_Ahmed_2016_Devenney_2015_Ahmed_2019_Donnelly_2019_Kumfor_2018c_Wei_2019_Wilson_2019_Irish_2013a_Irish_2014a_Irish_2016_Dermody_2016_Hornberger_2011_Chen_2018a_Kumfor_2013_Chen_2018b_Irish_2013b_Irish_2014b_OCallaghan_2019_Tu_2015",
       "authors": "",
       "publication": "",
@@ -6692,12 +6692,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Kumfor_2018a_Kamminga_2015_Kumfor_2014_Kumfor_2015_Kumfor_2018b_Kumfor_2017_Hutchings_2015_kumfor_2013_Ahmed_2016_Devenney_2015_Ahmed_2019_Donnelly_2019_Kumfor_2018c_Wei_2019_Wilson_2019_Irish_2013a_Irish_2014a_Irish_2016_Dermody_2016_Hornberger_2011_Chen_2018a_Kumfor_2013_Chen_2018b_Irish_2013b_Irish_2014b_OCallaghan_2019_Tu_2015"
+          "study_id": "29394332, 25511791, 25009480, 25797589, 29704671, 28662418, 26401935, 25009480, 26810632, 26501846, 31461580, 31497638, 28662418, 31873787, 31887311, 23582296, 25396740, 27252632, 26682697, 27258418, 21785117, 30014499, 25009480, 23670951, 24523434, 30718430, 25913063"
         }
       ]
     },
     {
-      "id": "Baez_2017a_Baez_2016a_Baez_2017b_Baez_2016b",
+      "id": "28219620, 26707083, 26707083",
       "name": "Baez_2017a_Baez_2016a_Baez_2017b_Baez_2016b",
       "authors": "",
       "publication": "",
@@ -7123,12 +7123,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Baez_2017a_Baez_2016a_Baez_2017b_Baez_2016b"
+          "study_id": "28219620, 26707083, 26707083"
         }
       ]
     },
     {
-      "id": "Cousins_2016_McMillan_2013_Grossman_2004_Morgan_2011_Libon_2009_Nevler_2017_Massimo_2012_Ash_2016_Healy_2015",
+      "id": "26944874, 23565102, 14761903, 21930136, 19687454, 28724588, 27301638, 22952324",
       "name": "Cousins_2016_McMillan_2013_Grossman_2004_Morgan_2011_Libon_2009_Nevler_2017_Massimo_2012_Ash_2016_Healy_2015",
       "authors": "",
       "publication": "",
@@ -7666,12 +7666,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Cousins_2016_McMillan_2013_Grossman_2004_Morgan_2011_Libon_2009_Nevler_2017_Massimo_2012_Ash_2016_Healy_2015"
+          "study_id": "26944874, 23565102, 14761903, 21930136, 19687454, 28724588, 27301638, 22952324"
         }
       ]
     },
     {
-      "id": "Kanda_2008",
+      "id": "18661129",
       "name": "Kanda_2008",
       "authors": "",
       "publication": "",
@@ -7889,12 +7889,12 @@
             "modality": "VBM_PET",
             "space": "MNI"
           },
-          "study_id": "Kanda_2008"
+          "study_id": "18661129"
         }
       ]
     },
     {
-      "id": "Franceschi_2005",
+      "id": "15668960",
       "name": "Franceschi_2005",
       "authors": "",
       "publication": "",
@@ -8416,7 +8416,7 @@
             "modality": "PET",
             "space": "MNI"
           },
-          "study_id": "Franceschi_2005"
+          "study_id": "15668960"
         },
         {
           "id": "Franceschi_2005_2",
@@ -8804,12 +8804,12 @@
             "modality": "PET",
             "space": "MNI"
           },
-          "study_id": "Franceschi_2005"
+          "study_id": "15668960"
         }
       ]
     },
     {
-      "id": "Salmon_2003",
+      "id": "14527604",
       "name": "Salmon_2003",
       "authors": "",
       "publication": "",
@@ -8899,12 +8899,12 @@
             "modality": "PET",
             "space": "MNI"
           },
-          "study_id": "Salmon_2003"
+          "study_id": "14527604"
         }
       ]
     },
     {
-      "id": "Tuovinen_2017_Rytty_2013",
+      "id": "28119587, 23986673",
       "name": "Tuovinen_2017_Rytty_2013",
       "authors": "",
       "publication": "",
@@ -9202,12 +9202,12 @@
             "modality": "VBM_rsfMRI",
             "space": "MNI"
           },
-          "study_id": "Tuovinen_2017_Rytty_2013"
+          "study_id": "28119587, 23986673"
         }
       ]
     },
     {
-      "id": "Melloni_2016",
+      "id": "27679483",
       "name": "Melloni_2016",
       "authors": "",
       "publication": "",
@@ -9281,12 +9281,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Melloni_2016"
+          "study_id": "27679483"
         }
       ]
     },
     {
-      "id": "Fernandez_2017_Matias_2018",
+      "id": "29748771, 28304289",
       "name": "Fernandez_2017_Matias_2018",
       "authors": "",
       "publication": "",
@@ -9712,12 +9712,12 @@
             "modality": "PET",
             "space": "MNI"
           },
-          "study_id": "Fernandez_2017_Matias_2018"
+          "study_id": "29748771, 28304289"
         }
       ]
     },
     {
-      "id": "Hafkemeijer_2016",
+      "id": "26660857",
       "name": "Hafkemeijer_2016",
       "authors": "",
       "publication": "",
@@ -9767,12 +9767,12 @@
             "modality": "VBM_rsfMRI",
             "space": "MNI"
           },
-          "study_id": "Hafkemeijer_2016"
+          "study_id": "26660857"
         }
       ]
     },
     {
-      "id": "Farb_2013",
+      "id": "23092697",
       "name": "Farb_2013",
       "authors": "",
       "publication": "",
@@ -9902,12 +9902,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Farb_2013"
+          "study_id": "23092697"
         }
       ]
     },
     {
-      "id": "Bertoux_2018",
+      "id": "29614645",
       "name": "Bertoux_2018",
       "authors": "",
       "publication": "",
@@ -9957,12 +9957,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Bertoux_2018"
+          "study_id": "29614645"
         }
       ]
     },
     {
-      "id": "Santamaria-Garcia_2016",
+      "id": "27567867",
       "name": "Santamaria-Garcia_2016",
       "authors": "",
       "publication": "",
@@ -10132,7 +10132,7 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Santamaria-Garcia_2016"
+          "study_id": "27567867"
         },
         {
           "id": "Santamaria-Garcia_2016_2",
@@ -10288,12 +10288,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Santamaria-Garcia_2016"
+          "study_id": "27567867"
         }
       ]
     },
     {
-      "id": "Boccardi_2005",
+      "id": "15585344",
       "name": "Boccardi_2005",
       "authors": "",
       "publication": "",
@@ -10471,12 +10471,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Boccardi_2005"
+          "study_id": "15585344"
         }
       ]
     },
     {
-      "id": "Devencchio_2018",
+      "id": "30545239",
       "name": "Devencchio_2018",
       "authors": "",
       "publication": "",
@@ -10678,12 +10678,12 @@
             "modality": "VBM_PET",
             "space": "MNI"
           },
-          "study_id": "Devencchio_2018"
+          "study_id": "30545239"
         }
       ]
     },
     {
-      "id": "Jeong _2005a",
+      "id": "15695781",
       "name": "Jeong _2005a",
       "authors": "",
       "publication": "",
@@ -10845,12 +10845,12 @@
             "modality": "PET",
             "space": "MNI"
           },
-          "study_id": "Jeong _2005a"
+          "study_id": "15695781"
         }
       ]
     },
     {
-      "id": "Diehl_2004_Laws_2007_Perneczhy _2007_Grimmer_2004",
+      "id": "15212830, 17898350, 17219132, 15084791",
       "name": "Diehl_2004_Laws_2007_Perneczhy _2007_Grimmer_2004",
       "authors": "",
       "publication": "",
@@ -10980,12 +10980,12 @@
             "modality": "PET",
             "space": "TAL"
           },
-          "study_id": "Diehl_2004_Laws_2007_Perneczhy _2007_Grimmer_2004"
+          "study_id": "15212830, 17898350, 17219132, 15084791"
         }
       ]
     },
     {
-      "id": "Peters_2006",
+      "id": "16534207",
       "name": "Peters_2006",
       "authors": "",
       "publication": "",
@@ -11075,12 +11075,12 @@
             "modality": "PET",
             "space": "MNI"
           },
-          "study_id": "Peters_2006"
+          "study_id": "16534207"
         }
       ]
     },
     {
-      "id": "Raczka_2010",
+      "id": "20493673",
       "name": "Raczka_2010",
       "authors": "",
       "publication": "",
@@ -11170,12 +11170,12 @@
             "modality": "PET",
             "space": "MNI"
           },
-          "study_id": "Raczka_2010"
+          "study_id": "20493673"
         }
       ]
     },
     {
-      "id": "Sheelakumari_2019",
+      "id": "31273672",
       "name": "Sheelakumari_2019",
       "authors": "",
       "publication": "",
@@ -11473,12 +11473,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Sheelakumari_2019"
+          "study_id": "31273672"
         }
       ]
     },
     {
-      "id": "Caminiti_2015",
+      "id": "26594631",
       "name": "Caminiti_2015",
       "authors": "",
       "publication": "",
@@ -11512,12 +11512,12 @@
             "modality": "rsfMRI",
             "space": "MNI"
           },
-          "study_id": "Caminiti_2015"
+          "study_id": "26594631"
         }
       ]
     },
     {
-      "id": "Verfaillie_2015",
+      "id": "25899416",
       "name": "Verfaillie_2015",
       "authors": "",
       "publication": "",
@@ -11599,12 +11599,12 @@
             "modality": "PET",
             "space": "MNI"
           },
-          "study_id": "Verfaillie_2015"
+          "study_id": "25899416"
         }
       ]
     },
     {
-      "id": "Meyer _2017",
+      "id": "28348957",
       "name": "Meyer _2017",
       "authors": "",
       "publication": "",
@@ -11646,12 +11646,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Meyer _2017"
+          "study_id": "28348957"
         }
       ]
     },
     {
-      "id": "Garci-Cordero_2015",
+      "id": "26185182",
       "name": "Garci-Cordero_2015",
       "authors": "",
       "publication": "",
@@ -11813,12 +11813,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Garci-Cordero_2015"
+          "study_id": "26185182"
         }
       ]
     },
     {
-      "id": "Kipps_2009",
+      "id": "19126572",
       "name": "Kipps_2009",
       "authors": "",
       "publication": "",
@@ -11916,12 +11916,12 @@
             "modality": "VBM",
             "space": "MNI"
           },
-          "study_id": "Kipps_2009"
+          "study_id": "19126572"
         }
       ]
     },
     {
-      "id": "Morbelli_2016",
+      "id": "26928581",
       "name": "Morbelli_2016",
       "authors": "",
       "publication": "",
@@ -12179,12 +12179,12 @@
             "modality": "VBM_PET",
             "space": "TAL"
           },
-          "study_id": "Morbelli_2016"
+          "study_id": "26928581"
         }
       ]
     },
     {
-      "id": "Agustus_2015",
+      "id": "25773639",
       "name": "Agustus_2015",
       "authors": "",
       "publication": "",
@@ -12218,7 +12218,7 @@
             "modality": "tfMRI",
             "space": "MNI"
           },
-          "study_id": "Agustus_2015"
+          "study_id": "25773639"
         }
       ]
     }
