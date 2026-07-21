@@ -23,9 +23,9 @@ nimads_study_id,nimads_name,match_status,matched_pmid,matched_author,matched_yea
 "(29)Paulus, 2003","(29)Paulus, 2003",manual_override,12655327,Paulus,2003,Schizophrenia subjects show intact success-related neural activation but impaired uncertainty processing during decision-making.,1,3
 "(7)Kayser,2010a","(7)Kayser,2010a",manual_override,20032247,Kayser,2010,The functional anatomy of a perceptual decision in the human brain.,1,2
 (8)Kayser 2010b,(8)Kayser 2010b,manual_override,21106817,Kayser,2010,Neural representations of relevant and irrelevant features in perceptual decision making.,1,2
-"(27)Paulus, 2002a","(27)Paulus, 2002a",manual_override,11751032,Paulus,2002,Behavioral and functional neuroimaging evidence for prefrontal dysfunction in methamphetamine-dependent subjects.,1,3
-"(28)Paulus, 2002b","(28)Paulus, 2002b",manual_override,11906224,Paulus,2002,Error rate and outcome predictability affect neural activation in prefrontal cortex and anterior cingulate during decision-making.,1,3
-"(36)Paulus, 2002c","(36)Paulus, 2002c",manual_override,12062884,Paulus,2002,Parietal dysfunction is associated with increased outcome-related decision-making in schizophrenia patients.,1,3
+"(27)Paulus, 2002a","(27)Paulus, 2002a",manual_override,11906224,Paulus,2002,,1,3
+"(28)Paulus, 2002b","(28)Paulus, 2002b",manual_override,12062884,Paulus,2002,Error rate and outcome predictability affect neural activation in prefrontal cortex and anterior cingulate during decision-making.,1,3
+"(36)Paulus, 2002c","(36)Paulus, 2002c",manual_override,11751032,Paulus,2002,,1,3
 (3)Guo,(3)Guo,manual_override,25206656,,,,0,0
 (8)Daw,(8)Daw,manual_override,16778890,,,,0,0
 (9)Diuk,(9)Diuk,manual_override,23536092,,,,0,0

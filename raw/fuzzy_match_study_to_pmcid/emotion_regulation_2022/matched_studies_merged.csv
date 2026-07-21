@@ -1,0 +1,90 @@
+nimads_study_id,nimads_name,match_status,matched_pmid,matched_author,matched_year,matched_title,match_score,match_count
+Dore 2017,Dore 2017,fuzzy_match,27626229,Doré,2017,Finding Positive Meaning in Negative Experiences Engages Ventral Striatal and Ventromedial Prefrontal Regions Associated with Reward Valuation.,0.95,1
+vanderMeer,vanderMeer,fuzzy_match,24941136,van der Meer,2014,Neural correlates of emotion regulation in patients with schizophrenia and non-affected siblings.,0.909090909090909,1
+Powers 2019,Powers 2019,fuzzy_match,31813987,Powers,2020,Multivariate Patterns of Posterior Cortical Activity Differentiate Forms of Emotional Distancing.,0.95,1
+Doerfel 2014,Doerfel 2014,fuzzy_match,24993897,Dörfel,2014,"Common and differential neural networks of emotion regulation by Detachment, Reinterpretation, Distraction, and Expressive Suppression: a comparative fMRI investigation.",0.923076923076923,1
+Vrticka 2011,Vrticka 2011,fuzzy_match,21345342,Vrtička,2011,Effects of emotion regulation strategy on brain responses to the valence and social content of visual scenes.,0.95,1
+Corbalan 2015,Corbalan 2015,fuzzy_match,25997918,Corbalán,2015,Emotion regulation in bipolar disorder type I: an fMRI study.,0.95,1
+Levesque 2003,Levesque 2003,fuzzy_match,12644355,Lévesque,2003,Neural circuitry underlying voluntary suppression of sadness.,0.95,1
+Levesque 2004,Levesque 2004,fuzzy_match,15501593,Lévesque,2004,Neural basis of emotional self-regulation in childhood.,0.95,1
+vanderMeer 2014,vanderMeer 2014,fuzzy_match,24941136,van der Meer,2014,Neural correlates of emotion regulation in patients with schizophrenia and non-affected siblings.,0.909090909090909,1
+Denny 2014,Denny 2014,manual_override,25451388,Denny,2015,Elevated amygdala activity during reappraisal anticipation predicts anxiety in avoidant personality disorder.,0.95,2
+Denny 2015,Denny 2015,manual_override,26231911,Denny,2015,Getting Over It: Long-Lasting Effects of Emotion Regulation on Amygdala Response.,1,2
+Silvers 2016,Silvers 2016,manual_override,27341851,Silvers,2017,vlPFC-vmPFC-Amygdala Interactions Underlie Age-Related Differences in Cognitive Regulation of Emotion.,0.95,3
+Silvers 2015a,Silvers 2015a,manual_override,24493847,Silvers,2015,The neural bases of uninstructed negative emotion modulation.,1,2
+Silvers 2015b,Silvers 2015b,manual_override,25439326,Silvers,2015,Concurrent and lasting effects of emotion regulation on amygdala response in adolescence and young adulthood.,1,2
+Morawetz 2016a,Morawetz 2016a,manual_override,25631055,Morawetz,2016,Changes in Effective Connectivity Between Dorsal and Ventral Prefrontal Regions Moderate Emotion Regulation.,1,3
+Morawetz 2016b,Morawetz 2016b,manual_override,26537018,Morawetz,2016,Neural representation of emotion regulation goals.,1,3
+Morawetz 2016c,Morawetz 2016c,manual_override,27510495,Morawetz,2016,Intrinsic functional connectivity underlying successful emotion regulation of angry faces.,1,3
+Morawetz 2017a,Morawetz 2017a,manual_override,27998996,Morawetz,2017,Effective amygdala-prefrontal connectivity predicts individual differences in successful emotion regulation.,1,2
+Morawetz 2017b,Morawetz 2017b,manual_override,27819447,,,,,
+vanderVelde 2015b,vanderVelde 2015b,manual_override,27336036,van der Velde,2015,Lower prefrontal activation during emotion regulation in subjects at ultrahigh risk for psychosis: an fMRI-study.,0.916666666666667,2
+van der Velde 2015a,van der Velde 2015a,manual_override,24760016,van der Velde,2015,Alexithymia influences brain activation during emotion perception but not regulation.,1,2
+Fitzgerald 2018,Fitzgerald 2018,manual_override,29428771,,,,0,0
+Shermohammend 2017,Shermohammend 2017,manual_override,31305099,,,,0,0
+Li 2018,Li 2018,exact_match,29787789,Li,2018,"The cognitive up- and down-regulation of positive emotion: Evidence from behavior, electrophysiology, and neuroimaging.",1,1
+Qu 2017,Qu 2017,exact_match,28045309,Qu,2017,"Cultural differences and similarities in beliefs, practices, and neural mechanisms of emotion regulation.",1,1
+Erk 2010,Erk 2010,exact_match,21106812,Erk,2010,Acute and sustained effects of cognitive emotion regulation in major depression.,1,1
+Kim 2007,Kim 2007,exact_match,17488204,Kim,2007,Neural correlates of positive and negative emotion regulation.,1,1
+Mak 2009,Mak 2009,exact_match,19555702,Mak,2009,Sex-related differences in neural activity during emotion regulation.,1,1
+New 2009,New 2009,exact_match,19589502,New,2009,A functional magnetic resonance imaging study of deliberate emotion regulation in resilience and posttraumatic stress disorder.,1,1
+Seo 2014,Seo 2014,exact_match,23887812,Seo,2014,Neural correlates of preparatory and regulatory control over positive and negative emotion.,1,1
+Xie 2016,Xie 2016,exact_match,27095057,Xie,2016,How do you make me feel better? Social cognitive emotion regulation and the default mode network.,1,1
+Ziv 2013,Ziv 2013,exact_match,24517388,Ziv,2013,Emotion regulation in social anxiety disorder: behavioral and neural responses to three socio-emotional tasks.,1,1
+Lang 2012,Lang 2012,exact_match,21907809,Lang,2012,Cognitive reappraisal in trauma-exposed women with borderline personality disorder.,1,1
+Phan 2005,Phan 2005,exact_match,15691521,Phan,2005,Neural substrates for voluntary suppression of negative affect: a functional magnetic resonance imaging study.,1,1
+Domes 2010,Domes 2010,exact_match,19957268,Domes,2010,The neural correlates of sex differences in emotional reactivity and emotion regulation.,1,1
+Engen 2015,Engen 2015,exact_match,25698699,Engen,2015,Compassion-based emotion regulation up-regulates experienced positive affect and associated neural networks.,1,1
+Hayes 2010,Hayes 2010,exact_match,21212840,Hayes,2010,Staying cool when things get hot: emotion regulation modulates neural mechanisms of memory encoding.,1,1
+Kober 2010,Kober 2010,exact_match,20679212,Kober,2010,Prefrontal-striatal pathway underlies cognitive regulation of craving.,1,1
+McRae 2008,McRae 2008,exact_match,29743808,McRae,2008,Gender Differences in Emotion Regulation: An fMRI Study of Cognitive Reappraisal.,1,1
+McRae 2012,McRae 2012,exact_match,22228751,McRae,2012,"The development of emotion regulation: an fMRI study of cognitive reappraisal in children, adolescents and young adults.",1,1
+Opitz 2012,Opitz 2012,exact_match,20674090,Opitz,2012,Prefrontal mediation of age differences in cognitive reappraisal.,1,1
+Wager 2008,Wager 2008,exact_match,18817740,Wager,2008,Prefrontal-subcortical pathways mediating successful emotion regulation.,1,1
+Allard 2014,Allard 2014,exact_match,24782800,Allard,2014,Age-related differences in neural recruitment during the use of cognitive reappraisal and selective attention as emotion regulation strategies.,1,1
+Belden 2014,Belden 2014,exact_match,24646887,Belden,2014,Neural activation associated with the cognitive emotion regulation of sadness in healthy children.,1,1
+Bratec 2015,Bratec 2015,exact_match,26306990,Mulej Bratec,2015,Cognitive emotion regulation enhances aversive prediction error activity while reducing emotional responses.,1,1
+Felder 2012,Felder 2012,exact_match,22998631,Felder,2012,Neural mechanisms of subclinical depressive symptoms in women: a pilot functional brain imaging study.,1,1
+Goldin 2008,Goldin 2008,exact_match,17888411,Goldin,2008,The neural bases of emotion regulation: reappraisal and suppression of negative emotion.,1,1
+Golkar 2012,Golkar 2012,exact_match,23144849,Golkar,2012,Distinct contributions of the dorsolateral prefrontal and orbitofrontal cortex during emotion regulation.,1,1
+Hallam 2015,Hallam 2015,exact_match,25798822,Hallam,2015,The neural correlates of emotion regulation by implementation intentions.,1,1
+Herwig 2007,Herwig 2007,exact_match,17588776,Herwig,2007,Modulation of anticipatory emotion and perception processing by cognitive control.,1,1
+Kanske 2011,Kanske 2011,exact_match,21041200,Kanske,2011,How to regulate emotion? Neural networks for reappraisal and distraction.,1,1
+Kanske 2012,Kanske 2012,exact_match,22613776,Kanske,2012,"Neural correlates of emotion regulation deficits in remitted depression: the influence of regulation strategy, habitual regulation use, and emotional valence.",1,1
+Kompus 2009,Kompus 2009,exact_match,19818382,Kompus,2009,Distinct control networks for cognition and emotion in the prefrontal cortex.,1,1
+Krendl 2012,Krendl 2012,exact_match,21896496,Krendl,2012,How does the brain regulate negative bias to stigma?,1,1
+Minkel 2012,Minkel 2012,exact_match,23216889,Minkel,2012,Sleep quality and neural circuit function supporting emotion regulation.,1,1
+Morris 2014,Morris 2014,exact_match,24493837,Morris,2014,Effects of valence and divided attention on cognitive reappraisal processes.,1,1
+Nelson 2015,Nelson 2015,exact_match,25433095,Nelson,2015,Prefrontal engagement by cognitive reappraisal of negative faces.,1,1
+Simsek 2017,Simsek 2017,exact_match,28372994,Simsek,2017,Neural activation during cognitive reappraisal in girls at high risk for depression.,1,1
+Smoski 2015,Smoski 2015,exact_match,25617820,Smoski,2015,Neural indicators of emotion regulation via acceptance vs reappraisal in remitted major depressive disorder.,1,1
+Uchida 2015,Uchida 2015,exact_match,25999363,Uchida,2015,Emotion regulation ability varies in relation to intrinsic functional brain architecture.,1,1
+Walter 2009,Walter 2009,exact_match,21949675,Walter,2009,The temporal dynamics of voluntary emotion regulation.,1,1
+Eippert 2007,Eippert 2007,exact_match,17133391,Eippert,2007,Regulation of emotional responses elicited by threat-related stimuli.,1,1
+Leiberg 2012,Leiberg 2012,exact_match,21998031,Leiberg,2012,Intentional social distance regulation alters affective responses towards victims of violence: an FMRI study.,1,1
+Modinos 2010,Modinos 2010,exact_match,20147457,Modinos,2010,Individual differences in dispositional mindfulness and brain activity involved in reappraisal of emotion.,1,1
+Ochsner 2002,Ochsner 2002,exact_match,12495527,Ochsner,2002,Rethinking feelings: an FMRI study of the cognitive regulation of emotion.,1,1
+Ochsner 2004,Ochsner 2004,exact_match,15488398,Ochsner,2004,For better or for worse: neural systems supporting the cognitive down- and up-regulation of negative emotion.,1,1
+Ochsner 2009,Ochsner 2009,exact_match,19883494,Ochsner,2009,Bottom-up and top-down processes in emotion generation: common and distinct neural mechanisms.,1,1
+Paschke 2016,Paschke 2016,exact_match,27013102,Paschke,2016,Individual differences in self-reported self-control predict successful emotion regulation.,1,1
+Perlman 2012,Perlman 2012,exact_match,22401827,Perlman,2012,Amygdala response and functional connectivity during emotion regulation: a study of 14 depressed adolescents.,1,1
+Pitskel 2011,Pitskel 2011,exact_match,21686071,Pitskel,2011,How grossed out are you? The neural bases of emotion regulation from childhood to adolescence.,1,1
+Schardt 2010,Schardt 2010,exact_match,19969089,Schardt,2010,Volition diminishes genetically mediated amygdala hyperreactivity.,1,1
+Schulze 2011,Schulze 2011,exact_match,21195392,Schulze,2011,Neuronal correlates of cognitive reappraisal in borderline patients with affective instability.,1,1
+Sripada 2014,Sripada 2014,exact_match,24246489,Sripada,2014,"Volitional regulation of emotions produces distributed alterations in connectivity between visual, attention control, and default networks.",1,1
+Gianaros 2014,Gianaros 2014,exact_match,24267410,Gianaros,2014,An inflammatory pathway links atherosclerotic cardiovascular disease risk to neural activity evoked by the cognitive regulation of emotion.,1,1
+Harenski 2006,Harenski 2006,exact_match,16249098,Harenski,2006,Neural correlates of regulating negative emotions related to moral violations.,1,1
+Hollmann 2012,Hollmann 2012,exact_match,21712804,Hollmann,2012,Neural correlates of the volitional regulation of the desire for food.,1,1
+Morawetz 2019,Morawetz 2019,exact_match,31680150,Morawetz,2019,The effect of emotion regulation on risk-taking and decision-related activity in prefrontal cortex.,1,1
+Reinecke 2015,Reinecke 2015,exact_match,26529426,Reinecke,2015,Effective emotion regulation strategies improve fMRI and ECG markers of psychopathology in panic disorder: implications for psychological treatment action.,1,1
+Sarkheil 2015,Sarkheil 2015,exact_match,25461265,Sarkheil,2015,fMRI feedback enhances emotion regulation as evidenced by a reduced amygdala response.,1,1
+Winecoff 2011,Winecoff 2011,exact_match,20385663,Winecoff,2011,Cognitive and neural contributors to emotion regulation in aging.,1,1
+Winecoff 2013,Winecoff 2013,exact_match,23825408,Winecoff,2013,Ventromedial prefrontal cortex encodes emotional value.,1,1
+Morawetz 2020a,Morawetz 2020a,exact_match,32567667,Morawetz,2020,Emotion Regulation Modulates Dietary Decision-Making via Activity in the Prefrontal-Striatal Valuation System.,1,1
+Morawetz 2020b,Morawetz 2020b,manual_override,33529742,,,,1,1
+Stephanou 2016,Stephanou 2016,exact_match,26596970,Stephanou,2016,Brain functional correlates of emotion regulation across adolescence and young adulthood.,1,1
+Beauregard 2001,Beauregard 2001,exact_match,11549754,Beauregard,2001,Neural correlates of conscious self-regulation of emotion.,1,1
+Koenigsberg 2009,Koenigsberg 2009,exact_match,19651401,Koenigsberg,2009,Neural correlates of the use of psychological distancing to regulate responses to negative social cues: a study of patients with borderline personality disorder.,1,1
+Albein-Urios 2013,Albein-Urios 2013,exact_match,23712090,Albein-Urios,2013,Cocaine users with comorbid Cluster B personality disorders show dysfunctional brain activation and connectivity in the emotional regulation networks during negative emotion maintenance and reappraisal.,1,1
+Vanderhasselt 2013,Vanderhasselt 2013,exact_match,22956675,Vanderhasselt,2013,'Put on your poker face': neural systems supporting the anticipation for expressive suppression and cognitive reappraisal.,1,1
+Campbell-Sills 2011,Campbell-Sills 2011,exact_match,20673804,Campbell-Sills,2011,Functioning of neural systems supporting emotion regulation in anxiety-prone individuals.,1,1
