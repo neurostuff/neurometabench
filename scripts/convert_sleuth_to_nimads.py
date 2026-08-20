@@ -120,21 +120,93 @@ def _is_empty(value: Any) -> bool:
     return False
 
 
+def _strip_reference_prefix(text: str) -> str:
+    """Remove leading Reference=... tags when they leak into study labels."""
+    cleaned = re.sub(r"^\s*reference\s*=\s*[^;\s]+\s*", "", str(text or ""), flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", cleaned).strip(" ,;:")
+
+
+def _author_key(text: str) -> str:
+    """Normalize author token for loose matching across style variants."""
+    return re.sub(r"[^a-z0-9]+", "", str(text or "").lower())
+
+
+def _split_author_year(study_label: str) -> Tuple[str, Optional[str]]:
+    """
+    Split "Author 2017a" into ("Author", "2017a"), or return year=None.
+    """
+    compact = re.sub(r"\s+", " ", str(study_label or "")).strip(" ,;:")
+    if not compact:
+        return "", None
+
+    year_match = re.search(r"(?<!\d)((?:19|20)\d{2}[a-zA-Z]?)(?!\d)", compact)
+    if not year_match:
+        return compact, None
+
+    author = compact[: year_match.start()].strip(" ,;:")
+    year = year_match.group(1)
+    if not author:
+        return compact, None
+    return author, year
+
+
+AUTHOR_ALIAS_REPLACEMENTS: Dict[str, str] = {
+    "stephanoue": "Stephanou",
+    "evandervelde": "vanderVelde",
+}
+
+
+def _normalize_author_alias(author: str) -> str:
+    """Apply lightweight typo/variant normalization for known author tokens."""
+    compact = str(author or "").strip(" ,;:")
+    if not compact:
+        return compact
+    replacement = AUTHOR_ALIAS_REPLACEMENTS.get(_author_key(compact))
+    return replacement if replacement else compact
+
+
 def parse_reference_convention(value: str) -> Tuple[str, str]:
     """
     Parse study/analysis names from Sleuth convention text.
 
-    Expected pattern:
-    "Study; Analysis; OptionalTag"
+    Supported patterns:
+    - "Study; Analysis; OptionalTag"
+    - "Author 2011 ContrastName" (whitespace-delimited study/contrast)
     """
-    text = str(value or "").strip()
+    text = _strip_reference_prefix(str(value or "").strip())
     if not text:
         return "", ""
 
+    # Primary convention: explicit ';' separators.
     parts = [part.strip() for part in text.split(";")]
-    study_label = parts[0] if parts else text
-    analysis_label = parts[1] if len(parts) > 1 else ""
-    return study_label, analysis_label
+    if len(parts) > 1:
+        study_label = _strip_reference_prefix(parts[0] if parts else text)
+        analysis_label = parts[1] if len(parts) > 1 else ""
+        return study_label, analysis_label
+
+    # Fallback convention used in some Sleuth files:
+    # "<study author(s)> <pub-year> <contrast label ...>"
+    # Example:
+    # "Campbell-Sills 2011 Decrease>Baseline High_anxiety>Low_amxiety"
+    compact = re.sub(r"\s+", " ", text).strip()
+    year_match = re.search(r"(?<!\d)((?:19|20)\d{2}[a-zA-Z]?)(?!\d)", compact)
+    if year_match:
+        author_label = _normalize_author_alias(compact[:year_match.start()].strip(" ,;:"))
+        year_label = year_match.group(1)
+        analysis_label = compact[year_match.end():].strip(" ,;:")
+        if author_label and analysis_label:
+            return f"{author_label} {year_label}", analysis_label
+        if author_label:
+            return f"{author_label} {year_label}", ""
+
+    # Contrast-only variant with missing year (e.g., "vanderMeer Emotion>Baseline").
+    no_year_contrast = re.match(r"^(?P<author>[^\s]+)\s+(?P<analysis>.+)$", compact)
+    if no_year_contrast and ">" in no_year_contrast.group("analysis"):
+        author_label = _normalize_author_alias(no_year_contrast.group("author").strip())
+        return author_label, no_year_contrast.group("analysis").strip()
+
+    # No recognizable analysis segment; keep full text as study label.
+    return compact, ""
 
 
 def ensure_unique_analysis_ids(analyses: List[Dict[str, Any]]) -> None:
@@ -153,9 +225,13 @@ def ensure_unique_analysis_ids(analyses: List[Dict[str, Any]]) -> None:
 
 def normalize_studies_by_reference(nimads_dict: Dict[str, Any]) -> Dict[str, Any]:
     """
-    Group studies by first ';' segment and move second segment to analysis id/name.
+    Group studies by parsed study label and move parsed analysis label to analysis id/name.
 
-    This enforces the project convention:
+    This enforces project conventions from either:
+    - "Study; Analysis; OptionalTag"
+    - "Author 2011 ContrastName"
+
+    Output convention:
     - study id/name: first segment
     - analysis id/name: second segment
     - trailing segment(s): ignored
@@ -164,19 +240,64 @@ def normalize_studies_by_reference(nimads_dict: Dict[str, Any]) -> Dict[str, Any
     if not isinstance(studies, list):
         return nimads_dict
 
-    grouped: Dict[str, Dict[str, Any]] = {}
-    order: List[str] = []
+    prepared_rows: List[Dict[str, Any]] = []
+    author_to_years: Dict[str, set[str]] = defaultdict(set)
 
     for raw_study in studies:
         if not isinstance(raw_study, dict):
             continue
-
         raw_id = raw_study.get("id", "")
         raw_name = raw_study.get("name", "")
         source_text = raw_id if str(raw_id).strip() else raw_name
         study_label, analysis_label = parse_reference_convention(source_text)
+        study_label = study_label.strip()
+        analysis_label = analysis_label.strip()
 
-        study_key = study_label.strip() or str(source_text).strip()
+        # Skip pure reference tag lines that should not be interpreted as studies.
+        if not study_label and re.match(r"^\s*reference\s*=", str(source_text), flags=re.IGNORECASE):
+            continue
+
+        author_label, year_label = _split_author_year(study_label)
+        if author_label and year_label:
+            author_to_years[_author_key(author_label)].add(year_label)
+
+        prepared_rows.append(
+            {
+                "raw_study": raw_study,
+                "source_text": str(source_text).strip(),
+                "study_label": study_label,
+                "analysis_label": analysis_label,
+            }
+        )
+
+    # Fill missing years when one author has a single unambiguous year elsewhere.
+    for row in prepared_rows:
+        study_label = row["study_label"]
+        analysis_label = row["analysis_label"]
+        if not study_label:
+            continue
+        author_label, year_label = _split_author_year(study_label)
+        if year_label:
+            continue
+        author_years = author_to_years.get(_author_key(author_label), set())
+        if len(author_years) == 1:
+            inferred_year = next(iter(author_years))
+            row["study_label"] = f"{author_label} {inferred_year}".strip()
+            if not analysis_label and row["source_text"].startswith(author_label):
+                trailing = row["source_text"][len(author_label):].strip(" ,;:")
+                if trailing:
+                    row["analysis_label"] = trailing
+
+    grouped: Dict[str, Dict[str, Any]] = {}
+    order: List[str] = []
+
+    for row in prepared_rows:
+        raw_study = row["raw_study"]
+        source_text = row["source_text"]
+        study_label = row["study_label"]
+        analysis_label = row["analysis_label"]
+
+        study_key = study_label.strip() or source_text
         if not study_key:
             continue
 

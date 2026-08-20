@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 from typing import Tuple, List, Dict, Optional
 import unicodedata
+from collections import defaultdict
 
 import pandas as pd
 from rapidfuzz import fuzz
@@ -47,6 +48,7 @@ def strip_reference_index_prefix(name: str) -> str:
     """
     text = name.strip()
     text = re.sub(r"^\s*//+\s*", "", text)
+    text = re.sub(r"^\s*Reference\s*=\s*[^;\s]+\s*", "", text, flags=re.IGNORECASE)
 
     # Some datasets prepend one or more numeric list markers like "(2) ".
     while True:
@@ -96,6 +98,8 @@ def parse_study_name(name: str) -> Tuple[Optional[str], Optional[str]]:
         ('Alba-Ferrara', '2011')
         >>> parse_study_name("(2) Sjoerds, 2014: A>N")
         ('Sjoerds', '2014')
+        >>> parse_study_name("Campbell-Sills 2011 Decrease>Baseline High_anxiety>Low_amxiety")
+        ('Campbell-Sills', '2011')
     """
     if not name or not isinstance(name, str):
         return None, None
@@ -117,6 +121,18 @@ def parse_study_name(name: str) -> Tuple[Optional[str], Optional[str]]:
         if author:
             return author, match.group("year")
 
+    # Common NiMADS style: "<author> <year> <contrast>", where the delimiter
+    # between year and contrast is whitespace only (no punctuation).
+    whitespace_delimited = re.match(
+        r"^(?P<author>.+?)\s+(?P<year>(?:19|20)\d{2})(?:\s+.+)?$",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    if whitespace_delimited:
+        author = _extract_first_author(whitespace_delimited.group("author"))
+        if author:
+            return author, whitespace_delimited.group("year")
+
     # Fallback: extract first plausible year anywhere and parse author from prefix.
     year_match = re.search(r"(?<!\d)((?:19|20)\d{2})(?!\d)", cleaned)
     if year_match:
@@ -128,6 +144,39 @@ def parse_study_name(name: str) -> Tuple[Optional[str], Optional[str]]:
             return author, year
 
     return None, None
+
+
+def parse_study_author_only(name: str) -> Optional[str]:
+    """
+    Extract a plausible author token when a year cannot be parsed.
+    """
+    if not name or not isinstance(name, str):
+        return None
+
+    cleaned = strip_reference_index_prefix(name)
+    if not cleaned:
+        return None
+
+    author, _ = parse_study_name(cleaned)
+    if author:
+        return author
+
+    prefix = re.split(r"\s*[;:]\s*", cleaned, maxsplit=1)[0].strip()
+    if not prefix:
+        return None
+
+    first_token = prefix.split()[0].strip(" ,;:()[]{}.-")
+    if not first_token:
+        return None
+
+    stop_tokens = {
+        "task", "emotion", "increase", "decrease", "baseline", "look", "view",
+        "reappraise", "reappraisal", "inc", "dec", "incr", "decr",
+    }
+    if first_token.lower() in stop_tokens:
+        return None
+
+    return _extract_first_author(first_token)
 
 
 def normalize_string(s: str) -> str:
@@ -528,6 +577,15 @@ def process_matches(nimads_studies: List[Dict], included_studies: pd.DataFrame,
         List of all match results
     """
     all_results = []
+    author_to_years: Dict[str, set[str]] = defaultdict(set)
+
+    # Build a lightweight author->year map from parseable study labels for
+    # fallback inference on non-normal labels that omit the year.
+    for study in nimads_studies:
+        for candidate in (study.get('name', ''), study.get('id', '')):
+            candidate_author, candidate_year = parse_study_name(candidate)
+            if candidate_author and candidate_year:
+                author_to_years[normalize_string(candidate_author)].add(candidate_year)
     
     total = len(nimads_studies)
     for idx, study in enumerate(nimads_studies, 1):
@@ -541,7 +599,21 @@ def process_matches(nimads_studies: List[Dict], included_studies: pd.DataFrame,
         author, year = parse_study_name(study_name)
         if not author or not year:
             author, year = parse_study_name(study_id)
-        
+
+        # Fallback for labels that contain author-like tokens but omit year.
+        if not year:
+            author_only = parse_study_author_only(study_name) or parse_study_author_only(study_id)
+            if author_only:
+                candidate_years = author_to_years.get(normalize_string(author_only), set())
+                if len(candidate_years) == 1:
+                    author = author or author_only
+                    year = next(iter(candidate_years))
+                    if verbose:
+                        print(
+                            f"  Inferred missing year {year} for author '{author_only}'",
+                            file=sys.stderr,
+                        )
+
         if not author or not year:
             if verbose:
                 print(f"  WARNING: Could not parse study name: {study_id}", file=sys.stderr)
