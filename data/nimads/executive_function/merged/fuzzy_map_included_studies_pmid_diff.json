@@ -1,23 +1,21 @@
 {
-  "timestamp_utc": "2026-04-27T17:48:19.843199+00:00",
+  "timestamp_utc": "2026-08-20T20:04:46.445703+00:00",
   "project": "executive_function",
   "meta_pmid": "22282036",
   "included_studies_csv": "/home/zorro/repos/neurometabench/data/included_studies.csv",
-  "fuzzy_map_dir": "/home/zorro/repos/neurometabench/raw/fuzzy_match_study_to_pmcid",
+  "fuzzy_map_dir": "/home/zorro/repos/neurometabench/raw/fuzzy_match_study_to_pmcid/executive_function",
   "mapping_csvs": [
     "/home/zorro/repos/neurometabench/raw/fuzzy_match_study_to_pmcid/executive_function/matched_studies_merged.csv"
   ],
   "mapping_pmid_counts_by_csv": {
-    "matched_studies_merged.csv": 170
+    "matched_studies_merged.csv": 171
   },
   "included_pmids_count": 171,
-  "fuzzy_map_pmids_count": 170,
-  "overlap_count": 170,
-  "included_pmids_not_in_fuzzy_map_count": 1,
+  "fuzzy_map_pmids_count": 171,
+  "overlap_count": 171,
+  "included_pmids_not_in_fuzzy_map_count": 0,
   "fuzzy_map_pmids_not_in_included_studies_count": 0,
-  "included_pmids_not_in_fuzzy_map": [
-    "9343611"
-  ],
+  "included_pmids_not_in_fuzzy_map": [],
   "fuzzy_map_pmids_not_in_included_studies": [],
   "overlap_pmids": [
     "1679944",
@@ -38,6 +36,7 @@
     "9299382",
     "9305814",
     "9343594",
+    "9343611",
     "9345478",
     "9500831",
     "9626670",
