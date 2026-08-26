@@ -1,9 +1,9 @@
 {
-  "timestamp_utc": "2026-07-21T20:31:46.305983+00:00",
+  "timestamp_utc": "2026-08-25T23:51:55.843070+00:00",
   "project": "decision_making",
   "meta_pmid": "32078973",
   "included_studies_csv": "/home/zorro/repos/neurometabench/data/included_studies.csv",
-  "fuzzy_map_dir": "/home/zorro/repos/neurometabench/raw/fuzzy_match_study_to_pmcid",
+  "fuzzy_map_dir": "/home/zorro/repos/neurometabench/raw/fuzzy_match_study_to_pmcid/decision_making",
   "mapping_csvs": [
     "/home/zorro/repos/neurometabench/raw/fuzzy_match_study_to_pmcid/decision_making/matched_studies_merged.csv"
   ],
