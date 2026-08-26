@@ -88,3 +88,6 @@ Koenigsberg 2009,Koenigsberg 2009,exact_match,19651401,Koenigsberg,2009,Neural c
 Albein-Urios 2013,Albein-Urios 2013,exact_match,23712090,Albein-Urios,2013,Cocaine users with comorbid Cluster B personality disorders show dysfunctional brain activation and connectivity in the emotional regulation networks during negative emotion maintenance and reappraisal.,1,1
 Vanderhasselt 2013,Vanderhasselt 2013,exact_match,22956675,Vanderhasselt,2013,'Put on your poker face': neural systems supporting the anticipation for expressive suppression and cognitive reappraisal.,1,1
 Campbell-Sills 2011,Campbell-Sills 2011,exact_match,20673804,Campbell-Sills,2011,Functioning of neural systems supporting emotion regulation in anxiety-prone individuals.,1,1
+Albein 2013,Albein 2013,manual_override,23712090,Albein-Urios,2013,Cocaine users with comorbid Cluster B personality disorders show dysfunctional brain activation and connectivity in the emotional regulation networks during negative emotion maintenance and reappraisal.,1,1
+MacRae 2012,MacRae 2012,manual_override,22228751,McRae,2012,"The development of emotion regulation: an fMRI study of cognitive reappraisal in children, adolescents and young adults.",1,1
+vanderVelde 2015a,vanderVelde 2015a,manual_override,24760016,van der Velde,2015,Alexithymia influences brain activation during emotion perception but not regulation.,1,2

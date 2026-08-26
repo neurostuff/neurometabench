@@ -1,0 +1,2503 @@
+{
+  "id": "annotation_emotion_regulation_2022_merged_studyset",
+  "name": "emotion_regulation_2022_merged_annotations",
+  "description": "Source-subanalysis membership annotations for merged emotion_regulation_2022 NiMADS studyset.",
+  "metadata": {
+    "project": "emotion_regulation_2022",
+    "source_files": [
+      "Decrease.json",
+      "Increase.json",
+      "Maintain.json",
+      "Reappraisal.json"
+    ]
+  },
+  "note_keys": {
+    "decrease": "boolean",
+    "increase": "boolean",
+    "maintain": "boolean",
+    "reappraisal": "boolean"
+  },
+  "studyset": "emotion_regulation_2022_merged_studyset",
+  "notes": [
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "11549754_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "11549754_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "12495527_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "12495527_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "12644355_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "12644355_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "15488398_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "15488398_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "15488398_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "15501593_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "15501593_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "15691521_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "15691521_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "15691521_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "15691521_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "16249098_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "16249098_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "16249098_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "16249098_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "17133391_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "17133391_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "17488204_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "17488204_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "17488204_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "17488204_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "17588776_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "17588776_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "17588776_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "17888411_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "17888411_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "17888411_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "18817740_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19555702_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19555702_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19589502_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19589502_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "19589502_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19651401_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "19651401_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19818382_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19883494_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "19883494_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19957268_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19957268_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19957268_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19957268_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "19957268_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "19969089_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "19969089_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "20147457_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "20385663_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "20385663_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "20385663_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "20385663_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "20673804_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "20673804_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "20673804_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "20674090_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "20674090_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "20674090_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "20679212_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "20679212_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21041200_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21041200_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21041200_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21041200_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21106812_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21106812_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21106812_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21106812_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21106812_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21195392_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21195392_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21195392_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21195392_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21195392_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21212840_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21212840_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21212840_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21212840_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21345342_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21345342_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21686071_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21686071_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21686071_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21686071_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21686071_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21712804_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21896496_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21896496_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21907809_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21907809_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21907809_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21907809_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21949675_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21949675_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21949675_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21949675_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21949675_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21949675_6",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21998031_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "21998031_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21998031_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21998031_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "21998031_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "22228751_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "22228751_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "22228751_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "22401827_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "22401827_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "22613776_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "22613776_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "22613776_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "22613776_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "22613776_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "22613776_6",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "22613776_7",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "22613776_8",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "22956675_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "22998631_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23144849_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23144849_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23144849_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23144849_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23144849_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23216889_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23712090_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "23712090_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23825408_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23825408_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23825408_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23825408_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23887812_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "23887812_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24246489_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24246489_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24267410_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24267410_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24267410_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24493837_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24493837_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24493847_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24493847_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24517388_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24517388_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24517388_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24646887_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24760016_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24760016_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24760016_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24782800_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24782800_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24782800_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24782800_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24782800_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24782800_6",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24941136_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24941136_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24993897_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "24993897_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "24993897_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25433095_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "25433095_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25439326_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "25439326_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25451388_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "25451388_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25461265_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "25461265_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25617820_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "25617820_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25631055_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25631055_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25698699_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "25698699_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "25698699_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "25698699_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25798822_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25798822_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25997918_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "25999363_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "25999363_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "26231911_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "26231911_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "26306990_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "26306990_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "26306990_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "26529426_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "26537018_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "26537018_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "26537018_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "26537018_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "26537018_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "26537018_6",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "26596970_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "26596970_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "26596970_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27013102_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27095057_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27095057_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27095057_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27336036_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "27336036_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "27336036_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27341851_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "27341851_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27510495_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27510495_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "27510495_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "27510495_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "27510495_5",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27626229_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27626229_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27626229_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27819447_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27819447_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "27819447_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "27819447_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27998996_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "27998996_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "27998996_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "27998996_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "28045309_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "28045309_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "28045309_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "28372994_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "28372994_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "29428771_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "29743808_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "29743808_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "29787789_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": true,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "29787789_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "31305099_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "31305099_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "31680150_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "31680150_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "31680150_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "31813987_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "31813987_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "31813987_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "31813987_4",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "32567667_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "33529742_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "33529742_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": true,
+        "increase": false,
+        "maintain": false,
+        "reappraisal": true
+      },
+      "analysis": "33529742_3",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "Chen_2017_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "Radke_2017_1",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    },
+    {
+      "note": {
+        "decrease": false,
+        "increase": false,
+        "maintain": true,
+        "reappraisal": false
+      },
+      "analysis": "Radke_2017_2",
+      "annotation": "annotation_emotion_regulation_2022_merged_studyset"
+    }
+  ]
+}
