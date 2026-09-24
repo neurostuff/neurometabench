@@ -63,6 +63,13 @@ CORRECTED = "z_corr-FDR_method-indep.nii.gz"
 DICE_Z = 1.96
 MIN_TOPK = 50
 
+# A target selecting at least this fraction of its project's analyses is treated as an
+# umbrella: the project-pooled arm reproduces it, so scoring the two against each other is
+# circular. Exact equality is too strict -- executive_function/all takes 259 of 271 analyses
+# (95.6%) and problem_solving/global_... takes 281 of 282 (99.6%), and both score r2 >= 0.994
+# against the pooled map. They are circular in substance while passing an == test.
+UMBRELLA_FRACTION = 0.95
+
 # One query per target contrast. The wording follows the construct the source meta-analysis
 # names, not the benchmark's internal column key. The whole-brain-only variants of the cue
 # reactivity targets are the same construct as their parent, so they share a query.
@@ -116,18 +123,17 @@ _BRAIN_MASK = True
 
 def targets() -> list[tuple[str, str]]:
     """Every (project, target) the benchmark ships a reference map for."""
-    return [(p, c) for p, c, _ in targets_with_umbrella_flag()]
+    return [(p, c) for p, c, _, _ in targets_with_umbrella_flag()]
 
 
-def targets_with_umbrella_flag() -> list[tuple[str, str, bool]]:
-    """(project, target, is_umbrella).
+def targets_with_umbrella_flag() -> list[tuple[str, str, bool, float]]:
+    """(project, target, is_umbrella, fraction_of_project_pool).
 
-    A target is `umbrella` when it selects EVERY analysis in its project's studyset. Five of the
-    38 do: cue_reactivity/1_reward_neutral_2020, dementia/all, social/all_merged,
-    vbm_of_ptsd/nonptsdgtptsd_merged and vbm_of_substance_use/all_drug_classes. For those the
-    pooled arm is not a baseline at all -- it reproduces the reference map exactly (r2 = 1.000)
-    -- so they must be excluded from any pooled-vs-expert comparison or the result is circular.
-    They remain valid targets for the text-to-map arms, which never see the analyses.
+    A target is `umbrella` when it selects at least UMBRELLA_FRACTION of every analysis in its
+    project's studyset, so the project-pooled arm effectively reproduces it. Seven of the 38
+    qualify at 0.95. Those are excluded from the pooled-vs-expert comparison, which would
+    otherwise be circular; they remain valid targets for the text-to-map arms, which never see
+    the analyses.
     """
     out = []
     for ann_path in sorted(REPO.glob("data/nimads/*/merged/nimads_annotation.json")):
@@ -138,7 +144,8 @@ def targets_with_umbrella_flag() -> list[tuple[str, str, bool]]:
         total = len({n.get("analysis") for n in notes})
         for col in sorted(k for k, v in (ann.get("note_keys") or {}).items() if v == "boolean"):
             n_col = sum(1 for n in notes if (n.get("note") or {}).get(col))
-            out.append((project, col, total > 0 and n_col == total))
+            frac = n_col / total if total else 0.0
+            out.append((project, col, frac >= UMBRELLA_FRACTION, round(frac, 4)))
     return out
 
 
@@ -233,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     args.neuroquery_cache.mkdir(parents=True, exist_ok=True)
 
     rows, notes = [], []
-    for project, target, is_umbrella in targets_with_umbrella_flag():
+    for project, target, is_umbrella, pool_frac in targets_with_umbrella_flag():
         rd = reference_dir(project, target)
         if rd is None:
             notes.append(f"{project}/{target}: no reference map")
@@ -252,7 +259,8 @@ def main(argv: list[str] | None = None) -> int:
                "query": QUERIES.get((project, target), ""),
                "reference_suprathreshold_voxels": k,
                "reference_degenerate": int(degenerate),
-               "umbrella_target": int(is_umbrella)}
+               "umbrella_target": int(is_umbrella),
+               "fraction_of_project_pool": pool_frac}
 
         # --- NeuroQuery
         query = QUERIES.get((project, target))
@@ -291,7 +299,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     fields = ["project", "target", "query", "reference_suprathreshold_voxels",
-              "reference_degenerate", "umbrella_target",
+              "reference_degenerate", "umbrella_target", "fraction_of_project_pool",
               "neuroquery_r2", "neuroquery_topk_dice",
               "neurovlm_r2", "neurovlm_topk_dice", "pooled_r2", "pooled_topk_dice"]
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -304,7 +312,7 @@ def main(argv: list[str] | None = None) -> int:
     scored = [r for r in rows if not r["reference_degenerate"]]
     n_umb = sum(r["umbrella_target"] for r in rows)
     print(f"\n{len(rows)} target contrasts; {len(scored)} with a non-empty reference map; "
-          f"{n_umb} umbrella targets")
+          f"{n_umb} umbrella targets (>= {UMBRELLA_FRACTION:.0%} of their project's pool)")
     for arm in ("neuroquery", "neurovlm", "pooled"):
         # The pooled arm reproduces an umbrella target exactly, so scoring it there is circular.
         elig = [r for r in scored if not (arm == "pooled" and r["umbrella_target"])]
@@ -315,6 +323,10 @@ def main(argv: list[str] | None = None) -> int:
             tag = "  (umbrella targets excluded)" if arm == "pooled" else ""
             print(f"  {arm:<12} mean r2 {st.mean(v):.3f}  median {st.median(v):.3f}  n={len(v)}"
                   + (f"   |  top-k dice mean {st.mean(d):.3f} (n={len(d)})" if d else "") + tag)
+    umb = [f"{r['project']}/{r['target']} ({r['fraction_of_project_pool']:.0%})"
+           for r in rows if r["umbrella_target"]]
+    if umb:
+        print(f"\n  umbrella, excluded from the pooled arm as circular: {', '.join(umb)}")
     deg = [f"{r['project']}/{r['target']}" for r in rows if r["reference_degenerate"]]
     if deg:
         print(f"\n  reference map has no suprathreshold voxel (cannot be scored on overlap): "

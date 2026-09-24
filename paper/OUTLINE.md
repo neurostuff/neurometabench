@@ -116,15 +116,16 @@ pool; distribution of analyses per study (max 13).
 
 Then the direct demonstration, computed entirely within the benchmark — no external tool, no
 search, no screening, so it is a property of the data. Pool every analysis in a project into one
-map and correlate it against each target in that project: **mean *r*² = 0.641 over 29 target
-comparisons from 8 pooled maps, but with a within-project spread from 0.17 to 0.99.** The spread
+map and correlate it against each target in that project: **mean *r*² = 0.615 over 27 target
+comparisons from 8 pooled maps, but with a within-project spread from 0.17 to 0.95.** The spread
 is the argument, not the mean: within a project the pooled map is *the same map for every
 target*, so a method that cannot select analyses returns one answer to every sub-question in the
 domain. Emotion regulation, the project with the most analyses per study (2.76), is where pooling
 does worst (0.450).
 
-Per project: cue_reactivity 0.753, dementia 0.747, executive_function 0.741, problem_solving
-0.698, social 0.606, decision_making 0.496, emotion_regulation 0.450, vbm_of_substance_use 0.422.
+Per project: cue_reactivity 0.753 (n=5), dementia 0.747 (3), executive_function 0.657 (3),
+problem_solving 0.622 (4), social 0.606 (4), decision_making 0.496 (3), emotion_regulation 0.450
+(4), vbm_of_substance_use 0.422 (1).
 
 **Three caveats this arm must carry, or it overclaims.**
 
@@ -138,13 +139,15 @@ Per project: cue_reactivity 0.753, dementia 0.747, executive_function 0.741, pro
    synthesis, never as an estimate of what a pool-everything pipeline would achieve. Closing
    that gap means annotating the rejected analyses, which is a benchmark extension and out of
    scope for this paper.
-2. **Five targets are the pooled set itself.** cue_reactivity/1_reward_neutral_2020,
-   dementia/all, social/all_merged, vbm_of_ptsd/nonptsdgtptsd_merged and
-   vbm_of_substance_use/all_drug_classes each select every analysis in their project, so the
-   pooled arm reproduces them at *r*² = 1.000. Excluded as circular. Two more are near-unions
-   that escape an exact-equality test — executive_function/all (259/271, *r*² = 0.994) and
-   problem_solving/global_… (281/282, *r*² = 1.000) — and should be excluded on a stated
-   fraction-of-pool threshold rather than exact equality.
+2. **Seven targets are effectively the pooled set itself** and are excluded as circular,
+   using a stated threshold of ≥ 95% of the project's analysis pool (`UMBRELLA_FRACTION`).
+   Six take 100% — cue_reactivity/1_reward_neutral_2020, dementia/all,
+   problem_solving/global_…, social/all_merged, vbm_of_ptsd/nonptsdgtptsd_merged,
+   vbm_of_substance_use/all_drug_classes — and executive_function/all takes 96%. All score
+   *r*² ≥ 0.994 against the pooled map. An exact-equality test would have kept the last two,
+   which are circular in substance; the threshold and the per-target fraction are both recorded
+   in `results/text_to_map_baselines.csv`. Note this leaves vbm_of_ptsd with no scoreable target
+   for this arm — its single target is the whole project.
 3. **It is handed the expert's study list**, while the text-to-map arms must find the literature
    from a query. The arms are not matched on what they are given, so the gap between them is not
    a decomposition of anything, and must not be presented as one.
