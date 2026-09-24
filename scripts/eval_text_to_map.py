@@ -102,13 +102,29 @@ _RESAMPLE_PARAMS: set[str] = set()
 
 def targets() -> list[tuple[str, str]]:
     """Every (project, target) the benchmark ships a reference map for."""
+    return [(p, c) for p, c, _ in targets_with_umbrella_flag()]
+
+
+def targets_with_umbrella_flag() -> list[tuple[str, str, bool]]:
+    """(project, target, is_umbrella).
+
+    A target is `umbrella` when it selects EVERY analysis in its project's studyset. Five of the
+    38 do: cue_reactivity/1_reward_neutral_2020, dementia/all, social/all_merged,
+    vbm_of_ptsd/nonptsdgtptsd_merged and vbm_of_substance_use/all_drug_classes. For those the
+    pooled arm is not a baseline at all -- it reproduces the reference map exactly (r2 = 1.000)
+    -- so they must be excluded from any pooled-vs-expert comparison or the result is circular.
+    They remain valid targets for the text-to-map arms, which never see the analyses.
+    """
     out = []
     for ann_path in sorted(REPO.glob("data/nimads/*/merged/nimads_annotation.json")):
         project = ann_path.parent.parent.name
         ann = json.loads(ann_path.read_text())
         ann = ann[0] if isinstance(ann, list) else ann
+        notes = ann.get("notes", []) or []
+        total = len({n.get("analysis") for n in notes})
         for col in sorted(k for k, v in (ann.get("note_keys") or {}).items() if v == "boolean"):
-            out.append((project, col))
+            n_col = sum(1 for n in notes if (n.get("note") or {}).get(col))
+            out.append((project, col, total > 0 and n_col == total))
     return out
 
 
@@ -185,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
     args.neuroquery_cache.mkdir(parents=True, exist_ok=True)
 
     rows, notes = [], []
-    for project, target in targets():
+    for project, target, is_umbrella in targets_with_umbrella_flag():
         rd = reference_dir(project, target)
         if rd is None:
             notes.append(f"{project}/{target}: no reference map")
@@ -203,7 +219,8 @@ def main(argv: list[str] | None = None) -> int:
         row = {"project": project, "target": target,
                "query": QUERIES.get((project, target), ""),
                "reference_suprathreshold_voxels": k,
-               "reference_degenerate": int(degenerate)}
+               "reference_degenerate": int(degenerate),
+               "umbrella_target": int(is_umbrella)}
 
         # --- NeuroQuery
         query = QUERIES.get((project, target))
@@ -242,7 +259,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     fields = ["project", "target", "query", "reference_suprathreshold_voxels",
-              "reference_degenerate", "neuroquery_r2", "neuroquery_topk_dice",
+              "reference_degenerate", "umbrella_target",
+              "neuroquery_r2", "neuroquery_topk_dice",
               "neurovlm_r2", "neurovlm_topk_dice", "pooled_r2", "pooled_topk_dice"]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w", newline="") as f:
@@ -252,14 +270,19 @@ def main(argv: list[str] | None = None) -> int:
             w.writerow({k2: r.get(k2, "") for k2 in fields})
 
     scored = [r for r in rows if not r["reference_degenerate"]]
-    print(f"\n{len(rows)} target contrasts; {len(scored)} with a non-empty reference map")
+    n_umb = sum(r["umbrella_target"] for r in rows)
+    print(f"\n{len(rows)} target contrasts; {len(scored)} with a non-empty reference map; "
+          f"{n_umb} umbrella targets")
     for arm in ("neuroquery", "neurovlm", "pooled"):
-        v = [float(r[f"{arm}_r2"]) for r in scored if r.get(f"{arm}_r2") not in ("", None)]
-        d = [float(r[f"{arm}_topk_dice"]) for r in scored
+        # The pooled arm reproduces an umbrella target exactly, so scoring it there is circular.
+        elig = [r for r in scored if not (arm == "pooled" and r["umbrella_target"])]
+        v = [float(r[f"{arm}_r2"]) for r in elig if r.get(f"{arm}_r2") not in ("", None)]
+        d = [float(r[f"{arm}_topk_dice"]) for r in elig
              if r.get(f"{arm}_topk_dice") not in ("", None)]
         if v:
+            tag = "  (umbrella targets excluded)" if arm == "pooled" else ""
             print(f"  {arm:<12} mean r2 {st.mean(v):.3f}  median {st.median(v):.3f}  n={len(v)}"
-                  + (f"   |  top-k dice mean {st.mean(d):.3f} (n={len(d)})" if d else ""))
+                  + (f"   |  top-k dice mean {st.mean(d):.3f} (n={len(d)})" if d else "") + tag)
     deg = [f"{r['project']}/{r['target']}" for r in rows if r["reference_degenerate"]]
     if deg:
         print(f"\n  reference map has no suprathreshold voxel (cannot be scored on overlap): "

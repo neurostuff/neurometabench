@@ -1,0 +1,39 @@
+project,target,query,reference_suprathreshold_voxels,reference_degenerate,umbrella_target,neuroquery_r2,neuroquery_topk_dice,neurovlm_r2,neurovlm_topk_dice,pooled_r2,pooled_topk_dice
+cue_reactivity,1_reward_neutral_2020,cue reactivity,26617,0,1,0.081267,0.254311,,,1.0,1.0
+cue_reactivity,1_reward_neutral_2020_wbonly,cue reactivity,23416,0,0,0.052403,0.212291,0.198682,0.344294,0.946325,0.880509
+cue_reactivity,2_drug_neutral_2020,drug cue reactivity,11373,0,0,0.048968,0.146751,,,0.71549,0.626308
+cue_reactivity,2_drug_neutral_2020_wbonly,drug cue reactivity,11131,0,0,0.035449,0.130896,0.222832,0.291798,0.678673,0.599138
+cue_reactivity,3_natural_neutral_2020,natural reward cue reactivity,17691,0,0,0.127533,0.295461,,,0.762076,0.741394
+cue_reactivity,3_natural_neutral_2020_wbonly,natural reward cue reactivity,14946,0,0,0.042911,0.191824,0.115703,0.201124,0.660388,0.65469
+decision_making,adm_july2019,decision making under ambiguity,2441,0,0,0.011857,0.002458,0.093766,0.031544,0.500661,0.430561
+decision_making,perceptual_dm_july2019,perceptual decision making,9119,0,0,0.077109,0.062726,0.065539,0.062507,0.815194,0.773879
+decision_making,rdm_july2019,risky decision making,39,0,0,0.075672,,0.077359,,0.17272,
+dementia,all,dementia,3883,0,1,0.01078,0.018027,0.050388,0.144733,1.0,1.0
+dementia,decrease,decreased brain activity in dementia,4441,0,0,0.011918,0.01261,0.016326,0.084215,0.900507,0.798694
+dementia,functional,functional activation in dementia,714,0,0,0.00068,0.0,0.027156,0.044818,0.534576,0.448179
+dementia,structural,gray matter atrophy in dementia,2740,0,0,0.020429,0.018978,0.055045,0.094891,0.804717,0.546715
+emotion_regulation_2022,decrease,decreasing negative emotion,17438,0,0,0.004776,0.124039,0.001512,0.061819,0.608767,0.641702
+emotion_regulation_2022,increase,increasing emotional response,3208,0,0,0.004197,0.033354,0.008483,0.021197,0.267695,0.383728
+emotion_regulation_2022,maintain,maintaining emotional response,8450,0,0,0.002409,0.067811,0.084409,0.190414,0.24989,0.236568
+emotion_regulation_2022,reappraisal,cognitive reappraisal,18416,0,0,0.070508,0.283015,0.086434,0.214705,0.672282,0.675934
+executive_function,all,executive function,30093,0,0,0.364639,0.610009,0.294504,0.51301,0.994461,0.966903
+executive_function,flexibility,cognitive flexibility task switching,1983,0,0,0.116041,0.062532,0.280303,0.431669,0.33438,0.272819
+executive_function,inhibition,response inhibition,13913,0,0,0.233588,0.387911,0.22795,0.306404,0.718339,0.70179
+executive_function,working_memory,working memory,22959,0,0,0.324348,0.504944,0.383364,0.582604,0.918673,0.863017
+problem_solving,calculation_mni_final,mental arithmetic calculation,16597,0,0,0.27479,0.389347,0.344072,0.502681,0.784429,0.753088
+problem_solving,demand_mni_final,logical reasoning,10822,0,0,0.149656,0.247182,0.266878,0.37396,0.618024,0.614859
+problem_solving,global_calculationandvisuospatialandword_mni_final,problem solving reasoning,27064,0,0,0.312398,0.517403,0.32418,0.516406,0.999501,0.993792
+problem_solving,visuospatialreasoning_mni_final,visuospatial reasoning,11014,0,0,0.191246,0.316869,0.171685,0.167605,0.440141,0.427184
+problem_solving,wordproblems_mni_final,verbal problem solving,11062,0,0,0.163814,0.363406,0.260468,0.322817,0.646635,0.587778
+social,affiliation_merged,attachment and affiliation,4532,0,0,0.070284,0.086496,0.105024,0.147838,0.396834,0.368932
+social,all_merged,social cognition,33675,0,1,0.092915,0.355249,0.285147,0.483801,0.999455,0.994447
+social,others_merged,person perception of others,18799,0,0,0.038768,0.244215,0.135667,0.252779,0.823402,0.754136
+social,self_merged,self referential processing,7374,0,0,0.036796,0.205316,0.170823,0.13751,0.486753,0.491185
+social,soccomm_merged,social communication,17135,0,0,0.044579,0.182375,0.09882,0.231223,0.717225,0.634549
+vbm_of_ptsd,nonptsdgtptsd_merged,posttraumatic stress disorder gray matter,401,0,1,0.020211,0.067332,0.041325,0.0,1.0,1.0
+vbm_of_substance_use,alcohol,alcohol dependence gray matter,441,0,0,0.000567,0.0,0.003981,0.0,0.421776,0.267574
+vbm_of_substance_use,all_drug_classes,substance use disorder gray matter,214,0,1,0.020313,0.0,0.014263,0.0,1.0,1.0
+vbm_of_substance_use,cannabis,cannabis use gray matter,0,1,0,0.002529,,,,0.173396,
+vbm_of_substance_use,nicotine,nicotine smoking gray matter,0,1,0,0.009086,,0.019903,,0.171787,
+vbm_of_substance_use,opioids,opioid dependence gray matter,0,1,0,0.003525,,,,0.14939,
+vbm_of_substance_use,stimulants,stimulant use gray matter,0,1,0,0.010499,,,,0.240531,

@@ -49,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
 
     from nimare.nimads import Studyset
 
-    projects = sorted(p.parent.name for p in
+    projects = sorted(p.parent.parent.name for p in
                       (args.data_dir / "nimads").glob("*/merged/nimads_studyset.json"))
     if args.projects:
         projects = [p for p in projects if p in args.projects]
