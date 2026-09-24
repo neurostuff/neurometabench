@@ -18,6 +18,17 @@ ARMS
                  but did not pick the right analyses within it?" It is the internal reference
                  point that makes a text-to-map score interpretable.
 
+                 An OPTIMISTIC bound, not a ceiling. The benchmark records only analyses the
+                 expert selected for some target (all 2,219 belong to >= 1 target; no orphans),
+                 so this pool has already been filtered for relevance. A method that extracted
+                 every analysis an included paper reports would pool more, including irrelevant
+                 ones, and score lower. See run_pooled_baseline.py.
+
+                 Note also that the pooled arm is HANDED the expert's study list, while the
+                 text-to-map arms must find the literature from a query. The arms are not
+                 matched on what they are given, so the gap between them is not a decomposition
+                 of anything.
+
 METRICS
 
     r2        squared Pearson correlation between unthresholded maps, inside the brain mask.
@@ -98,6 +109,9 @@ QUERIES: dict[tuple[str, str], str] = {
 }
 
 _RESAMPLE_PARAMS: set[str] = set()
+# Brain masking is ON. --no-brain-mask exists only to reproduce the sensitivity check
+# reported in the Methods; it is never the number to publish. See r2().
+_BRAIN_MASK = True
 
 
 def targets() -> list[tuple[str, str]]:
@@ -150,7 +164,17 @@ def resample(img, ref):
 
 
 def r2(a: np.ndarray, g: np.ndarray) -> float | str:
-    m = common_mask(a, g)
+    """Squared Pearson correlation over voxels finite in both maps, inside the brain mask.
+
+    The mask is not cosmetic. MKDA maps are exactly 0 outside the brain, while the text-to-map
+    tools are not: after resampling, 64% of NeuroVLM's out-of-brain voxels are exactly zero
+    (agreeing with the reference's zeros, which inflates r-squared) whereas 42% of NeuroQuery's
+    are non-zero (disagreeing, which deflates it). Unmasked, those 674,146 out-of-brain voxels
+    are 75% of the correlation's n and move the arms in OPPOSITE directions -- NeuroVLM +0.096,
+    NeuroQuery -0.016 -- so an unmasked comparison partly measures how each tool treats space
+    outside the brain. Masked, NeuroVLM leads NeuroQuery 1.6x; unmasked it appears to lead 3.2x.
+    """
+    m = common_mask(a, g, brain=_BRAIN_MASK)
     if m.sum() < 2 or a[m].std() == 0 or g[m].std() == 0:
         return ""
     return round(float(np.corrcoef(a[m].ravel(), g[m].ravel())[0, 1] ** 2), 6)
@@ -183,6 +207,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pooled-dir", type=Path, default=REPO / "results" / "pooled_all_analyses",
                     help="output of scripts/run_pooled_baseline.py, one dir per project")
     ap.add_argument("--skip-neuroquery", action="store_true")
+    ap.add_argument("--no-brain-mask", action="store_true",
+                    help="Sensitivity check only: correlate over the whole volume. The "
+                         "published numbers are brain-masked -- see r2().")
     args = ap.parse_args(argv)
 
     import nibabel as nib
@@ -190,8 +217,13 @@ def main(argv: list[str] | None = None) -> int:
     global _RESAMPLE_PARAMS
     _RESAMPLE_PARAMS = set(inspect.signature(resample_to_img).parameters)
 
+    global _BRAIN_MASK
+    _BRAIN_MASK = not args.no_brain_mask
     from map_mask import brain_mask
     inside = brain_mask()
+    if not _BRAIN_MASK:
+        print("!! --no-brain-mask: r-squared over the whole volume. Sensitivity check "
+              "only, not publishable.")
 
     model = None
     if not args.skip_neuroquery:

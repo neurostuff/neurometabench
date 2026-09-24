@@ -112,11 +112,42 @@ layer, stated plainly.
 
 **R2 — Analyses, not articles, are the unit of evidence.** The load-bearing descriptive result.
 49% of studies contribute more than one analysis; a target uses a median 42% of its project's
-pool; distribution of analyses per study (max 13). Then the direct demonstration: **pooling every
-analysis in a project reproduces a given target's reference map substantially less well than the
-expert's own selection.** This is computed entirely within the benchmark — no external tool, no
-search, no screening — so it is a property of the data. It establishes that the analysis-level
-annotation carries information that an article-level resource could not encode.
+pool; distribution of analyses per study (max 13).
+
+Then the direct demonstration, computed entirely within the benchmark — no external tool, no
+search, no screening, so it is a property of the data. Pool every analysis in a project into one
+map and correlate it against each target in that project: **mean *r*² = 0.641 over 29 target
+comparisons from 8 pooled maps, but with a within-project spread from 0.17 to 0.99.** The spread
+is the argument, not the mean: within a project the pooled map is *the same map for every
+target*, so a method that cannot select analyses returns one answer to every sub-question in the
+domain. Emotion regulation, the project with the most analyses per study (2.76), is where pooling
+does worst (0.450).
+
+Per project: cue_reactivity 0.753, dementia 0.747, executive_function 0.741, problem_solving
+0.698, social 0.606, decision_making 0.496, emotion_regulation 0.450, vbm_of_substance_use 0.422.
+
+**Three caveats this arm must carry, or it overclaims.**
+
+1. **It is an optimistic bound, not a ceiling.** The benchmark records only analyses the expert
+   selected for at least one target — verified: all 2,219 belong to ≥ 1 target arm, with no
+   orphans. The analyses an expert read and rejected as irrelevant to every target were never
+   written down. So this arm pools the *union of expert-selected analyses*, a set already
+   filtered for relevance at the analysis level. A real article-level method, extracting every
+   analysis an included paper reports and selecting none, would pool strictly more — including
+   the irrelevant ones — and score lower. Report it as an optimistic bound on article-level-only
+   synthesis, never as an estimate of what a pool-everything pipeline would achieve. Closing
+   that gap means annotating the rejected analyses, which is a benchmark extension and out of
+   scope for this paper.
+2. **Five targets are the pooled set itself.** cue_reactivity/1_reward_neutral_2020,
+   dementia/all, social/all_merged, vbm_of_ptsd/nonptsdgtptsd_merged and
+   vbm_of_substance_use/all_drug_classes each select every analysis in their project, so the
+   pooled arm reproduces them at *r*² = 1.000. Excluded as circular. Two more are near-unions
+   that escape an exact-equality test — executive_function/all (259/271, *r*² = 0.994) and
+   problem_solving/global_… (281/282, *r*² = 1.000) — and should be excluded on a stated
+   fraction-of-pool threshold rather than exact equality.
+3. **It is handed the expert's study list**, while the text-to-map arms must find the literature
+   from a query. The arms are not matched on what they are given, so the gap between them is not
+   a decomposition of anything, and must not be presented as one.
 
 **R3 — Reference maps are internally consistent.** All 38 targets re-estimated under one
 estimator. Report the correspondence between our re-estimated map and the published figure where
@@ -138,6 +169,12 @@ are hard for all of them. This is what makes it a *useful* benchmark rather than
 - Limitations: nine meta-analyses from a small number of labs (sourced primarily from one
   group); screening decisions for only two; coordinate-based only; reference maps re-estimated
   under MKDA rather than each paper's own method.
+- **The rejected analyses are missing.** The benchmark annotates only analyses selected for some
+  target, so it can score whether a method picks the right analyses from a relevance-filtered
+  pool, but not whether it correctly rejects the irrelevant ones a paper also reports. That is
+  the single most valuable extension: recording, for a subset of papers, every analysis reported
+  alongside the expert's include/exclude decision. It would turn the optimistic bound in R2 into
+  a real one and make analysis-level precision measurable.
 - Future directions: **stage-wise evaluation** (search → screening → analysis selection) once
   tools expose their intermediate decisions; expansion to more meta-analyses and labs; IBMA
   targets where unthresholded maps exist.
@@ -165,12 +202,14 @@ the future stage-wise work.
 | Neurosynth | term-based association map | published tool |
 | NeuroQuery | text-to-map regression (Dockès et al. 2020) | published tool |
 | NeuroVLM | embedding/vision-language text-to-map | published tool |
-| pooled-all-analyses | every analysis in the project, MKDA | internal, tool-free |
+| project-pooled | the union of expert-selected analyses in the project, MKDA | internal, tool-free; an optimistic bound (see R2) |
 | size-matched random subset | *k* random analyses, MKDA, 500 draws | internal null |
 | expert reference | the target's own analyses | ceiling |
 
-The two internal arms matter more than they look: they bracket the external tools between "no
-selection at all" and "the right analyses," which is what makes a score interpretable.
+The two internal arms matter more than they look: they bracket the external tools between
+"the right literature, no analysis selection" and "the right analyses," which is what makes a
+score interpretable. Note that the lower bracket is optimistic — it pools only analyses the
+expert selected somewhere, never the ones they rejected (R2, caveat 1).
 
 **Metric.** Squared voxelwise Pearson correlation (*r*²) between unthresholded maps, computed
 within a common brain mask. Dice on FDR-corrected maps at *z* > 1.96 as a secondary measure —

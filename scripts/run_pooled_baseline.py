@@ -11,6 +11,26 @@ It uses no external tool, no search and no text. The gap between this arm and a 
 reference map is a property of the dataset, and it is what establishes that the analysis-level
 annotation carries information an article-level resource could not encode.
 
+Within a project this produces ONE map, compared against every target in that project -- which is
+the point: a method that cannot select analyses returns the same answer to every sub-question in
+a domain.
+
+WHAT THIS ARM IS NOT: IT IS AN OPTIMISTIC BOUND, NOT A CEILING
+
+The benchmark records only analyses the expert SELECTED for at least one target. Verified: all
+2,219 analyses across the nine projects belong to >= 1 target arm, and not one is an orphan. The
+analyses an expert read and rejected as irrelevant to every target were never written down.
+
+So "pool everything in the project" pools the union of expert-selected analyses -- a set that has
+already been filtered for relevance at the analysis level. A real article-level method, which
+extracts every analysis a included paper reports and selects none of them, would pool strictly
+more, including the irrelevant ones, and would score LOWER than this arm.
+
+This arm therefore overstates what article-level-only synthesis can achieve. Report it as an
+optimistic bound on that class of method, never as a ceiling, and never as an estimate of what
+a real pool-everything pipeline would produce. Closing the gap would require annotating the
+rejected analyses too, which is a benchmark extension and out of scope here.
+
 Writes results/pooled_all_analyses/<project>/pooled/.
 """
 
