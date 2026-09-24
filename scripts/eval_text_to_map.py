@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Benchmark published text-to-map tools against the NeuroMetaBench reference maps.
+
+THE QUESTION
+
+Automated neuroimaging meta-analysis tools take a text query and return a brain map. None of
+them exposes which studies or analyses it used, so the only evaluation available is end-to-end:
+how close is the returned map to what an expert meta-analysis of the same question produced?
+
+ARMS
+
+    neuroquery   Dockes et al. 2020, a regularised text-to-map regression over ~13k studies.
+                 Generated here from the published model.
+    neurovlm     embedding-based text-to-map. Maps are pre-generated (the model needs its own
+                 environment) and read from --neurovlm-maps.
+    pooled       every analysis in the project's studyset, meta-analysed together. No text, no
+                 tool: this is the benchmark answering "what if you pooled the right literature
+                 but did not pick the right analyses within it?" It is the internal reference
+                 point that makes a text-to-map score interpretable.
+
+METRICS
+
+    r2        squared Pearson correlation between unthresholded maps, inside the brain mask.
+              The primary measure. Text-to-map tools emit no thresholded map, so this is the
+              only metric all arms can share.
+    topk_dice Dice between the k highest-valued voxels of each map and the k suprathreshold
+              voxels of the reference, where k is taken from the reference's own FDR-corrected
+              map. Form-insensitive: it asks whether the maps point at the same places without
+              requiring the tool to produce a calibrated statistic.
+
+Writes results/text_to_map_baselines.csv.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import inspect
+import json
+import statistics as st
+import sys
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from map_mask import common_mask  # noqa: E402
+
+UNCORRECTED = "z.nii.gz"
+CORRECTED = "z_corr-FDR_method-indep.nii.gz"
+DICE_Z = 1.96
+MIN_TOPK = 50
+
+# One query per target contrast. The wording follows the construct the source meta-analysis
+# names, not the benchmark's internal column key. The whole-brain-only variants of the cue
+# reactivity targets are the same construct as their parent, so they share a query.
+QUERIES: dict[tuple[str, str], str] = {
+    ("cue_reactivity", "1_reward_neutral_2020"): "cue reactivity",
+    ("cue_reactivity", "1_reward_neutral_2020_wbonly"): "cue reactivity",
+    ("cue_reactivity", "2_drug_neutral_2020"): "drug cue reactivity",
+    ("cue_reactivity", "2_drug_neutral_2020_wbonly"): "drug cue reactivity",
+    ("cue_reactivity", "3_natural_neutral_2020"): "natural reward cue reactivity",
+    ("cue_reactivity", "3_natural_neutral_2020_wbonly"): "natural reward cue reactivity",
+    ("decision_making", "adm_july2019"): "decision making under ambiguity",
+    ("decision_making", "perceptual_dm_july2019"): "perceptual decision making",
+    ("decision_making", "rdm_july2019"): "risky decision making",
+    ("dementia", "all"): "dementia",
+    ("dementia", "decrease"): "decreased brain activity in dementia",
+    ("dementia", "functional"): "functional activation in dementia",
+    ("dementia", "structural"): "gray matter atrophy in dementia",
+    ("emotion_regulation_2022", "decrease"): "decreasing negative emotion",
+    ("emotion_regulation_2022", "increase"): "increasing emotional response",
+    ("emotion_regulation_2022", "maintain"): "maintaining emotional response",
+    ("emotion_regulation_2022", "reappraisal"): "cognitive reappraisal",
+    ("executive_function", "all"): "executive function",
+    ("executive_function", "flexibility"): "cognitive flexibility task switching",
+    ("executive_function", "inhibition"): "response inhibition",
+    ("executive_function", "working_memory"): "working memory",
+    ("problem_solving", "calculation_mni_final"): "mental arithmetic calculation",
+    ("problem_solving", "demand_mni_final"): "logical reasoning",
+    ("problem_solving",
+     "global_calculationandvisuospatialandword_mni_final"): "problem solving reasoning",
+    ("problem_solving", "visuospatialreasoning_mni_final"): "visuospatial reasoning",
+    ("problem_solving", "wordproblems_mni_final"): "verbal problem solving",
+    ("social", "affiliation_merged"): "attachment and affiliation",
+    ("social", "all_merged"): "social cognition",
+    ("social", "others_merged"): "person perception of others",
+    ("social", "self_merged"): "self referential processing",
+    ("social", "soccomm_merged"): "social communication",
+    ("vbm_of_ptsd", "nonptsdgtptsd_merged"): "posttraumatic stress disorder gray matter",
+    ("vbm_of_substance_use", "alcohol"): "alcohol dependence gray matter",
+    ("vbm_of_substance_use", "all_drug_classes"): "substance use disorder gray matter",
+    ("vbm_of_substance_use", "cannabis"): "cannabis use gray matter",
+    ("vbm_of_substance_use", "nicotine"): "nicotine smoking gray matter",
+    ("vbm_of_substance_use", "opioids"): "opioid dependence gray matter",
+    ("vbm_of_substance_use", "stimulants"): "stimulant use gray matter",
+}
+
+_RESAMPLE_PARAMS: set[str] = set()
+
+
+def targets() -> list[tuple[str, str]]:
+    """Every (project, target) the benchmark ships a reference map for."""
+    out = []
+    for ann_path in sorted(REPO.glob("data/nimads/*/merged/nimads_annotation.json")):
+        project = ann_path.parent.parent.name
+        ann = json.loads(ann_path.read_text())
+        ann = ann[0] if isinstance(ann, list) else ann
+        for col in sorted(k for k, v in (ann.get("note_keys") or {}).items() if v == "boolean"):
+            out.append((project, col))
+    return out
+
+
+def reference_dir(project: str, target: str) -> Path | None:
+    """analysis/<project>/<target>, tolerating the case differences in social/."""
+    base = REPO / "analysis" / project
+    exact = base / target
+    if (exact / UNCORRECTED).exists():
+        return exact
+    for cand in base.glob("*"):
+        if cand.name.lower().replace("-", "_") == target.lower() and \
+                (cand / UNCORRECTED).exists():
+            return cand
+    return None
+
+
+def resample(img, ref):
+    from nilearn.image import resample_to_img
+    kw = dict(interpolation="continuous", force_resample=True)
+    if "copy_header" in _RESAMPLE_PARAMS:
+        kw["copy_header"] = True
+    return resample_to_img(img, ref, **kw)
+
+
+def r2(a: np.ndarray, g: np.ndarray) -> float | str:
+    m = common_mask(a, g)
+    if m.sum() < 2 or a[m].std() == 0 or g[m].std() == 0:
+        return ""
+    return round(float(np.corrcoef(a[m].ravel(), g[m].ravel())[0, 1] ** 2), 6)
+
+
+def top_k_mask(a: np.ndarray, k: int, inside: np.ndarray) -> np.ndarray:
+    """The k highest-valued voxels within the brain mask."""
+    vals = np.where(inside & np.isfinite(a), a, -np.inf)
+    idx = np.argpartition(vals.ravel(), -k)[-k:]
+    m = np.zeros(a.size, dtype=bool)
+    m[idx] = True
+    return m.reshape(a.shape)
+
+
+def top_k_dice(a: np.ndarray, g_supra: np.ndarray, k: int, inside: np.ndarray) -> float:
+    ma = top_k_mask(a, k, inside)
+    inter = int((ma & g_supra).sum())
+    total = int(ma.sum()) + int(g_supra.sum())
+    return 0.0 if total == 0 else round(2.0 * inter / total, 6)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--output", type=Path, default=REPO / "results" / "text_to_map_baselines.csv")
+    ap.add_argument("--neurovlm-maps", type=Path, default=REPO / "data" / "neurovlm_maps",
+                    help="pre-generated NeuroVLM maps, named <project>__<target>.nii.gz")
+    ap.add_argument("--neuroquery-cache", type=Path, default=REPO / "results" / "neuroquery_maps",
+                    help="where generated NeuroQuery maps are written")
+    ap.add_argument("--pooled-dir", type=Path, default=REPO / "results" / "pooled_all_analyses",
+                    help="output of scripts/run_pooled_baseline.py, one dir per project")
+    ap.add_argument("--skip-neuroquery", action="store_true")
+    args = ap.parse_args(argv)
+
+    import nibabel as nib
+    from nilearn.image import resample_to_img
+    global _RESAMPLE_PARAMS
+    _RESAMPLE_PARAMS = set(inspect.signature(resample_to_img).parameters)
+
+    from map_mask import brain_mask
+    inside = brain_mask()
+
+    model = None
+    if not args.skip_neuroquery:
+        from neuroquery import fetch_neuroquery_model, NeuroQueryModel
+        print("loading the NeuroQuery model")
+        model = NeuroQueryModel.from_data_dir(fetch_neuroquery_model())
+    args.neuroquery_cache.mkdir(parents=True, exist_ok=True)
+
+    rows, notes = [], []
+    for project, target in targets():
+        rd = reference_dir(project, target)
+        if rd is None:
+            notes.append(f"{project}/{target}: no reference map")
+            continue
+        ref_img = nib.load(str(rd / UNCORRECTED))
+        g = ref_img.get_fdata()
+
+        # k and the suprathreshold set come from the reference's own corrected map.
+        corr = rd / CORRECTED
+        g_supra = (nib.load(str(corr)).get_fdata() > DICE_Z) & inside if corr.exists() \
+            else np.zeros_like(g, dtype=bool)
+        k = int(g_supra.sum())
+        degenerate = k == 0
+
+        row = {"project": project, "target": target,
+               "query": QUERIES.get((project, target), ""),
+               "reference_suprathreshold_voxels": k,
+               "reference_degenerate": int(degenerate)}
+
+        # --- NeuroQuery
+        query = QUERIES.get((project, target))
+        if model is not None and query:
+            pred = resample(model(query)["brain_map"], ref_img)
+            nib.save(pred, args.neuroquery_cache / f"{project}__{target}.nii.gz")
+            a = np.asarray(pred.dataobj)
+            row["neuroquery_r2"] = r2(a, g)
+            row["neuroquery_topk_dice"] = (top_k_dice(a, g_supra, k, inside)
+                                           if k >= MIN_TOPK else "")
+        elif not query:
+            notes.append(f"{project}/{target}: no query defined")
+
+        # --- NeuroVLM (pre-generated)
+        nv = args.neurovlm_maps / f"{project}__{target}.nii.gz"
+        if nv.exists():
+            nvr = resample(nib.load(str(nv)), ref_img)
+            a = np.asarray(nvr.dataobj)
+            row["neurovlm_r2"] = r2(a, g)
+            row["neurovlm_topk_dice"] = top_k_dice(a, g_supra, k, inside) if k >= MIN_TOPK else ""
+        else:
+            notes.append(f"{project}/{target}: no NeuroVLM map")
+
+        # --- pooled-all-analyses (internal, tool-free)
+        pooled = args.pooled_dir / project / "pooled" / UNCORRECTED
+        if pooled.exists():
+            a = nib.load(str(pooled)).get_fdata()
+            if a.shape == g.shape:
+                row["pooled_r2"] = r2(a, g)
+                row["pooled_topk_dice"] = (top_k_dice(a, g_supra, k, inside)
+                                           if k >= MIN_TOPK else "")
+        rows.append(row)
+
+    if not rows:
+        print("nothing evaluated", file=sys.stderr)
+        return 1
+
+    fields = ["project", "target", "query", "reference_suprathreshold_voxels",
+              "reference_degenerate", "neuroquery_r2", "neuroquery_topk_dice",
+              "neurovlm_r2", "neurovlm_topk_dice", "pooled_r2", "pooled_topk_dice"]
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k2: r.get(k2, "") for k2 in fields})
+
+    scored = [r for r in rows if not r["reference_degenerate"]]
+    print(f"\n{len(rows)} target contrasts; {len(scored)} with a non-empty reference map")
+    for arm in ("neuroquery", "neurovlm", "pooled"):
+        v = [float(r[f"{arm}_r2"]) for r in scored if r.get(f"{arm}_r2") not in ("", None)]
+        d = [float(r[f"{arm}_topk_dice"]) for r in scored
+             if r.get(f"{arm}_topk_dice") not in ("", None)]
+        if v:
+            print(f"  {arm:<12} mean r2 {st.mean(v):.3f}  median {st.median(v):.3f}  n={len(v)}"
+                  + (f"   |  top-k dice mean {st.mean(d):.3f} (n={len(d)})" if d else ""))
+    deg = [f"{r['project']}/{r['target']}" for r in rows if r["reference_degenerate"]]
+    if deg:
+        print(f"\n  reference map has no suprathreshold voxel (cannot be scored on overlap): "
+              f"{', '.join(deg)}")
+    for n in notes:
+        print(f"  note: {n}")
+    print(f"\n  wrote {args.output.relative_to(REPO)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
