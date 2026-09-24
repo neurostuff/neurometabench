@@ -14,25 +14,34 @@ channels = ["conda-forge"]
 platforms = ["linux-64", "win-64"]
 
 [tool.pixi.dependencies]
-python = ">=3.10,<3.13"
-pandas = ">=2.3.3,<3"
+# 3.11 is the interpreter the committed reference maps were built under.
+python = ">=3.11,<3.12"
+# numpy < 2: NiMARE 0.2.1 / nilearn 0.10.1 still use np.bool8 and other
+# aliases removed in numpy 2.
+numpy = "<2"
+pandas = ">=2.0,<3"
 requests = ">=2.32.5,<3"
 openpyxl = ">=3.1.5,<4"
 ipython = ">=9.6.0,<10"
 pip = "*"
+setuptools = "<81"   # nilearn 0.10.1 imports pkg_resources, dropped in setuptools 81
 rapidfuzz = ">=3.0.0,<4"
 scikit-learn = ">=1.4,<2"
 pydantic = ">=2,<3"
-nilearn = ">=0.10.1,<0.13"
+# NiMARE 0.2.1 imports nilearn._utils.load_niimg, which moved after 0.10.x.
+# 0.10.1 is the version the reference maps were built against.
+nilearn = "==0.10.1"
 
 [tool.pixi.pypi-dependencies]
-autonima = { path = "../autonima", editable = true }
-nimare = { git = "https://github.com/neurostuff/NiMARE.git" }
+# Pinned: the committed reference maps in analysis/ reproduce exactly under 0.2.1
+# (verified to 2.4e-07), and the companion evaluation uses the same version.
+# Git master (0.22.0rc1) gives r = 0.96 against these maps -- a different ground
+# truth. Do not move this without regenerating every reference map.
+nimare = "==0.2.1"
 pubget = { git = "https://github.com/neuroquery/pubget" }
 
 [tool.pixi.activation.env]
 PYTHONNOUSERSITE = "1"
 
 [tool.pixi.tasks]
-install-autonima = "pip install -e ../autonima --no-deps"
-install-nimare = "pip install -e ../NiMARE"
+# (no install-nimare task: an editable ../NiMARE would silently defeat the pin above)

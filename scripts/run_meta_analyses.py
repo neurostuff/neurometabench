@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Run meta-analyses for merged NiMADS datasets via autonima.meta.
+Run meta-analyses for merged NiMADS datasets.
 
 This script discovers merged NiMADS studysets in data/nimads/<project>/merged,
 expects a companion nimads_annotation.json file, and delegates meta-analysis
-execution to autonima.meta.
+execution to scripts/nimads_meta.py, which calls NiMARE directly.
 """
 
 import argparse
@@ -12,7 +12,8 @@ import json
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional
-from autonima import meta as autonima_meta
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nimads_meta  # noqa: E402
 
 
 def is_argument_explicitly_set(argv: List[str], flag: str) -> bool:
@@ -176,7 +177,7 @@ Examples:
 
     include_ids: Optional[set[str]] = None
     try:
-        include_ids = autonima_meta.load_include_ids(args.include_ids)
+        include_ids = nimads_meta.load_include_ids(args.include_ids)
     except FileNotFoundError as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1
@@ -250,7 +251,7 @@ Examples:
             project_output_dir = args.analysis_dir / project
 
         try:
-            results = autonima_meta.run_meta_analyses_from_files(
+            results = nimads_meta.run_meta_analyses_from_files(
                 studyset_file=studyset_file,
                 annotation_file=annotation_file,
                 output_dir=project_output_dir,
