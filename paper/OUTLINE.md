@@ -158,8 +158,44 @@ one is recoverable, and flag the known exceptions (contrasts whose source paper 
 significant result; contrasts whose source pooled coordinates across studies).
 
 **R4 — Benchmarking published automated tools.** End-to-end map recovery only (see *Evaluation
-design*). Per-tool correspondence with the 38 reference maps, by project and pooled, against the
-internal reference points from R2.
+design*). Mean *r*² against the 38 reference maps, inside the brain mask, degenerate references
+excluded (pooled also excludes umbrella targets):
+
+| arm | density | uniformity | association |
+|---|---|---|---|
+| NeuroQuery | 0.092 (n=34) | 0.097 | 0.079 |
+| NeuroVLM | 0.146 (n=31) | 0.183 | 0.032 |
+| project-pooled | 0.615 (n=27) | 0.584 | 0.155 |
+
+Published text-to-map tools recover an expert meta-analytic map at *r*² ≈ 0.09–0.15, against
+0.615 for simply pooling the right literature with no analysis-level selection. The arms are not
+matched on what they are given (R2, caveat 3), so this is a description of where each method
+lands, not a decomposition.
+
+**The three reference flavours settle a question a reviewer will raise.** Density is forward
+inference; `association` is the chi-squared reverse-inference map — "where is activation
+selective for this topic rather than for the literature at large" — which is closer to what a
+text-to-map tool arguably produces. Scoring against it does *not* rescue the tools: NeuroQuery is
+flat to slightly worse (0.092 → 0.079) and NeuroVLM collapses (0.146 → 0.032). The decisive
+evidence is the pooled arm, which is real coordinate data from exactly the right studies and
+falls from 0.615 to 0.155. If association were the fairer yardstick, that arm would hold up on
+it. `uniformity` tracks density closely, which is the sanity check that the chi-squared machinery
+is behaving.
+
+**The one systematic exception is modality, not inference direction.** All six targets where
+association helps NeuroQuery by > 0.05 come from the three projects with a structural component
+— dementia, vbm_of_ptsd, vbm_of_substance_use — and no purely-fMRI project benefits. Neurosynth
+and NeuroQuery are functional-activation corpora, so on VBM targets the association test
+partially corrects for the tools being unable to represent structural findings at all. Absolute
+scores there stay at 0.05–0.15, so it is a partial correction to near-zero, not a rescue. That
+the benchmark separates methods by modality is itself a result.
+
+**Query sensitivity must be reported alongside this.** Wording swings a single target by up to 7×
+(`executive_function/inhibition`: 0.035 for "inhibition", 0.234 for "response inhibition"; mean
+spread 0.055 across ten probed targets). The shipped queries are the best of their sampled
+variants in 6 of 10 targets, so there is no evidence the tools are disadvantaged — but the
+queries are fixed by a stated rule and never selected on benchmark score, and the spread belongs
+in the paper.
 
 **R5 — What the benchmark discriminates.** Where the tools agree and diverge; which target types
 are hard for all of them. This is what makes it a *useful* benchmark rather than a leaderboard.

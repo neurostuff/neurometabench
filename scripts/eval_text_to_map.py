@@ -59,6 +59,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from map_mask import common_mask  # noqa: E402
 
 UNCORRECTED = "z.nii.gz"
+# Chi-squared reference flavours, produced by scripts/run_chi2_meta.py. `association` is the
+# reverse-inference map: activation selective for this topic rather than for the literature at
+# large. Scored alongside density so the paper can answer "are these tools being penalised for
+# doing reverse inference?" rather than assume either way.
+CHI2_FLAVOURS = {"uniformity": "z_desc-uniformity.nii.gz",
+                 "association": "z_desc-association.nii.gz"}
 CORRECTED = "z_corr-FDR_method-indep.nii.gz"
 DICE_Z = 1.96
 MIN_TOPK = 50
@@ -213,6 +219,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="where generated NeuroQuery maps are written")
     ap.add_argument("--pooled-dir", type=Path, default=REPO / "results" / "pooled_all_analyses",
                     help="output of scripts/run_pooled_baseline.py, one dir per project")
+    ap.add_argument("--chi2-dir", type=Path,
+                    default=REPO / "results" / "chi2_neurosynth_v7",
+                    help="MKDA chi-squared references; those columns are skipped when absent")
     ap.add_argument("--skip-neuroquery", action="store_true")
     ap.add_argument("--no-brain-mask", action="store_true",
                     help="Sensitivity check only: correlate over the whole volume. The "
@@ -262,12 +271,15 @@ def main(argv: list[str] | None = None) -> int:
                "umbrella_target": int(is_umbrella),
                "fraction_of_project_pool": pool_frac}
 
+        arm_arrays: dict[str, np.ndarray] = {}
+
         # --- NeuroQuery
         query = QUERIES.get((project, target))
         if model is not None and query:
             pred = resample(model(query)["brain_map"], ref_img)
             nib.save(pred, args.neuroquery_cache / f"{project}__{target}.nii.gz")
             a = np.asarray(pred.dataobj)
+            arm_arrays["neuroquery"] = a
             row["neuroquery_r2"] = r2(a, g)
             row["neuroquery_topk_dice"] = (top_k_dice(a, g_supra, k, inside)
                                            if k >= MIN_TOPK else "")
@@ -279,6 +291,7 @@ def main(argv: list[str] | None = None) -> int:
         if nv.exists():
             nvr = resample(nib.load(str(nv)), ref_img)
             a = np.asarray(nvr.dataobj)
+            arm_arrays["neurovlm"] = a
             row["neurovlm_r2"] = r2(a, g)
             row["neurovlm_topk_dice"] = top_k_dice(a, g_supra, k, inside) if k >= MIN_TOPK else ""
         else:
@@ -289,9 +302,20 @@ def main(argv: list[str] | None = None) -> int:
         if pooled.exists():
             a = nib.load(str(pooled)).get_fdata()
             if a.shape == g.shape:
+                arm_arrays["pooled"] = a
                 row["pooled_r2"] = r2(a, g)
                 row["pooled_topk_dice"] = (top_k_dice(a, g_supra, k, inside)
                                            if k >= MIN_TOPK else "")
+        # --- the same arms, scored against the chi-squared reference flavours
+        for flavour, fname in CHI2_FLAVOURS.items():
+            fpath = args.chi2_dir / project / target / fname
+            if not fpath.exists():
+                continue
+            gf = nib.load(str(fpath)).get_fdata()
+            for arm, a in arm_arrays.items():
+                if a.shape == gf.shape:
+                    row[f"{arm}_r2_{flavour}"] = r2(a, gf)
+
         rows.append(row)
 
     if not rows:
@@ -301,7 +325,10 @@ def main(argv: list[str] | None = None) -> int:
     fields = ["project", "target", "query", "reference_suprathreshold_voxels",
               "reference_degenerate", "umbrella_target", "fraction_of_project_pool",
               "neuroquery_r2", "neuroquery_topk_dice",
-              "neurovlm_r2", "neurovlm_topk_dice", "pooled_r2", "pooled_topk_dice"]
+              "neurovlm_r2", "neurovlm_topk_dice", "pooled_r2", "pooled_topk_dice",
+              "neuroquery_r2_uniformity", "neuroquery_r2_association",
+              "neurovlm_r2_uniformity", "neurovlm_r2_association",
+              "pooled_r2_uniformity", "pooled_r2_association"]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
@@ -327,6 +354,20 @@ def main(argv: list[str] | None = None) -> int:
            for r in rows if r["umbrella_target"]]
     if umb:
         print(f"\n  umbrella, excluded from the pooled arm as circular: {', '.join(umb)}")
+    if any(r.get("neuroquery_r2_association") not in ("", None) for r in rows):
+        print(f"\n  r2 by reference flavour (degenerate excluded; pooled also excludes umbrella)")
+        print(f"  {'arm':<13}" + "".join(f"{f:>16}" for f in
+                                         ("density", "uniformity", "association")))
+        for arm in ("neuroquery", "neurovlm", "pooled"):
+            elig = [r for r in scored if not (arm == "pooled" and r["umbrella_target"])]
+            line = f"  {arm:<13}"
+            for f, col in (("density", f"{arm}_r2"),
+                           ("uniformity", f"{arm}_r2_uniformity"),
+                           ("association", f"{arm}_r2_association")):
+                v = [float(r[col]) for r in elig if r.get(col) not in ("", None)]
+                line += f"{st.mean(v):>10.3f} (n={len(v):>2})" if v else f"{'--':>16}"
+            print(line)
+
     deg = [f"{r['project']}/{r['target']}" for r in rows if r["reference_degenerate"]]
     if deg:
         print(f"\n  reference map has no suprathreshold voxel (cannot be scored on overlap): "
