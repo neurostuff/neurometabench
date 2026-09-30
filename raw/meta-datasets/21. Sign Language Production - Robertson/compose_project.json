@@ -1,0 +1,236 @@
+{
+ "compose_project_id": "GAjBLCxLHFra",
+ "project_name": "Robertson Master's Thesis",
+ "owner": "Grace Robertson",
+ "url": "https://compose.neurosynth.org/projects/GAjBLCxLHFra",
+ "source_backup": "neurosynth-compose production backup 2026-09-30",
+ "studyset_snapshot_id": "arDiEYTaWNj4",
+ "annotation_snapshot_id": "29r8eNs9hkgh",
+ "imports": [
+  {
+   "id": "a7aa827c-0c0d-4281-a466-138277535ed9",
+   "date": "2025-10-13T15:24:02.741Z",
+   "name": "PubMed imported studies",
+   "numImported": 489,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "9903b9fd-b7ad-486a-b8cd-73039ec93f9d",
+   "date": "2025-10-13T15:25:16.225Z",
+   "name": "Sign language production",
+   "numImported": 15,
+   "importModeUsed": "NEUROSTORE_IMPORT",
+   "neurostoreSearchParams": "genericSearchStr=Sign+language+production&sortBy=relevance&pageOfResults=1&descOrder=true&pageSize=10&source=all&dataType=all&level=group&flat=true&info=true"
+  },
+  {
+   "id": "1f44e277-c0ba-4572-84e3-d78f76796dee",
+   "date": "2025-10-13T15:25:47.874Z",
+   "name": "Production of Sign Language",
+   "numImported": 15,
+   "importModeUsed": "NEUROSTORE_IMPORT",
+   "neurostoreSearchParams": "genericSearchStr=Production+of+Sign+Language&sortBy=relevance&pageOfResults=1&descOrder=true&pageSize=10&source=all&dataType=all&level=group&flat=true&info=true"
+  },
+  {
+   "id": "5ea38854-08ac-4b70-ba19-59cfda2f0b2a",
+   "date": "2025-10-13T15:26:06.072Z",
+   "name": "Sign language",
+   "numImported": 97,
+   "importModeUsed": "NEUROSTORE_IMPORT",
+   "neurostoreSearchParams": "genericSearchStr=Sign+language&sortBy=relevance&pageOfResults=1&descOrder=true&pageSize=10&source=all&dataType=all&level=group&flat=true&info=true"
+  },
+  {
+   "id": "402ad250-613a-4cc7-b78c-1868f7fba31a",
+   "date": "2025-10-13T17:06:47.822Z",
+   "name": "From reference sections in other articles",
+   "numImported": 13,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "9546c166-5500-42a7-b3a8-3adcfadd3e2b",
+   "date": "2025-10-17T19:34:06.916Z",
+   "name": "12965045",
+   "numImported": 1,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "af801acc-b266-4976-89c3-91b2bd980439",
+   "date": "2025-10-18T01:04:00.721Z",
+   "name": "21909174",
+   "numImported": 1,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "b69d3455-3055-42e4-9fc5-7c98ff6ab719",
+   "date": "2025-10-18T01:04:54.787Z",
+   "name": "23249348",
+   "numImported": 1,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "17133bee-d772-4953-912d-7d5895ef60da",
+   "date": "2025-10-18T01:05:52.703Z",
+   "name": "15010234",
+   "numImported": 1,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "854f5b5f-6a9e-4143-bc71-af0dcef888e5",
+   "date": "2025-10-18T01:07:40.988Z",
+   "name": "27459390",
+   "numImported": 1,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "02b68d72-02c3-4cd0-9f16-5fcf15793f6f",
+   "date": "2025-10-18T01:08:24.504Z",
+   "name": "12427567",
+   "numImported": 1,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "3fd74b9d-98ab-45a2-9136-90c36ad660e4",
+   "date": "2025-10-24T23:56:44.054Z",
+   "name": "22658973",
+   "numImported": 1,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "071f7fd4-3a91-479e-a7d9-1e45bad89504",
+   "date": "2025-11-07T17:04:14.664Z",
+   "name": "Spoken language",
+   "numImported": 21,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "503c6815-d803-4ec2-878a-5ae6f57f1abc",
+   "date": "2025-11-10T13:24:51.174Z",
+   "name": "(naming) AND (fMRI OR PET) AND (object)",
+   "numImported": 157,
+   "importModeUsed": "NEUROSTORE_IMPORT",
+   "neurostoreSearchParams": "genericSearchStr=%28naming%29+AND+%28fMRI+OR+PET%29+AND+%28object%29&sortBy=relevance&pageOfResults=1&descOrder=true&pageSize=10&source=all&dataType=all&level=group&flat=true&info=true"
+  },
+  {
+   "id": "849dea1f-e0a5-434b-acc2-61914901687a",
+   "date": "2025-11-10T13:28:32.322Z",
+   "name": "(lexical selection) AND (fMRI OR PET)",
+   "numImported": 48,
+   "importModeUsed": "NEUROSTORE_IMPORT",
+   "neurostoreSearchParams": "genericSearchStr=%28lexical+selection%29+AND+%28fMRI+OR+PET%29&sortBy=relevance&pageOfResults=1&descOrder=true&pageSize=10&source=all&dataType=all&level=group&flat=true&info=true"
+  },
+  {
+   "id": "7c4e0bb2-fab8-42a0-a154-4834c73ae4a8",
+   "date": "2025-11-10T18:01:01.404Z",
+   "name": "11410949",
+   "numImported": 1,
+   "importModeUsed": "PUBMED_IMPORT"
+  },
+  {
+   "id": "8949d83a-ff50-4b75-a4ef-19935de1b512",
+   "name": "10493894",
+   "importModeUsed": "PUBMED_IMPORT",
+   "numImported": 1,
+   "date": "2025-12-07T22:08:41.339Z"
+  },
+  {
+   "id": "74019c86-7a07-4974-ba9b-1f0a421d0a27",
+   "name": "10417250",
+   "importModeUsed": "PUBMED_IMPORT",
+   "numImported": 1,
+   "date": "2025-12-07T22:47:10.015Z"
+  },
+  {
+   "id": "45f3eddc-aed5-47f5-ab68-15d740f57c72",
+   "name": "11287136",
+   "importModeUsed": "PUBMED_IMPORT",
+   "numImported": 1,
+   "date": "2025-12-07T22:50:20.982Z"
+  },
+  {
+   "id": "b84297f1-f435-48e2-bd20-1154836eb354",
+   "name": "24695697",
+   "importModeUsed": "PUBMED_IMPORT",
+   "numImported": 1,
+   "date": "2025-12-07T23:08:45.552Z"
+  },
+  {
+   "id": "d7dff180-0eed-40fc-ba92-5b918fd9d39b",
+   "name": "12953304",
+   "importModeUsed": "PUBMED_IMPORT",
+   "numImported": 1,
+   "date": "2026-02-02T17:41:40.182Z"
+  },
+  {
+   "id": "cde1b90e-036e-4132-a4ea-0ef201c2cd24",
+   "name": "16494687",
+   "importModeUsed": "PUBMED_IMPORT",
+   "numImported": 1,
+   "date": "2026-02-02T17:50:46.110Z"
+  }
+ ],
+ "exclusion_tags_by_stage": {
+  "identification": [
+   "Duplicate"
+  ],
+  "screening": [
+   "Irrelevant",
+   "Not a production task",
+   "Not congenitally deaf",
+   "Resting-state"
+  ],
+  "eligibility": [
+   "Reports not retrieved",
+   "Insufficient Details",
+   "Limited Rigor",
+   "Out of scope",
+   "Resting state study",
+   "Comprehension tasks",
+   "Participants have neurological disorder(s)",
+   "Not fMRI or PET",
+   "Reviews",
+   "Not adult participants",
+   "Using hearing assistive technology",
+   "Not deaf",
+   "No whole brain coordinates reported",
+   "Processing task",
+   "Comprehension task",
+   "Lesion study",
+   "No imaging done",
+   "Not single word production",
+   "Not SL",
+   "Late learners",
+   "Covert production",
+   "Healthy older participants",
+   "Multilingual participants"
+  ]
+ },
+ "meta_analyses": [
+  {
+   "id": "rAtZMFUX7ksZ",
+   "name": "Global (FWE)",
+   "filter": "included",
+   "estimator": "ALE",
+   "corrector": "FWECorrector"
+  },
+  {
+   "id": "7ASkxynbqkLt",
+   "name": "Sign language (family wise)",
+   "filter": "Sign language",
+   "estimator": "ALE",
+   "corrector": "FWECorrector"
+  },
+  {
+   "id": "ZMwT8imPuwvt",
+   "name": "Spoken language (family wise)",
+   "filter": "Spoken language",
+   "estimator": "ALE",
+   "corrector": "FWECorrector"
+  },
+  {
+   "id": "hxsK9XJ4p2cW",
+   "name": "Subtraction (family wise)",
+   "filter": "Sign language",
+   "estimator": "ALESubtraction",
+   "corrector": "FWECorrector"
+  }
+ ]
+}

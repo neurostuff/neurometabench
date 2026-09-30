@@ -1,0 +1,679 @@
+{
+ "id": "annotation_sign_language_production_merged_studyset",
+ "name": "sign_language_production_merged_annotations",
+ "description": "Analysis inclusion columns from the Neurosynth Compose annotation snapshot.",
+ "metadata": {
+  "project": "sign_language_production",
+  "compose_annotation_id": "tJKDpwLAjr2M",
+  "source_columns": {
+   "included": "all",
+   "Sign language": "sign_language",
+   "Spoken language": "spoken_language"
+  }
+ },
+ "note_keys": {
+  "all": "boolean",
+  "sign_language": "boolean",
+  "spoken_language": "boolean"
+ },
+ "studyset": "sign_language_production_merged_studyset",
+ "notes": [
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "PfJYoqBHMR52",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "jjdEvT5tjTQo",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "ccrD6Ezm5vYV",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "GcXXjxb6dw5r",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "pozRxHRpNKW8",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "9jmUJHJYtiTg",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "F4Nc8kEUMD7g",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "y4Aongugkrar",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "FPNPGGqAg3gj",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "qPKGU5eE2Psv",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "eTHCX2PQxhCS",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "WNTV5KBeH7Ga",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "GDC6V9SJL92o",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "ML83seyBN6BH",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "XezRQJxC9mWY",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "yqG4z3DCKHhn",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "PtYqiTKZBPEw",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "5RZDiSkUxDfW",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "HFBegjcz4Xs9",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "TvqewDXwnjKN",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "i8gAgy8VrhEo",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "XzMEFUNEBPFp",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "ptY9iQ7REMiv",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": false
+   },
+   "analysis": "pGCNyjDrCn67",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "mKQjayHe4zQi",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "H7wE3wwj5tYC",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "YG2qJi8n93Cz",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "sbJtvLSGEmSX",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "W7NiSn95ifdN",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "dfPyAA5xMPoD",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "BgrmYPByCHsS",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "MDgxhJk67odv",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "y6wCajWkD3mo",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "tfmWcMyJ23xh",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "V3LX7CXocdCr",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "MYHzfhptrXgx",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "SNkC6852gQsu",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "VC5RJfrGuTkY",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "2aCBAmYoQUVE",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "VfAyCEELVmXV",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "sW3S6Uyzy9LV",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "UvYqEk5Uqmxg",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "yKaKPHCuc3fh",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "3fFFMCcAwv7a",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "3GShunPiVn3R",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "wV95VRRtGjfg",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "V5a3EHQz4ubB",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "MeDdqvenTobA",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "Z9uyZH9TKqZ7",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "ruGKRSGo3NsM",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "JCdaRqMT3PpK",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "VtU6yggok3mh",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "hRX6vZxDZsy8",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "EvS8Et4rugGW",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "8qn9SJ8snTHB",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "cZFF48hA6u26",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "sUzR7puczYJ5",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "cxBCqnG3WKWB",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "gwBnwYwprgbe",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "XwZQVHzoav5f",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "hZ3PZVdMyGyq",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "zpc92YZJ3S3R",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "XFNZjRDTfWix",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "wkcpYGt3yb4x",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "cx4iz8dU36dN",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "DF4ZdPnutGuu",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "3s2W6wLguNKH",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": false,
+    "spoken_language": true
+   },
+   "analysis": "4UJPqH9vW2ek",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "txFQNPQp8rAL",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "25Anr3eX7eNn",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "7ro89jBszDxs",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "tsDL6quq22jU",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  },
+  {
+   "note": {
+    "all": true,
+    "sign_language": true,
+    "spoken_language": false
+   },
+   "analysis": "vebbV7oQyrsN",
+   "annotation": "annotation_sign_language_production_merged_studyset"
+  }
+ ]
+}
