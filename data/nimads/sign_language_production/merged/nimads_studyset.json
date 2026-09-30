@@ -1,0 +1,10450 @@
+{
+ "id": "sign_language_production_merged_studyset",
+ "name": "sign_language_production merged studyset",
+ "description": "Converted from Neurosynth Compose studyset snapshot 6dsiPLkkriBs.",
+ "studies": [
+  {
+   "id": "16494687",
+   "name": "Desai_2006",
+   "authors": "Desai, Rutvik;Conant, Lisa L;Waldron, Eric;Binder, Jeffrey R",
+   "publication": "Journal of cognitive neuroscience",
+   "metadata": {
+    "pmid": "16494687",
+    "doi": "10.1162/089892906775783633",
+    "title": "fMRI of Past Tense Processing: The Effects of Phonological Complexity                     and Task Difficulty",
+    "year": 2006,
+    "neurostore_study_id": "HguWz8y385KW",
+    "sample_size": 25
+   },
+   "analyses": [
+    {
+     "id": "ptY9iQ7REMiv",
+     "name": "Generate irregular verbs - read irregular present verbs",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -50.0,
+        2.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        13.0,
+        7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        7.0,
+        47.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        -45.0,
+        33.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        -10.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -14.0,
+        0.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        12.0,
+        1.0,
+        11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        -3.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -23.0,
+        -72.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        44.0,
+        13.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -13.0,
+        -1.0,
+        1.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        27.0,
+        -65.0,
+        27.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -3.0,
+        -19.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -17.0,
+        -67.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -62.0,
+        -38.0,
+        39.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        39.0,
+        -9.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        -53.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        -22.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        25.0,
+        -66.0,
+        51.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        46.0,
+        25.0,
+        23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        -90.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -10.0,
+        -88.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        41.0,
+        -9.0,
+        56.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        -83.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -6.0,
+        -33.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        25.0,
+        41.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.0,
+        21.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        53.0,
+        -55.0,
+        25.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -53.0,
+        -66.0,
+        33.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       25
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "ptY9iQ7REMiv"
+     },
+     "study_id": "16494687"
+    },
+    {
+     "id": "pGCNyjDrCn67",
+     "name": "Generate irregular - generate regular verbs",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        5.0,
+        1.0,
+        7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -52.0,
+        37.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        34.0,
+        -64.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -45.0,
+        -1.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        43.0,
+        13.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        33.0,
+        -8.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        46.0,
+        23.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -9.0,
+        26.0,
+        39.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        -73.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        -19.0,
+        1.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        30.0,
+        4.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       25
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "pGCNyjDrCn67"
+     },
+     "study_id": "16494687"
+    },
+    {
+     "id": "XzMEFUNEBPFp",
+     "name": "Generate regular verbs - read regular present verbs",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -49.0,
+        1.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        7.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -24.0,
+        11.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -49.0,
+        -57.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        -33.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        43.0,
+        -8.0,
+        33.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -33.0,
+        -46.0,
+        39.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        39.0,
+        18.0,
+        -3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -27.0,
+        -66.0,
+        43.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        42.0,
+        -53.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -45.0,
+        22.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        44.0,
+        -38.0,
+        45.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        63.0,
+        -8.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        -25.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        14.0,
+        27.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.0,
+        -91.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        40.0,
+        -31.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        24.0,
+        -67.0,
+        51.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        -7.0,
+        17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        56.0,
+        -36.0,
+        5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        47.0,
+        30.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        -62.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        45.0,
+        -64.0,
+        25.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        -61.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        44.0,
+        -7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        -25.0,
+        -12.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       25
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "XzMEFUNEBPFp"
+     },
+     "study_id": "16494687"
+    }
+   ]
+  },
+  {
+   "id": "12953304",
+   "name": "Abrahams S_2003",
+   "authors": "Abrahams S, Goldstein LH, Simmons A, Brammer MJ, Williams SC, Giampietro VP, Andrew CM, Leigh PN",
+   "publication": "Human brain mapping",
+   "metadata": {
+    "pmid": "12953304",
+    "doi": "10.1002/hbm.10126",
+    "title": "Functional magnetic resonance imaging of verbal fluency and confrontation naming  using compressed image acquisition to permit overt responses.",
+    "year": 2003,
+    "neurostore_study_id": "gWjh27sVarEt",
+    "sample_size": 18
+   },
+   "analyses": [
+    {
+     "id": "ruGKRSGo3NsM",
+     "name": "Overt verbal fluency",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        -46.0,
+        0.0,
+        26.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -46.0,
+        7.0,
+        31.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -31.0,
+        24.0,
+        20.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        4.0,
+        7.0,
+        37.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -38.0,
+        4.0,
+        37.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -4.0,
+        0.0,
+        42.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        11.0,
+        13.0,
+        31.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -4.0,
+        0.0,
+        48.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -42.0,
+        26.0,
+        15.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -35.0,
+        -4.0,
+        42.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -35.0,
+        -17.0,
+        48.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -14.0,
+        -7.0,
+        15.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -48.0,
+        10.0,
+        4.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -38.0,
+        30.0,
+        9.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -7.0,
+        23.0,
+        26.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -42.0,
+        17.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -38.0,
+        20.0,
+        -7.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        31.0,
+        30.0,
+        26.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -48.0,
+        10.0,
+        9.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -4.0,
+        -70.0,
+        -7.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -14.0,
+        0.0,
+        9.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -20.0,
+        -77.0,
+        26.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       18
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "ruGKRSGo3NsM"
+     },
+     "study_id": "12953304"
+    },
+    {
+     "id": "JCdaRqMT3PpK",
+     "name": "Confrontation naming",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        10.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        -60.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -48.0,
+        4.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        -7.0,
+        31.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        -7.0,
+        37.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        -7.0,
+        42.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        -56.0,
+        -7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        -77.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -77.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        -77.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        17.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        -77.0,
+        4.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       18
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "JCdaRqMT3PpK"
+     },
+     "study_id": "12953304"
+    }
+   ]
+  },
+  {
+   "id": "26796716",
+   "name": "Okada K_2016",
+   "authors": "Okada K, Rogalsky C, O'Grady L, Hanaumi L, Bellugi U, Corina D, Hickok G",
+   "publication": "Neuropsychologia",
+   "metadata": {
+    "pmid": "26796716",
+    "doi": "doi:10.1016/j.neuropsychologia.2016.01.015",
+    "title": "An fMRI study of perception and action in deaf signers",
+    "year": 2016,
+    "neurostore_study_id": "wXD8HifLktZg",
+    "sample_size": 16
+   },
+   "analyses": [
+    {
+     "id": "25Anr3eX7eNn",
+     "name": "Naming Objects > Naming Actions",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -3.0,
+        -17.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -45.0,
+        21.0,
+        28.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       16
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "25Anr3eX7eNn"
+     },
+     "study_id": "26796716"
+    },
+    {
+     "id": "txFQNPQp8rAL",
+     "name": "Naming > Matching",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -55.0,
+        13.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.0,
+        -7.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        23.0,
+        -41.0,
+        -54.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -67.0,
+        -35.0,
+        22.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        27.0,
+        1.0,
+        -10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -19.0,
+        29.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        53.0,
+        11.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        -27.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        -61.0,
+        54.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -45.0,
+        39.0,
+        10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        13.0,
+        -35.0,
+        -50.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.0,
+        47.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        63.0,
+        -27.0,
+        34.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       16
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "txFQNPQp8rAL"
+     },
+     "study_id": "26796716"
+    }
+   ]
+  },
+  {
+   "id": "12965045",
+   "name": "David P Corina_2003",
+   "authors": "David P Corina, Lucila San Jose-Robertson, Andre Guillemin, Julia High, Allen R Braun",
+   "publication": "Journal of cognitive neuroscience",
+   "metadata": {
+    "pmid": "12965045",
+    "doi": "10.1162/089892903322307438",
+    "title": "Language lateralization in a bimanual language.",
+    "year": 2003,
+    "neurostore_study_id": "3Dpmaq8tLdth",
+    "sample_size": 16
+   },
+   "analyses": [
+    {
+     "id": "jjdEvT5tjTQo",
+     "name": "ASL right hand verb generation - ASL right hand noun repetition",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        24.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        34.0,
+        24.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        28.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        16.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        14.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -2.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -48.0,
+        24.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -52.0,
+        2.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        -58.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        -92.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        12.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        6.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        -4.0,
+        36.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        48.0,
+        -12.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        22.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        20.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -18.0,
+        18.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        22.0,
+        -72.0,
+        -28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        -64.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -24.0,
+        8.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        -26.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        -12.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        -26.0,
+        -8.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       16
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "jjdEvT5tjTQo"
+     },
+     "study_id": "12965045"
+    },
+    {
+     "id": "ccrD6Ezm5vYV",
+     "name": "Generate verb - repeat noun, one handed",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        18.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        28.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        16.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        6.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -48.0,
+        30.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -56.0,
+        -52.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        14.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        12.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        2.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -6.0,
+        28.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        24.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -6.0,
+        16.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        12.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        24.0,
+        -68.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        -64.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        -70.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -16.0,
+        6.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        -22.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        -20.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.0,
+        -26.0,
+        12.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       16
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "ccrD6Ezm5vYV"
+     },
+     "study_id": "12965045"
+    },
+    {
+     "id": "PfJYoqBHMR52",
+     "name": "ASL left hand verb generation - ASL left hand noun repetition",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        32.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        30.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -52.0,
+        18.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        18.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        38.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        12.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -6.0,
+        20.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        -46.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -6.0,
+        -32.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        -70.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        -48.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        2.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -6.0,
+        18.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        16.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -50.0,
+        14.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -32.0,
+        -8.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -32.0,
+        -8.0,
+        36.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        -4.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -4.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        28.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        26.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -6.0,
+        20.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        24.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        24.0,
+        -66.0,
+        -28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        8.0,
+        -84.0,
+        -28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        -68.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        -70.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -14.0,
+        -16.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -20.0,
+        10.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -18.0,
+        -16.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        -28.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -6.0,
+        -32.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -14.0,
+        -32.0,
+        0.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       16
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "PfJYoqBHMR52"
+     },
+     "study_id": "12965045"
+    }
+   ]
+  },
+  {
+   "id": "12427567",
+   "name": "Karen Emmorey_2003",
+   "authors": "Karen Emmorey, Thomas Grabowski, Stephen McCullough, Hanna Damasio, Laura L B Ponto, Richard D Hichwa, Ursula Bellugi",
+   "publication": "Neuropsychologia",
+   "metadata": {
+    "pmid": "12427567",
+    "doi": "10.1016/s0028-3932(02)00089-1",
+    "title": "Neural systems underlying lexical retrieval for sign language.",
+    "year": 2003,
+    "neurostore_study_id": "BdnEPtxbaLKz",
+    "sample_size": 10
+   },
+   "analyses": [
+    {
+     "id": "pozRxHRpNKW8",
+     "name": "Naming persons minus baseline",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -1.0,
+        38.0,
+        18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        19.0,
+        -3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        -55.0,
+        13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        0.0,
+        -47.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        3.0,
+        13.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -16.0,
+        42.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        1.0,
+        0.0,
+        -1.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        16.0,
+        -19.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -53.0,
+        -10.0,
+        -10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        -35.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        -74.0,
+        39.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Hearing native signers",
+      "neurostore_analysis_id": "pozRxHRpNKW8"
+     },
+     "study_id": "12427567"
+    },
+    {
+     "id": "9jmUJHJYtiTg",
+     "name": "Naming animals minus baseline",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -45.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        -63.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -41.0,
+        28.0,
+        17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.0,
+        -85.0,
+        17.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Hearing native signers",
+      "neurostore_analysis_id": "9jmUJHJYtiTg"
+     },
+     "study_id": "12427567"
+    }
+   ]
+  },
+  {
+   "id": "23249348",
+   "name": "Emmorey K_2013",
+   "authors": "Emmorey K, McCullough S, Mehta S, Ponto LL, Grabowski TJ",
+   "publication": "Journal of cognitive neuroscience",
+   "metadata": {
+    "pmid": "23249348",
+    "doi": "10.1162/jocn_a_00339",
+    "title": "The biology of linguistic expression impacts neural correlates for spatial language.",
+    "year": 2013,
+    "neurostore_study_id": "EhdPNXoSU3mg",
+    "sample_size": 11
+   },
+   "analyses": [
+    {
+     "id": "yqG4z3DCKHhn",
+     "name": "Motion with Varied Object Types > Lexical Signs",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -58.0,
+        6.0,
+        30.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        57.0,
+        7.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -25.0,
+        -2.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        0.0,
+        55.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -16.0,
+        -66.0,
+        56.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        20.0,
+        -63.0,
+        54.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        -46.0,
+        50.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        -76.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -26.0,
+        -80.0,
+        21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        5.0,
+        -78.0,
+        -2.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "yqG4z3DCKHhn"
+     },
+     "study_id": "23249348"
+    },
+    {
+     "id": "FPNPGGqAg3gj",
+     "name": "Location > Object Type",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        27.0,
+        -1.0,
+        58.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        14.0,
+        -65.0,
+        58.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        -61.0,
+        51.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        21.0,
+        -73.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        -82.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -16.0,
+        -85.0,
+        23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        9.0,
+        -74.0,
+        2.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "FPNPGGqAg3gj"
+     },
+     "study_id": "23249348"
+    },
+    {
+     "id": "GDC6V9SJL92o",
+     "name": "Object Type > Lexical Signs",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        31.0,
+        1.0,
+        56.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        46.0,
+        5.0,
+        33.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -57.0,
+        8.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -44.0,
+        47.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        45.0,
+        -28.0,
+        45.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        39.0,
+        -49.0,
+        58.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "GDC6V9SJL92o"
+     },
+     "study_id": "23249348"
+    },
+    {
+     "id": "ML83seyBN6BH",
+     "name": "Lexical Signs > Object Type",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        1.0,
+        43.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -59.0,
+        -60.0,
+        27.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        55.0,
+        1.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        51.0,
+        -5.0,
+        -26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -28.0,
+        -2.0,
+        -19.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "ML83seyBN6BH"
+     },
+     "study_id": "23249348"
+    },
+    {
+     "id": "WNTV5KBeH7Ga",
+     "name": "Location and Motion Classifier Constructions > Lexical Signs",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -58.0,
+        6.0,
+        30.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        56.0,
+        8.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -26.0,
+        -5.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        -1.0,
+        56.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        -46.0,
+        53.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        29.0,
+        -45.0,
+        50.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -14.0,
+        -67.0,
+        58.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        18.0,
+        -63.0,
+        56.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -24.0,
+        -79.0,
+        22.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        8.0,
+        -76.0,
+        2.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "WNTV5KBeH7Ga"
+     },
+     "study_id": "23249348"
+    },
+    {
+     "id": "XezRQJxC9mWY",
+     "name": "Lexical Signs > Motion with Varied Object Types",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -28.0,
+        55.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        3.0,
+        42.0,
+        1.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -65.0,
+        -28.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -53.0,
+        -7.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -29.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        41.0,
+        9.0,
+        -35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        48.0,
+        3.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        59.0,
+        -54.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        0.0,
+        -45.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -10.0,
+        10.0,
+        -11.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "XezRQJxC9mWY"
+     },
+     "study_id": "23249348"
+    },
+    {
+     "id": "eTHCX2PQxhCS",
+     "name": "Lexical Signs > Location and Motion Classifier Constructions",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        55.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        65.0,
+        15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -17.0,
+        12.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        13.0,
+        7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -66.0,
+        -26.0,
+        6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -53.0,
+        -2.0,
+        -5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        50.0,
+        2.0,
+        -13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -27.0,
+        1.0,
+        -25.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        37.0,
+        7.0,
+        -35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -28.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        23.0,
+        -22.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        0.0,
+        45.0,
+        -3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        38.0,
+        -84.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        29.0,
+        -95.0,
+        -7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -45.0,
+        -74.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        41.0,
+        -76.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -39.0,
+        -81.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -50.0,
+        -65.0,
+        -19.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        -85.0,
+        -25.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        43.0,
+        -66.0,
+        -38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        34.0,
+        -82.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        51.0,
+        -63.0,
+        -25.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "eTHCX2PQxhCS"
+     },
+     "study_id": "23249348"
+    },
+    {
+     "id": "qPKGU5eE2Psv",
+     "name": "Object Type > Location",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        27.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -25.0,
+        30.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -48.0,
+        38.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        44.0,
+        -10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        18.0,
+        64.0,
+        -3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        -76.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -9.0,
+        25.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        26.0,
+        13.0,
+        -7.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "qPKGU5eE2Psv"
+     },
+     "study_id": "23249348"
+    }
+   ]
+  },
+  {
+   "id": "21215442",
+   "name": "Hu Z_2011",
+   "authors": "Hu Z, Wang W, Liu H, Peng D, Yang Y, Li K, Zhang JX, Ding G",
+   "publication": "Brain and language",
+   "metadata": {
+    "pmid": "21215442",
+    "doi": "10.1016/j.bandl.2010.11.006",
+    "title": "Brain activations associated with sign production using word and picture inputs in deaf signers.",
+    "year": 2011,
+    "neurostore_study_id": "GkTqvJLjgjbF",
+    "sample_size": 12
+   },
+   "analyses": [
+    {
+     "id": "5RZDiSkUxDfW",
+     "name": "Picture signing > Baseline",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        5.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        -2.0,
+        57.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -18.0,
+        -2.0,
+        61.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        7.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        7.0,
+        55.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        7.0,
+        37.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        15.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -32.0,
+        21.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        -53.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        42.0,
+        -56.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        -56.0,
+        -3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -32.0,
+        -43.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        38.0,
+        -62.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        -53.0,
+        49.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.0,
+        -66.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        -29.0,
+        55.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        -70.0,
+        -10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        38.0,
+        -80.0,
+        -3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        -78.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        26.0,
+        -87.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -9.0,
+        -82.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        22.0,
+        -59.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        -86.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        -50.0,
+        -23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        19.0,
+        -54.0,
+        -16.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "5RZDiSkUxDfW"
+     },
+     "study_id": "21215442"
+    },
+    {
+     "id": "HFBegjcz4Xs9",
+     "name": "Conjunction analysis of word signing and picture signing",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        7.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        -3.0,
+        56.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        16.0,
+        43.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        9.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        0.0,
+        4.0,
+        56.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        7.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        15.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        -53.0,
+        -7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        40.0,
+        -44.0,
+        -22.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -47.0,
+        -55.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        -43.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        38.0,
+        -42.0,
+        -22.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -39.0,
+        33.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        -29.0,
+        53.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -73.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        25.0,
+        -89.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -28.0,
+        -65.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -71.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        19.0,
+        -54.0,
+        -20.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "HFBegjcz4Xs9"
+     },
+     "study_id": "21215442"
+    },
+    {
+     "id": "PtYqiTKZBPEw",
+     "name": "Word signing > Baseline",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        6.0,
+        31.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        44.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -18.0,
+        -5.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        15.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        2.0,
+        64.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        -6.0,
+        63.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -41.0,
+        -14.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        -21.0,
+        66.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        18.0,
+        36.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        15.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        15.0,
+        5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        40.0,
+        11.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        -57.0,
+        -7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        40.0,
+        -43.0,
+        -22.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -45.0,
+        -58.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        -52.0,
+        -19.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        40.0,
+        -57.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -53.0,
+        -31.0,
+        47.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        -61.0,
+        51.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        -30.0,
+        49.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        -34.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        -81.0,
+        -13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        25.0,
+        -93.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -81.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        -44.0,
+        -26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        23.0,
+        -56.0,
+        -24.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "PtYqiTKZBPEw"
+     },
+     "study_id": "21215442"
+    },
+    {
+     "id": "TvqewDXwnjKN",
+     "name": "Word signing - Picture signing ",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -51.0,
+        15.0,
+        23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -41.0,
+        -47.0,
+        41.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        32.0,
+        -70.0,
+        -31.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "TvqewDXwnjKN"
+     },
+     "study_id": "21215442"
+    },
+    {
+     "id": "i8gAgy8VrhEo",
+     "name": "Picture signing - Word signing",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        42.0,
+        -55.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        43.0,
+        -71.0,
+        11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        -48.0,
+        -19.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        29.0,
+        -62.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        43.0,
+        -57.0,
+        -13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        -73.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        45.0,
+        -75.0,
+        5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        -92.0,
+        15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        -40.0,
+        -23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        29.0,
+        -31.0,
+        -21.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "i8gAgy8VrhEo"
+     },
+     "study_id": "21215442"
+    }
+   ]
+  },
+  {
+   "id": "21909174",
+   "name": "Karen Emmorey_2011",
+   "authors": "Karen Emmorey, Stephen McCullough, Sonya Mehta, Laura L B Ponto, Thomas J Grabowski",
+   "publication": "Language and cognitive processes",
+   "metadata": {
+    "pmid": "21909174",
+    "doi": "10.1080/01690965.2010.492643",
+    "title": "Sign language and pantomime production differentially engage frontal and parietal cortices.",
+    "year": 2011,
+    "neurostore_study_id": "Kpaq3gc2Tt8A",
+    "sample_size": 12
+   },
+   "analyses": [
+    {
+     "id": "MDgxhJk67odv",
+     "name": "Pantomime > handling verbs",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        28.0,
+        -55.0,
+        54.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "MDgxhJk67odv"
+     },
+     "study_id": "21909174"
+    },
+    {
+     "id": "y6wCajWkD3mo",
+     "name": "Pantomime > non-handling verbs",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        25.0,
+        -7.0,
+        49.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -41.0,
+        -38.0,
+        47.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        45.0,
+        -33.0,
+        41.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        29.0,
+        -53.0,
+        54.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "y6wCajWkD3mo"
+     },
+     "study_id": "21909174"
+    },
+    {
+     "id": "tfmWcMyJ23xh",
+     "name": "Pantomime > control (2)",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        -43.0,
+        60.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -55.0,
+        -65.0,
+        2.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "tfmWcMyJ23xh"
+     },
+     "study_id": "21909174"
+    },
+    {
+     "id": "V3LX7CXocdCr",
+     "name": "Handling verb pantomime > control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -26.0,
+        -51.0,
+        63.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        -33.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -49.0,
+        -61.0,
+        1.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        26.0,
+        -52.0,
+        -29.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "V3LX7CXocdCr"
+     },
+     "study_id": "21909174"
+    },
+    {
+     "id": "BgrmYPByCHsS",
+     "name": "Non-handling verbs > control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -52.0,
+        33.0,
+        13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        4.0,
+        -58.0,
+        -19.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        22.0,
+        -51.0,
+        -27.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        10.0,
+        -69.0,
+        -28.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "BgrmYPByCHsS"
+     },
+     "study_id": "21909174"
+    },
+    {
+     "id": "W7NiSn95ifdN",
+     "name": "Pantomime > control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        0.0,
+        0.0,
+        66.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        5.0,
+        -1.0,
+        58.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        26.0,
+        -9.0,
+        49.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        -29.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -9.0,
+        -66.0,
+        58.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        24.0,
+        -55.0,
+        60.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -28.0,
+        -49.0,
+        -26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        24.0,
+        -48.0,
+        -28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        -43.0,
+        60.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -55.0,
+        -65.0,
+        2.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "W7NiSn95ifdN"
+     },
+     "study_id": "21909174"
+    },
+    {
+     "id": "dfPyAA5xMPoD",
+     "name": "Handling verbs > control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -43.0,
+        37.0,
+        11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -33.0,
+        36.0,
+        3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        9.0,
+        18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        22.0,
+        -52.0,
+        -28.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "dfPyAA5xMPoD"
+     },
+     "study_id": "21909174"
+    }
+   ]
+  },
+  {
+   "id": "12377156",
+   "name": "Karen Emmorey_2002",
+   "authors": "Karen Emmorey, Hanna Damasio, Stephen McCullough, Thomas Grabowski, Laura L B Ponto, Richard D Hichwa, Ursula Bellugi",
+   "publication": "NeuroImage",
+   "metadata": {
+    "pmid": "12377156",
+    "doi": "",
+    "title": "Neural systems underlying spatial language in American Sign Language.",
+    "year": 2002,
+    "neurostore_study_id": "YNG82yfpVnTC",
+    "sample_size": 10
+   },
+   "analyses": [
+    {
+     "id": "UvYqEk5Uqmxg",
+     "name": "Classifier naming minus object naming",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        37.0,
+        -50.0,
+        37.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -51.0,
+        -32.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -45.0,
+        42.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        54.0,
+        -58.0,
+        -1.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -32.0,
+        -47.0,
+        46.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        31.0,
+        -50.0,
+        43.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        -15.0,
+        1.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "UvYqEk5Uqmxg"
+     },
+     "study_id": "12377156"
+    },
+    {
+     "id": "3fFFMCcAwv7a",
+     "name": "Classifier naming minus preposition naming",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -47.0,
+        -56.0,
+        -7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -33.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        38.0,
+        -37.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        47.0,
+        -63.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -51.0,
+        -28.0,
+        37.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -33.0,
+        -23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        -35.0,
+        49.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        38.0,
+        52.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -16.0,
+        -40.0,
+        18.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "3fFFMCcAwv7a"
+     },
+     "study_id": "12377156"
+    },
+    {
+     "id": "yKaKPHCuc3fh",
+     "name": "Preposition naming minus object naming",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -27.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        38.0,
+        -63.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        11.0,
+        -69.0,
+        45.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        37.0,
+        -70.0,
+        33.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "yKaKPHCuc3fh"
+     },
+     "study_id": "12377156"
+    }
+   ]
+  },
+  {
+   "id": "27459390",
+   "name": "Karen Emmorey_2016",
+   "authors": "Karen Emmorey, Sonya Mehta, Stephen McCullough, Thomas J Grabowski",
+   "publication": "Brain and language",
+   "metadata": {
+    "pmid": "27459390",
+    "doi": "10.1016/j.bandl.2016.07.003",
+    "title": "The neural circuits recruited for the production of signs and fingerspelled words.",
+    "year": 2016,
+    "neurostore_study_id": "bKWtiFpLpgcT",
+    "sample_size": 11
+   },
+   "analyses": [
+    {
+     "id": "wV95VRRtGjfg",
+     "name": "Printed word production (one handed) vs baseline",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        -4.0,
+        67.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.0,
+        -20.0,
+        69.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -17.0,
+        -29.0,
+        56.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        -10.0,
+        50.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        11.0,
+        13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -25.0,
+        26.0,
+        -5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -43.0,
+        -37.0,
+        21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        41.0,
+        -39.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -11.0,
+        -64.0,
+        60.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        64.0,
+        -33.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -17.0,
+        -16.0,
+        -13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -13.0,
+        -29.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.0,
+        -18.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        -11.0,
+        -38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        27.0,
+        -10.0,
+        -39.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -33.0,
+        -82.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        19.0,
+        -99.0,
+        15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        5.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        28.0,
+        -9.0,
+        11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        11.0,
+        -71.0,
+        -12.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "wV95VRRtGjfg"
+     },
+     "study_id": "27459390"
+    },
+    {
+     "id": "3GShunPiVn3R",
+     "name": "Printed word production (fingerspelling) vs baseline",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        -19.0,
+        51.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -53.0,
+        -20.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -15.0,
+        -35.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -45.0,
+        -42.0,
+        54.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        -55.0,
+        -12.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "3GShunPiVn3R"
+     },
+     "study_id": "27459390"
+    },
+    {
+     "id": "V5a3EHQz4ubB",
+     "name": "Printed word production (body anchored) vs baseline",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -25.0,
+        -9.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -15.0,
+        -55.0,
+        66.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -43.0,
+        -25.0,
+        23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -50.0,
+        5.0,
+        11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        20.0,
+        -48.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -20.0,
+        -59.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        16.0,
+        -88.0,
+        -27.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -18.0,
+        -84.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -33.0,
+        -1.0,
+        -41.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -11.0,
+        -40.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        48.0,
+        -28.0,
+        27.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        -10.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        24.0,
+        -5.0,
+        -40.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "V5a3EHQz4ubB"
+     },
+     "study_id": "27459390"
+    },
+    {
+     "id": "MeDdqvenTobA",
+     "name": "Printed word production (two handed) vs baseline",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -27.0,
+        -6.0,
+        65.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        -25.0,
+        65.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        -40.0,
+        69.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        10.0,
+        -16.0,
+        47.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -48.0,
+        -35.0,
+        23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        47.0,
+        -25.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        34.0,
+        -8.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -3.0,
+        -57.0,
+        -13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.0,
+        -43.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.0,
+        -49.0,
+        -39.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        12.0,
+        -28.0,
+        -13.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "MeDdqvenTobA"
+     },
+     "study_id": "27459390"
+    }
+   ]
+  },
+  {
+   "id": "11106400",
+   "name": "L A Petitto_2000",
+   "authors": "L A Petitto, R J Zatorre, K Gauna, E J Nikelski, D Dostie, A C Evans",
+   "publication": "Proceedings of the National Academy of Sciences of the United States of America",
+   "metadata": {
+    "pmid": "11106400",
+    "doi": "10.1073/pnas.97.25.13961",
+    "title": "Speech-like cerebral activity in profoundly deaf people processing signed languages: implications for the neural basis of human language.",
+    "year": 2000,
+    "neurostore_study_id": "gemqaqnCGX7E",
+    "sample_size": 10.5,
+    "sample_size deaf signers": 11,
+    "sample_size hearing speakers": 10
+   },
+   "analyses": [
+    {
+     "id": "VtU6yggok3mh",
+     "name": "Verb-imitate ",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        32.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -55.0,
+        -47.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        27.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        20.0,
+        30.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        22.0,
+        3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        34.0,
+        42.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        27.0,
+        58.0,
+        -3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        -68.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        8.0,
+        32.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        9.0,
+        -81.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -32.0,
+        55.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        52.0,
+        20.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        20.0,
+        1.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -11.0,
+        22.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        42.0,
+        -59.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        20.0,
+        22.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -66.0,
+        -49.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        62.0,
+        -64.0,
+        47.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -25.0,
+        49.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -50.0,
+        -52.0,
+        53.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        21.0,
+        -52.0,
+        6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        -83.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        -83.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        15.0,
+        50.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -32.0,
+        -71.0,
+        -5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        12.0,
+        -88.0,
+        11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        19.0,
+        -83.0,
+        3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        21.0,
+        53.0,
+        27.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        -2.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -20.0,
+        -59.0,
+        47.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf ASL signers",
+      "neurostore_analysis_id": "VtU6yggok3mh"
+     },
+     "study_id": "11106400"
+    },
+    {
+     "id": "EvS8Et4rugGW",
+     "name": "Verb-imitate (3)",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        0.0,
+        41.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -47.0,
+        27.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        34.0,
+        51.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        16.0,
+        56.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        32.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        63.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        30.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -59.0,
+        -42.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -51.0,
+        8.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -20.0,
+        -95.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        28.0,
+        -93.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -27.0,
+        48.0,
+        -5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -55.0,
+        -26.0,
+        5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        42.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -25.0,
+        17.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -56.0,
+        -13.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        19.0,
+        34.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -52.0,
+        -16.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -48.0,
+        15.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -27.0,
+        20.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        11.0,
+        -4.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        36.0,
+        18.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        1.0,
+        -9.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        39.0,
+        36.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        55.0,
+        -28.0,
+        6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        60.0,
+        -23.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        13.0,
+        51.0,
+        42.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        25.0,
+        6.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        43.0,
+        17.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        51.0,
+        1.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        27.0,
+        55.0,
+        33.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -24.0,
+        17.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -18.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        51.0,
+        -16.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        1.0,
+        -49.0,
+        30.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        -9.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        51.0,
+        8.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        -1.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        -44.0,
+        15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -28.0,
+        -13.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -24.0,
+        -35.0,
+        18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        15.0,
+        60.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -43.0,
+        -62.0,
+        42.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        64.0,
+        -66.0,
+        47.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        -54.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        19.0,
+        25.0,
+        60.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        51.0,
+        -9.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        11.0,
+        36.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        23.0,
+        -95.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -59.0,
+        -26.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        29.0,
+        -3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -3.0,
+        42.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -27.0,
+        -93.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -9.0,
+        56.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -3.0,
+        44.0,
+        50.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -11.0,
+        39.0,
+        56.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -1.0,
+        46.0,
+        6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        21.0,
+        37.0,
+        53.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -5.0,
+        22.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        -64.0,
+        36.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        29.0,
+        54.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        15.0,
+        58.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        24.0,
+        -97.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -25.0,
+        61.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        13.0,
+        29.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        12.0,
+        20.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        64.0,
+        -23.0,
+        3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        9.0,
+        10.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        58.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        60.0,
+        -31.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        3.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        29.0,
+        53.0,
+        3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -56.0,
+        -7.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        36.0,
+        15.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -50.0,
+        -56.0,
+        50.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        13.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        12.0,
+        -87.0,
+        -23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -50.0,
+        5.0,
+        -23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        -4.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        0.0,
+        37.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        46.0,
+        -35.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -18.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        1.0,
+        -47.0,
+        30.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        3.0,
+        -11.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        40.0,
+        15.0,
+        62.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -24.0,
+        48.0,
+        45.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -39.0,
+        22.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -3.0,
+        3.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        -47.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -13.0,
+        12.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        56.0,
+        -13.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        -4.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        3.0,
+        -21.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        34.0,
+        -78.0,
+        -24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        62.0,
+        -7.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -13.0,
+        6.0,
+        15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        48.0,
+        20.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        56.0,
+        6.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        -95.0,
+        48.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "EvS8Et4rugGW"
+     },
+     "study_id": "11106400"
+    },
+    {
+     "id": "hRX6vZxDZsy8",
+     "name": "Verb-imitate (2)",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        24.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -47.0,
+        25.0,
+        21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        32.0,
+        22.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -55.0,
+        -31.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        56.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -9.0,
+        27.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -59.0,
+        -44.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        32.0,
+        22.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        27.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -17.0,
+        -83.0,
+        -23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        7.0,
+        37.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -64.0,
+        45.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -1.0,
+        -97.0,
+        45.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -13.0,
+        12.0,
+        6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        1.0,
+        36.0,
+        23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        51.0,
+        22.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        52.0,
+        -52.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        43.0,
+        36.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        12.0,
+        63.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        27.0,
+        -64.0,
+        -24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        44.0,
+        -68.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        15.0,
+        22.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        67.0,
+        -42.0,
+        -5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        -4.0,
+        42.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        3.0,
+        32.0,
+        51.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        66.0,
+        -31.0,
+        60.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        36.0,
+        -74.0,
+        60.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        -80.0,
+        -23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        40.0,
+        60.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -24.0,
+        1.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        3.0,
+        -28.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        54.0,
+        42.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        19.0,
+        61.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        46.0,
+        -92.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -43.0,
+        -47.0,
+        17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        28.0,
+        -95.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        58.0,
+        17.0,
+        53.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        24.0,
+        -88.0,
+        -23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        20.0,
+        36.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        13.0,
+        15.0,
+        3.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Deaf LSQ signers",
+      "neurostore_analysis_id": "hRX6vZxDZsy8"
+     },
+     "study_id": "11106400"
+    }
+   ]
+  },
+  {
+   "id": "15449359",
+   "name": "Lucila San José-Robertson_2004",
+   "authors": "Lucila San José-Robertson, David P Corina, Debra Ackerman, Andre Guillemin, Allen R Braun",
+   "publication": "Human brain mapping",
+   "metadata": {
+    "pmid": "15449359",
+    "doi": "10.1002/hbm.20054",
+    "title": "Neural systems for sign language production: mechanisms supporting lexical selection, phonological encoding, and articulation.",
+    "year": 2004,
+    "neurostore_study_id": "s9zZWaRbNLj3",
+    "sample_size": 16
+   },
+   "analyses": [
+    {
+     "id": "XFNZjRDTfWix",
+     "name": "Verb generation > noun repetition ",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -50.0,
+        20.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        26.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        14.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        6.0,
+        36.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        52.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        60.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -32.0,
+        -58.0,
+        36.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        -52.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -52.0,
+        -42.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -42.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        -66.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -24.0,
+        -94.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        10.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        12.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        4.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        22.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        24.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        12.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        14.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        22.0,
+        -82.0,
+        -24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        -42.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        4.0,
+        -48.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -18.0,
+        16.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        -20.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        8.0,
+        -10.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        -28.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        6.0,
+        -30.0,
+        -12.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       16
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "XFNZjRDTfWix"
+     },
+     "study_id": "15449359"
+    },
+    {
+     "id": "wkcpYGt3yb4x",
+     "name": "Generating verbs and naming actions > baseline",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        18.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        24.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        16.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        2.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        28.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        -60.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -56.0,
+        -44.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        -48.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        -66.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        10.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        12.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        0.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        14.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        14.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        24.0,
+        -84.0,
+        -24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        -70.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        6.0,
+        -76.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        4.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -10.0,
+        -22.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        10.0,
+        -16.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        -40.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        -40.0,
+        16.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       16
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "wkcpYGt3yb4x"
+     },
+     "study_id": "15449359"
+    },
+    {
+     "id": "zpc92YZJ3S3R",
+     "name": "Repetition of nouns > viewing nouns",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -16.0,
+        -10.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        -8.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -30.0,
+        -24.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        28.0,
+        -26.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        -6.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        8.0,
+        -8.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -26.0,
+        -34.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        20.0,
+        -34.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -16.0,
+        -28.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        16.0,
+        -32.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -34.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        34.0,
+        -34.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        -36.0,
+        20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -52.0,
+        -64.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        46.0,
+        -68.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -48.0,
+        -76.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.0,
+        -48.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        22.0,
+        -64.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        -54.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        14.0,
+        -56.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -26.0,
+        -18.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -18.0,
+        -22.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        12.0,
+        -18.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        -26.0,
+        -4.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       16
+      ],
+      "description": "Deaf signers",
+      "neurostore_analysis_id": "zpc92YZJ3S3R"
+     },
+     "study_id": "15449359"
+    }
+   ]
+  },
+  {
+   "id": "24904497",
+   "name": "Emmorey_2014",
+   "authors": "Emmorey, Karen;McCullough, Stephen;Mehta, Sonya;Grabowski, Thomas J",
+   "publication": "Frontiers in psychology",
+   "metadata": {
+    "pmid": "24904497",
+    "doi": "10.3389/fpsyg.2014.00484",
+    "title": "How sensory-motor systems impact the neural organization for language: direct contrasts between spoken and signed language",
+    "year": 2014,
+    "neurostore_study_id": "yNGFTgjRWmvv",
+    "sample_size": 14
+   },
+   "analyses": [
+    {
+     "id": "7ro89jBszDxs",
+     "name": "Picture naming sign > Picture naming spoken",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        27.0,
+        -17.0,
+        59.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -43.0,
+        -62.0,
+        11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        56.0,
+        -29.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        -31.0,
+        50.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        33.0,
+        -35.0,
+        51.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -10.0,
+        -81.0,
+        36.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -9.0,
+        -19.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -33.0,
+        -39.0,
+        -28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        18.0,
+        -45.0,
+        -19.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       14
+      ],
+      "description": "Hearing native signers",
+      "neurostore_analysis_id": "7ro89jBszDxs"
+     },
+     "study_id": "24904497"
+    },
+    {
+     "id": "tsDL6quq22jU",
+     "name": "Picture naming spoken > Picture naming sign",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -56.0,
+        -6.0,
+        42.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        58.0,
+        -2.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        29.0,
+        21.0,
+        -17.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        52.0,
+        16.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        18.0,
+        30.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -52.0,
+        36.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        55.0,
+        25.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        16.0,
+        54.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        49.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        49.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        5.0,
+        47.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        16.0,
+        45.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -58.0,
+        -16.0,
+        5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        63.0,
+        -10.0,
+        7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        47.0,
+        -60.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        32.0,
+        -93.0,
+        15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        -96.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        24.0,
+        -98.0,
+        -6.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       14
+      ],
+      "description": "Hearing native signers",
+      "neurostore_analysis_id": "tsDL6quq22jU"
+     },
+     "study_id": "24904497"
+    }
+   ]
+  },
+  {
+   "id": "15010234",
+   "name": "Karen Emmorey_2004",
+   "authors": "Karen Emmorey, Thomas Grabowski, Stephen McCullough, Hanna Damasio, Laurie Ponto, Richard Hichwa, Ursula Bellugi",
+   "publication": "Brain and language",
+   "metadata": {
+    "pmid": "15010234",
+    "doi": "10.1016/S0093-934X(03)00309-2",
+    "title": "Motor-iconicity of sign language does not alter the neural systems underlying tool and action naming.",
+    "year": 2004,
+    "neurostore_study_id": "QtAjZkCySacQ",
+    "sample_size": 10
+   },
+   "analyses": [
+    {
+     "id": "VC5RJfrGuTkY",
+     "name": "Naming minus control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        28.0,
+        18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        0.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -50.0,
+        -51.0,
+        -10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -55.0,
+        -31.0,
+        33.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        -43.0,
+        55.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        27.0,
+        -36.0,
+        60.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        4.0,
+        -69.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -19.0,
+        -82.0,
+        3.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Hearing signers",
+      "neurostore_analysis_id": "VC5RJfrGuTkY"
+     },
+     "study_id": "15010234"
+    },
+    {
+     "id": "2aCBAmYoQUVE",
+     "name": "Naming classifier verbs minus control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        26.0,
+        13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -39.0,
+        -1.0,
+        41.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -49.0,
+        -59.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        -10.0,
+        -29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        -35.0,
+        30.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -25.0,
+        -41.0,
+        55.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        23.0,
+        -39.0,
+        65.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        5.0,
+        -65.0,
+        6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -27.0,
+        -84.0,
+        23.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Hearing signers",
+      "neurostore_analysis_id": "2aCBAmYoQUVE"
+     },
+     "study_id": "15010234"
+    },
+    {
+     "id": "VfAyCEELVmXV",
+     "name": "Naming general verbs minus control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -47.0,
+        21.0,
+        15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -49.0,
+        -61.0,
+        11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -23.0,
+        -38.0,
+        -10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        28.0,
+        -34.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        42.0,
+        -71.0,
+        19.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.0,
+        -43.0,
+        58.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        4.0,
+        -67.0,
+        11.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Hearing signers",
+      "neurostore_analysis_id": "VfAyCEELVmXV"
+     },
+     "study_id": "15010234"
+    }
+   ]
+  },
+  {
+   "id": "15652318",
+   "name": "Emmorey_2005",
+   "authors": "Emmorey, Karen;Grabowski, Thomas;McCullough, Stephen;Ponto, Laura L B;Hichwa, Richard D;Damasio, Hanna",
+   "publication": "NeuroImage",
+   "metadata": {
+    "pmid": "15652318",
+    "doi": "10.1016/j.neuroimage.2004.10.008",
+    "title": "The neural correlates of spatial language in English and American Sign Language: a PET study with hearing bilinguals",
+    "year": 2005,
+    "neurostore_study_id": "zeyFdZdkjNcL",
+    "sample_size": 10
+   },
+   "analyses": [
+    {
+     "id": "vebbV7oQyrsN",
+     "name": "Production of classifiers minus nouns",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -49.0,
+        -31.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        34.0,
+        -79.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -33.0,
+        -47.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -19.0,
+        -57.0,
+        52.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        21.0,
+        -61.0,
+        51.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        36.0,
+        -38.0,
+        53.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -13.0,
+        54.0,
+        15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        26.0,
+        3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -47.0,
+        -4.0,
+        27.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -47.0,
+        -29.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.0,
+        -86.0,
+        20.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Hearing signers",
+      "neurostore_analysis_id": "vebbV7oQyrsN"
+     },
+     "study_id": "15652318"
+    }
+   ]
+  },
+  {
+   "id": "28087234",
+   "name": "Greig de Zubicaray_2017",
+   "authors": "Greig de Zubicaray, Douglas Fraser, Kori Ramajoo, Katie McMahon ",
+   "publication": "Neuropsychologia ",
+   "metadata": {
+    "pmid": "28087234",
+    "doi": "10.1016/j.neuropsychologia.2017.01.010",
+    "title": "Interference from related actions in spoken word production: Behavioural and fMRI evidence",
+    "year": 2017,
+    "neurostore_study_id": "HoeUoKJbP5yG",
+    "sample_size": 21
+   },
+   "analyses": [
+    {
+     "id": "mKQjayHe4zQi",
+     "name": "Naming related > unrelated actions",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        -14.0,
+        -6.0,
+        -26.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        40.0,
+        46.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -58.0,
+        -28.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -42.0,
+        42.0,
+        -18.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       21
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "mKQjayHe4zQi"
+     },
+     "study_id": "28087234"
+    },
+    {
+     "id": "H7wE3wwj5tYC",
+     "name": "Naming related < unrelated actions",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        26.0,
+        -68.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -54.0,
+        -4.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -44.0,
+        -46.0,
+        8.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       21
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "H7wE3wwj5tYC"
+     },
+     "study_id": "28087234"
+    }
+   ]
+  },
+  {
+   "id": "18823254",
+   "name": "Hocking J_2009",
+   "authors": "Hocking J, McMahon KL, de Zubicaray GI",
+   "publication": "Journal of cognitive neuroscience",
+   "metadata": {
+    "pmid": "18823254",
+    "doi": "10.1162/jocn.2009.21114",
+    "title": "Semantic context and visual feature effects in object naming: an fMRI study using arterial spin labeling.",
+    "year": 2009,
+    "neurostore_study_id": "PvKthaNaH9Qa",
+    "sample_size": 18
+   },
+   "analyses": [
+    {
+     "id": "SNkC6852gQsu",
+     "name": "Naming in homogenous (within category) versus heterogeneous (between category) blocks",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        -66.0,
+        -30.0,
+        12.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -66.0,
+        -15.0,
+        3.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -54.0,
+        -36.0,
+        15.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -42.0,
+        -63.0,
+        27.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -30.0,
+        -3.0,
+        -30.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -15.0,
+        -36.0,
+        -27.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -9.0,
+        -30.0,
+        -27.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        33.0,
+        -6.0,
+        -33.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        42.0,
+        -30.0,
+        45.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        9.0,
+        -9.0,
+        45.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        66.0,
+        -12.0,
+        18.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       18
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "SNkC6852gQsu"
+     },
+     "study_id": "18823254"
+    }
+   ]
+  },
+  {
+   "id": "20226773",
+   "name": "Peran P_2010",
+   "authors": "Peran P, Demonet JF, Cherubini A, Carbebat D, Caltagirone C, Sabatini U",
+   "publication": "Brain research",
+   "metadata": {
+    "pmid": "20226773",
+    "doi": "10.1016/j.brainres.2010.02.082",
+    "title": "Mental representations of action: the neural correlates of the verbal and motor components.",
+    "year": 2010,
+    "neurostore_study_id": "q6oGnN9RJqq8",
+    "sample_size": 12
+   },
+   "analyses": [
+    {
+     "id": "XwZQVHzoav5f",
+     "name": "Object naming",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        52.0,
+        -10.0,
+        36.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -60.0,
+        -8.0,
+        38.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -38.0,
+        -64.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        2.0,
+        -4.0,
+        70.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        22.0,
+        -28.0,
+        64.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        0.0,
+        -12.0,
+        14.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -2.0,
+        -84.0,
+        38.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -22.0,
+        -2.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -18.0,
+        -32.0,
+        62.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -30.0,
+        -60.0,
+        52.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        16.0,
+        -6.0,
+        16.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        36.0,
+        -10.0,
+        18.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        26.0,
+        -2.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        20.0,
+        -28.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -36.0,
+        -10.0,
+        16.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "XwZQVHzoav5f"
+     },
+     "study_id": "20226773"
+    },
+    {
+     "id": "hZ3PZVdMyGyq",
+     "name": "Generation of action words",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        52.0,
+        -10.0,
+        36.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -66.0,
+        -14.0,
+        8.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        0.0,
+        -4.0,
+        70.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -30.0,
+        -60.0,
+        62.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -4.0,
+        -16.0,
+        12.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -14.0,
+        -24.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -48.0,
+        30.0,
+        22.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        14.0,
+        -22.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        18.0,
+        -2.0,
+        20.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -2.0,
+        -84.0,
+        38.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "hZ3PZVdMyGyq"
+     },
+     "study_id": "20226773"
+    }
+   ]
+  },
+  {
+   "id": "11410949",
+   "name": "T J Grabowski_2001",
+   "authors": "T J Grabowski, H Damasio, D Tranel, L L Ponto, R D Hichwa, A R Damasio",
+   "publication": "Human brain mapping",
+   "metadata": {
+    "pmid": "11410949",
+    "doi": "10.1002/hbm.1033",
+    "title": "A role for left temporal pole in the retrieval of words for unique entities.",
+    "year": 2001,
+    "neurostore_study_id": "LZx5SZqePdhu",
+    "sample_size": 10
+   },
+   "analyses": [
+    {
+     "id": "MYHzfhptrXgx",
+     "name": "Naming unique entities (persons or landmarks) vs. baseline",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -1.0,
+        42.0,
+        23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.0,
+        22.0,
+        1.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        4.0,
+        -60.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -20.0,
+        -27.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        11.0,
+        -42.0,
+        -20.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -27.0,
+        -4.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -2.0,
+        15.0,
+        45.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        -73.0,
+        29.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "MYHzfhptrXgx"
+     },
+     "study_id": "11410949"
+    }
+   ]
+  },
+  {
+   "id": "11352611",
+   "name": "H Damasio_2001",
+   "authors": "H Damasio, T J Grabowski, D Tranel, L L Ponto, R D Hichwa, A R Damasio",
+   "publication": "NeuroImage",
+   "metadata": {
+    "pmid": "11352611",
+    "doi": "10.1006/nimg.2001.0775",
+    "title": "Neural correlates of naming actions and of naming spatial relations.",
+    "year": 2001,
+    "neurostore_study_id": "JXUDnnvKGTDg",
+    "sample_size": 20
+   },
+   "analyses": [
+    {
+     "id": "YG2qJi8n93Cz",
+     "name": "Action naming minus control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -49.0,
+        31.0,
+        18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        27.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        28.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        29.0,
+        13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        9.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -25.0,
+        5.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        7.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        19.0,
+        -24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -51.0,
+        -48.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -52.0,
+        -50.0,
+        -13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        -30.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        52.0,
+        -42.0,
+        33.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        -32.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        52.0,
+        -38.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -80.0,
+        30.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -55.0,
+        -26.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        57.0,
+        -48.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        46.0,
+        -79.0,
+        18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        -81.0,
+        30.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -47.0,
+        -76.0,
+        18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        33.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        44.0,
+        -1.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        52.0,
+        -1.0,
+        8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        52.0,
+        -3.0,
+        39.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        55.0,
+        -6.0,
+        39.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        53.0,
+        -21.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        65.0,
+        -30.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        65.0,
+        -31.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        -79.0,
+        36.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        -82.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -20.0,
+        -81.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        33.0,
+        -83.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        31.0,
+        -85.0,
+        -10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        19.0,
+        -90.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -34.0,
+        -84.0,
+        -13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -33.0,
+        -82.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        7.0,
+        -76.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        -79.0,
+        10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        11.0,
+        -60.0,
+        10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.0,
+        -2.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        -6.0,
+        5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        11.0,
+        -26.0,
+        -31.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       20
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "YG2qJi8n93Cz"
+     },
+     "study_id": "11352611"
+    },
+    {
+     "id": "sbJtvLSGEmSX",
+     "name": "Naming spatial relations (concrete entities) minus control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        24.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -33.0,
+        24.0,
+        13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -45.0,
+        24.0,
+        25.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -45.0,
+        16.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        8.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -41.0,
+        6.0,
+        44.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        3.0,
+        -26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -53.0,
+        -53.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -15.0,
+        -49.0,
+        -7.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -19.0,
+        -54.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        -49.0,
+        -13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        17.0,
+        46.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        54.0,
+        6.0,
+        16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -58.0,
+        -10.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        51.0,
+        3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -31.0,
+        56.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        41.0,
+        -11.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -29.0,
+        44.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        2.0,
+        43.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        25.0,
+        3.0,
+        -23.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        47.0,
+        -11.0,
+        -21.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        38.0,
+        -40.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        22.0,
+        -43.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        52.0,
+        -16.0,
+        -3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        55.0,
+        -38.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        56.0,
+        -38.0,
+        10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -26.0,
+        -76.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -25.0,
+        -75.0,
+        42.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        -81.0,
+        26.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        -83.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        -86.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        36.0,
+        -82.0,
+        -5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -38.0,
+        -77.0,
+        -3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        5.0,
+        -72.0,
+        13.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        15.0,
+        -75.0,
+        28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        -79.0,
+        38.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -7.0,
+        -74.0,
+        24.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -1.0,
+        -74.0,
+        19.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        -59.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -61.0,
+        -7.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        23.0,
+        4.0,
+        -18.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       20
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "sbJtvLSGEmSX"
+     },
+     "study_id": "11352611"
+    }
+   ]
+  },
+  {
+   "id": "16766208",
+   "name": "Saccuman MC_2006",
+   "authors": "Saccuman MC, Cappa SF, Bates EA, Arevalo A, Della Rosa P, Danna M, Perani D",
+   "publication": "NeuroImage",
+   "metadata": {
+    "pmid": "16766208",
+    "doi": "",
+    "title": "The impact of semantic reference on word class: An fMRI study of action and object naming",
+    "year": 2006,
+    "neurostore_study_id": "oWDGfPLMNPXu",
+    "sample_size": 13
+   },
+   "analyses": [
+    {
+     "id": "cZFF48hA6u26",
+     "name": "Verb production versus noun production",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        -44.0,
+        -46.0,
+        44.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -12.0,
+        -78.0,
+        -40.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        50.0,
+        -54.0,
+        -20.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       13
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "cZFF48hA6u26"
+     },
+     "study_id": "16766208"
+    },
+    {
+     "id": "sUzR7puczYJ5",
+     "name": "Noun production versus verb production",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        14.0,
+        -80.0,
+        16.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        10.0,
+        -40.0,
+        24.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        22.0,
+        10.0,
+        0.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       13
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "sUzR7puczYJ5"
+     },
+     "study_id": "16766208"
+    },
+    {
+     "id": "cxBCqnG3WKWB",
+     "name": "Naming manipulable versus non-manipulable items",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        -56.0,
+        -4.0,
+        32.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -56.0,
+        6.0,
+        24.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -32.0,
+        -58.0,
+        60.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -42.0,
+        -40.0,
+        56.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -42.0,
+        -38.0,
+        36.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -56.0,
+        -16.0,
+        28.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -48.0,
+        -54.0,
+        -24.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -44.0,
+        -70.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        40.0,
+        -44.0,
+        56.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        64.0,
+        -24.0,
+        0.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        60.0,
+        -22.0,
+        20.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        0.0,
+        -38.0,
+        16.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       13
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "cxBCqnG3WKWB"
+     },
+     "study_id": "16766208"
+    },
+    {
+     "id": "gwBnwYwprgbe",
+     "name": "Naming non-manipulable versus manipulable items ",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        -32.0,
+        -42.0,
+        -24.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -16.0,
+        -64.0,
+        4.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -40.0,
+        -86.0,
+        20.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        24.0,
+        -64.0,
+        -24.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        20.0,
+        -62.0,
+        12.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        34.0,
+        -90.0,
+        12.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        10.0,
+        -54.0,
+        -8.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       13
+      ],
+      "description": "Hearing speakers ",
+      "neurostore_analysis_id": "gwBnwYwprgbe"
+     },
+     "study_id": "16766208"
+    }
+   ]
+  },
+  {
+   "id": "20160850",
+   "name": "den Ouden_2009",
+   "authors": "den Ouden, Dirk-Bart;Fix, Steve;Parrish, Todd B;Thompson, Cynthia K",
+   "publication": "Journal of neurolinguistics",
+   "metadata": {
+    "pmid": "20160850",
+    "doi": "10.1016/j.jneuroling.2008.10.004",
+    "title": "Argument structure effects in action verb naming in static and dynamic conditions",
+    "year": 2009,
+    "neurostore_study_id": "shnvuBdkkc3e",
+    "sample_size": 11
+   },
+   "analyses": [
+    {
+     "id": "cx4iz8dU36dN",
+     "name": "Transitive verb naming > intransitive naming of actions",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        -27.0,
+        -6.0,
+        60.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -51.0,
+        -66.0,
+        3.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -48.0,
+        27.0,
+        18.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -30.0,
+        -54.0,
+        57.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -42.0,
+        -48.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        30.0,
+        -51.0,
+        57.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -51.0,
+        6.0,
+        30.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        45.0,
+        -54.0,
+        3.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        42.0,
+        -45.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        57.0,
+        -3.0,
+        6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -60.0,
+        -6.0,
+        6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        15.0,
+        -12.0,
+        3.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "cx4iz8dU36dN"
+     },
+     "study_id": "20160850"
+    },
+    {
+     "id": "DF4ZdPnutGuu",
+     "name": "Picture naming > naming of actions",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        -24.0,
+        -78.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -24.0,
+        -69.0,
+        33.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        27.0,
+        -63.0,
+        51.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -39.0,
+        21.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        33.0,
+        -84.0,
+        9.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       11
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "DF4ZdPnutGuu"
+     },
+     "study_id": "20160850"
+    }
+   ]
+  },
+  {
+   "id": "32065445",
+   "name": "Xu_2020",
+   "authors": "Xu, Zhansheng; Shen, Bo; Taji, Wael; Sun, Pei; Naya, Yuji",
+   "publication": "Hum Brain Mapp",
+   "metadata": {
+    "pmid": "32065445",
+    "doi": "10.1002/hbm.24953",
+    "title": "Convergence of distinct functional networks supporting naming and semantic recognition in the left inferior frontal gyrus",
+    "year": 2020,
+    "neurostore_study_id": "BooAdrmuEDga",
+    "sample_size": 38
+   },
+   "analyses": [
+    {
+     "id": "F4Nc8kEUMD7g",
+     "name": "Naming animals (specific) > naming animals (basic)",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        8.0,
+        -2.0,
+        60.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -58.0,
+        -34.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -44.0,
+        32.0,
+        0.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -46.0,
+        -36.0,
+        28.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -52.0,
+        12.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        64.0,
+        -30.0,
+        16.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -54.0,
+        -48.0,
+        6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -4.0,
+        32.0,
+        40.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        4.0,
+        32.0,
+        16.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        6.0,
+        8.0,
+        34.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        48.0,
+        -32.0,
+        46.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -52.0,
+        12.0,
+        10.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -52.0,
+        44.0,
+        -2.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        56.0,
+        20.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -54.0,
+        -24.0,
+        38.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        52.0,
+        -2.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -46.0,
+        -36.0,
+        26.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -18.0,
+        -24.0,
+        62.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -10.0,
+        6.0,
+        70.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -52.0,
+        -56.0,
+        -10.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -62.0,
+        -22.0,
+        10.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -56.0,
+        -18.0,
+        12.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -42.0,
+        18.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -48.0,
+        20.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -44.0,
+        -6.0,
+        48.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        42.0,
+        -16.0,
+        38.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -28.0,
+        -62.0,
+        54.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -40.0,
+        -44.0,
+        -24.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        32.0,
+        -46.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -36.0,
+        -88.0,
+        20.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        46.0,
+        -84.0,
+        4.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       38
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "F4Nc8kEUMD7g"
+     },
+     "study_id": "32065445"
+    }
+   ]
+  },
+  {
+   "id": "19365800",
+   "name": "Wilson SM_2009",
+   "authors": "Wilson SM, Isenberg AL, Hickok G",
+   "publication": "Human brain mapping",
+   "metadata": {
+    "pmid": "19365800",
+    "doi": "10.1002/hbm.20782",
+    "title": "Neural correlates of word production stages delineated by parametric modulation of psycholinguistic variables.",
+    "year": 2009,
+    "neurostore_study_id": "T5gHYYvPCkYk",
+    "sample_size": 12
+   },
+   "analyses": [
+    {
+     "id": "sW3S6Uyzy9LV",
+     "name": "Naming pictures",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        -40.0,
+        -8.0,
+        26.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -54.0,
+        12.0,
+        20.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -56.0,
+        -28.0,
+        0.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -16.0,
+        -4.0,
+        14.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -4.0,
+        -12.0,
+        6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        40.0,
+        -8.0,
+        30.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        66.0,
+        -24.0,
+        6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -6.0,
+        6.0,
+        56.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -10.0,
+        -52.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -12.0,
+        -64.0,
+        -22.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -50.0,
+        -56.0,
+        -18.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        40.0,
+        -58.0,
+        -26.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       12
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "sW3S6Uyzy9LV"
+     },
+     "study_id": "19365800"
+    }
+   ]
+  },
+  {
+   "id": "10493894",
+   "name": "J R Votaw_1999",
+   "authors": "J R Votaw, T L Faber, C A Popp, T R Henry, J D Trudeau, J L Woodard, H Mao, J M Hoffman, A W Song",
+   "publication": "NeuroImage",
+   "metadata": {
+    "pmid": "10493894",
+    "doi": "10.1006/nimg.1999.0471",
+    "title": "A confrontational naming task produces congruent increases and decreases in PET and fMRI.",
+    "year": 1999,
+    "neurostore_study_id": "fbTpqLjwT8GR",
+    "sample_size": 15
+   },
+   "analyses": [
+    {
+     "id": "Z9uyZH9TKqZ7",
+     "name": "Naming animals > control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        28.0,
+        -70.0,
+        -31.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -49.0,
+        -46.0,
+        -16.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        -67.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        31.0,
+        -42.0,
+        -19.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        36.0,
+        -72.0,
+        10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.0,
+        -78.0,
+        -4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        15.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        9.0,
+        -78.0,
+        4.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -9.0,
+        19.0,
+        43.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        19.0,
+        -93.0,
+        1.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -36.0,
+        -46.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -42.0,
+        -61.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        34.0,
+        -52.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        43.0,
+        -72.0,
+        3.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        36.0,
+        -84.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -27.0,
+        -66.0,
+        33.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -46.0,
+        7.0,
+        33.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -43.0,
+        4.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        31.0,
+        13.0,
+        6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        -78.0,
+        6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        6.0,
+        -78.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        7.0,
+        48.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -19.0,
+        -1.0,
+        6.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -18.0,
+        7.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.0,
+        -15.0,
+        9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -19.0,
+        -31.0,
+        6.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       15
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "Z9uyZH9TKqZ7"
+     },
+     "study_id": "10493894"
+    }
+   ]
+  },
+  {
+   "id": "10417250",
+   "name": "C J Moore_1999",
+   "authors": "C J Moore, C J Price",
+   "publication": "NeuroImage",
+   "metadata": {
+    "pmid": "10417250",
+    "doi": "10.1006/nimg.1999.0450",
+    "title": "Three distinct ventral occipitotemporal regions for reading and object naming.",
+    "year": 1999,
+    "neurostore_study_id": "tgq8rcxskjsh",
+    "sample_size": 8
+   },
+   "analyses": [
+    {
+     "id": "3s2W6wLguNKH",
+     "name": "Naming words and objects minus control ",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        -54.0,
+        -14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -44.0,
+        26.0,
+        0.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -48.0,
+        0.0,
+        34.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        16.0,
+        -72.0,
+        -32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -8.0,
+        -68.0,
+        -8.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -16.0,
+        -72.0,
+        -12.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       8
+      ],
+      "description": "Hearing speakers ",
+      "neurostore_analysis_id": "3s2W6wLguNKH"
+     },
+     "study_id": "10417250"
+    }
+   ]
+  },
+  {
+   "id": "11287136",
+   "name": "R Kawashima_2001",
+   "authors": "R Kawashima, G Hatano, K Oizumi, M Sugiura, H Fukuda, K Itoh, T Kato, A Nakamura, K Hatano, S Kojima",
+   "publication": "Brain research bulletin",
+   "metadata": {
+    "pmid": "11287136",
+    "doi": "10.1016/s0361-9230(00)00440-8",
+    "title": "Different neural systems for recognizing plants, animals, and artifacts.",
+    "year": 2001,
+    "neurostore_study_id": "vsvhzLkUUkuk",
+    "sample_size": 8
+   },
+   "analyses": [
+    {
+     "id": "4UJPqH9vW2ek",
+     "name": "Naming versus control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        48.0,
+        -74.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -12.0,
+        -86.0,
+        18.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        14.0,
+        -92.0,
+        22.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        10.0,
+        -56.0,
+        12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        28.0,
+        -68.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        28.0,
+        -42.0,
+        -10.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -16.0,
+        8.0,
+        -36.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -28.0,
+        -16.0,
+        -22.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       8
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "4UJPqH9vW2ek"
+     },
+     "study_id": "11287136"
+    }
+   ]
+  },
+  {
+   "id": "24695697",
+   "name": "Alex Clarke_2014",
+   "authors": "Alex Clarke, Lorraine K Tyler",
+   "publication": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "metadata": {
+    "pmid": "24695697",
+    "doi": "10.1523/JNEUROSCI.2828-13.2014",
+    "title": "Object-specific semantic coding in human perirhinal cortex.",
+    "year": 2014,
+    "neurostore_study_id": "493wRmkvCbiP",
+    "sample_size": 16
+   },
+   "analyses": [
+    {
+     "id": "GcXXjxb6dw5r",
+     "name": "Naming versus control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        -91.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        27.0,
+        -4.0,
+        -28.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        15.0,
+        -94.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -24.0,
+        -82.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -33.0,
+        -7.0,
+        -35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -51.0,
+        -67.0,
+        -5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        15.0,
+        -91.0,
+        -1.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        12.0,
+        -52.0,
+        14.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -63.0,
+        -25.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -48.0,
+        -64.0,
+        -5.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        -70.0,
+        32.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        21.0,
+        -61.0,
+        -9.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        30.0,
+        -82.0,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        51.0,
+        -73.0,
+        -1.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        21.0,
+        -97.0,
+        2.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -54.0,
+        -64.0,
+        21.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       16
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "GcXXjxb6dw5r"
+     },
+     "study_id": "24695697"
+    }
+   ]
+  },
+  {
+   "id": "18639870",
+   "name": "Garn CL_2009",
+   "authors": "Garn CL, Allen MD, Larsen JD",
+   "publication": "Cortex; a journal devoted to the study of the nervous system and behavior",
+   "metadata": {
+    "pmid": "18639870",
+    "doi": "10.1016/j.cortex.2008.02.004",
+    "title": "An fMRI study of sex differences in brain activation during object naming.",
+    "year": 2009,
+    "neurostore_study_id": "D7Rio3576a2v",
+    "sample_size": 26
+   },
+   "analyses": [
+    {
+     "id": "y4Aongugkrar",
+     "name": "Naming plants and tools - control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "MNI",
+       "coordinates": [
+        31.0,
+        -79.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -24.0,
+        -92.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        12.0,
+        -88.0,
+        -6.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        8.0,
+        5.0,
+        54.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -40.0,
+        -85.0,
+        -15.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -30.0,
+        -69.0,
+        55.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        -7.0,
+        -26.0,
+        10.0
+       ]
+      },
+      {
+       "space": "MNI",
+       "coordinates": [
+        1.0,
+        2.0,
+        33.0
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       26
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "y4Aongugkrar"
+     },
+     "study_id": "18639870"
+    }
+   ]
+  },
+  {
+   "id": "23933470",
+   "name": "Basso G_2013",
+   "authors": "Basso G, Magon S, Reggiani F, Capasso R, Monittola G, Yang FJ, Miceli G",
+   "publication": "Brain and language",
+   "metadata": {
+    "pmid": "23933470",
+    "doi": "10.1016/j.bandl.2013.07.002",
+    "title": "Distinguishable neurofunctional effects of task practice and item practice in picture naming: a BOLD fMRI study in healthy subjects.",
+    "year": 2013,
+    "neurostore_study_id": "iQTX9ojAB2Fk",
+    "sample_size": 10
+   },
+   "analyses": [
+    {
+     "id": "8qn9SJ8snTHB",
+     "name": "Naming animals and tools versus control",
+     "conditions": [],
+     "weights": [],
+     "images": [],
+     "points": [
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.0,
+        -59.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        35.7,
+        -56.4,
+        -10.9
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        38.6,
+        -71.7,
+        -4.2
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        36.1,
+        -73.8,
+        -1.5
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        32.7,
+        -54.0,
+        -17.7
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        7.7,
+        -61.0,
+        -25.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        7.8,
+        -60.8,
+        -24.6
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        1.6,
+        -68.0,
+        3.2
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        10.1,
+        -65.1,
+        3.2
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        14.7,
+        -60.2,
+        7.1
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        8.0,
+        -65.9,
+        7.2
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -6.9,
+        -72.3,
+        1.8
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -3.8,
+        -74.8,
+        6.1
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -3.7,
+        -63.5,
+        -1.6
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        0.7,
+        12.0,
+        40.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        5.4,
+        15.8,
+        35.9
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        3.7,
+        9.9,
+        45.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -4.2,
+        11.4,
+        38.1
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -3.2,
+        5.5,
+        47.6
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -1.8,
+        6.7,
+        49.4
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.0,
+        -82.0,
+        15.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.4,
+        -83.7,
+        13.3
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -20.9,
+        -82.1,
+        14.4
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.1,
+        -54.9,
+        -12.5
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        -58.0,
+        -12.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -39.2,
+        -71.6,
+        -4.4
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.3,
+        -69.7,
+        -7.1
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.8,
+        -42.9,
+        -8.6
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -32.4,
+        -56.4,
+        -17.3
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -22.0,
+        -65.0,
+        37.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -21.7,
+        -64.8,
+        37.4
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -24.0,
+        -63.0,
+        44.1
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -39.0,
+        -1.8,
+        29.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.2,
+        -3.6,
+        33.7
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -40.3,
+        2.7,
+        29.9
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -35.0,
+        -40.0,
+        35.0
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.8,
+        -42.0,
+        34.3
+       ]
+      },
+      {
+       "space": "TAL",
+       "coordinates": [
+        -37.7,
+        -38.9,
+        36.2
+       ]
+      }
+     ],
+     "metadata": {
+      "sample_sizes": [
+       10
+      ],
+      "description": "Hearing speakers",
+      "neurostore_analysis_id": "8qn9SJ8snTHB"
+     },
+     "study_id": "23933470"
+    }
+   ]
+  }
+ ]
+}

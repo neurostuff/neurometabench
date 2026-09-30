@@ -1,0 +1,1202 @@
+{
+ "id": "tJKDpwLAjr2M",
+ "user": "auth0|68da6ba857ab7c9336d1b03d",
+ "username": "Grace Robertson",
+ "created_at": "2025-11-17T17:13:33.149463+00:00",
+ "updated_at": "2025-12-01T19:10:14.440744+00:00",
+ "studyset": "6dsiPLkkriBs",
+ "notes": [
+  {
+   "id": "tJKDpwLAjr2M_PfJYoqBHMR52",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "PfJYoqBHMR52",
+   "study": "3Dpmaq8tLdth",
+   "study_name": "Language lateralization in a bimanual language.",
+   "analysis_name": "ASL left hand verb generation - ASL left hand noun repetition",
+   "study_year": 2003,
+   "authors": "David P Corina, Lucila San Jose-Robertson, Andre Guillemin, Julia High, Allen R Braun",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_jjdEvT5tjTQo",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "jjdEvT5tjTQo",
+   "study": "3Dpmaq8tLdth",
+   "study_name": "Language lateralization in a bimanual language.",
+   "analysis_name": "ASL right hand verb generation - ASL right hand noun repetition",
+   "study_year": 2003,
+   "authors": "David P Corina, Lucila San Jose-Robertson, Andre Guillemin, Julia High, Allen R Braun",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_ccrD6Ezm5vYV",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "ccrD6Ezm5vYV",
+   "study": "3Dpmaq8tLdth",
+   "study_name": "Language lateralization in a bimanual language.",
+   "analysis_name": "Generate verb - repeat noun, one handed",
+   "study_year": 2003,
+   "authors": "David P Corina, Lucila San Jose-Robertson, Andre Guillemin, Julia High, Allen R Braun",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_GcXXjxb6dw5r",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "GcXXjxb6dw5r",
+   "study": "493wRmkvCbiP",
+   "study_name": "Object-specific semantic coding in human perirhinal cortex.",
+   "analysis_name": "Naming versus control",
+   "study_year": 2014,
+   "authors": "Alex Clarke, Lorraine K Tyler",
+   "publication": "The Journal of neuroscience : the official journal of the Society for Neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_pozRxHRpNKW8",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "pozRxHRpNKW8",
+   "study": "BdnEPtxbaLKz",
+   "study_name": "Neural systems underlying lexical retrieval for sign language.",
+   "analysis_name": "Naming persons minus baseline",
+   "study_year": 2003,
+   "authors": "Karen Emmorey, Thomas Grabowski, Stephen McCullough, Hanna Damasio, Laura L B Ponto, Richard D Hichwa, Ursula Bellugi",
+   "publication": "Neuropsychologia"
+  },
+  {
+   "id": "tJKDpwLAjr2M_9jmUJHJYtiTg",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "9jmUJHJYtiTg",
+   "study": "BdnEPtxbaLKz",
+   "study_name": "Neural systems underlying lexical retrieval for sign language.",
+   "analysis_name": "Naming animals minus baseline",
+   "study_year": 2003,
+   "authors": "Karen Emmorey, Thomas Grabowski, Stephen McCullough, Hanna Damasio, Laura L B Ponto, Richard D Hichwa, Ursula Bellugi",
+   "publication": "Neuropsychologia"
+  },
+  {
+   "id": "tJKDpwLAjr2M_F4Nc8kEUMD7g",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "F4Nc8kEUMD7g",
+   "study": "BooAdrmuEDga",
+   "study_name": "Convergence of distinct functional networks supporting naming and semantic recognition in the left inferior frontal gyrus",
+   "analysis_name": "Naming animals (specific) > naming animals (basic)",
+   "study_year": 2020,
+   "authors": "Xu, Zhansheng; Shen, Bo; Taji, Wael; Sun, Pei; Naya, Yuji",
+   "publication": "Hum Brain Mapp"
+  },
+  {
+   "id": "tJKDpwLAjr2M_y4Aongugkrar",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "y4Aongugkrar",
+   "study": "D7Rio3576a2v",
+   "study_name": "An fMRI study of sex differences in brain activation during object naming.",
+   "analysis_name": "Naming plants and tools - control",
+   "study_year": 2009,
+   "authors": "Garn CL, Allen MD, Larsen JD",
+   "publication": "Cortex; a journal devoted to the study of the nervous system and behavior"
+  },
+  {
+   "id": "tJKDpwLAjr2M_FPNPGGqAg3gj",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "FPNPGGqAg3gj",
+   "study": "EhdPNXoSU3mg",
+   "study_name": "The biology of linguistic expression impacts neural correlates for spatial language.",
+   "analysis_name": "Location > Object Type",
+   "study_year": 2013,
+   "authors": "Emmorey K, McCullough S, Mehta S, Ponto LL, Grabowski TJ",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_qPKGU5eE2Psv",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "qPKGU5eE2Psv",
+   "study": "EhdPNXoSU3mg",
+   "study_name": "The biology of linguistic expression impacts neural correlates for spatial language.",
+   "analysis_name": "Object Type > Location",
+   "study_year": 2013,
+   "authors": "Emmorey K, McCullough S, Mehta S, Ponto LL, Grabowski TJ",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_eTHCX2PQxhCS",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "eTHCX2PQxhCS",
+   "study": "EhdPNXoSU3mg",
+   "study_name": "The biology of linguistic expression impacts neural correlates for spatial language.",
+   "analysis_name": "Lexical Signs > Location and Motion Classifier Constructions",
+   "study_year": 2013,
+   "authors": "Emmorey K, McCullough S, Mehta S, Ponto LL, Grabowski TJ",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_WNTV5KBeH7Ga",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "WNTV5KBeH7Ga",
+   "study": "EhdPNXoSU3mg",
+   "study_name": "The biology of linguistic expression impacts neural correlates for spatial language.",
+   "analysis_name": "Location and Motion Classifier Constructions > Lexical Signs",
+   "study_year": 2013,
+   "authors": "Emmorey K, McCullough S, Mehta S, Ponto LL, Grabowski TJ",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_GDC6V9SJL92o",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "GDC6V9SJL92o",
+   "study": "EhdPNXoSU3mg",
+   "study_name": "The biology of linguistic expression impacts neural correlates for spatial language.",
+   "analysis_name": "Object Type > Lexical Signs",
+   "study_year": 2013,
+   "authors": "Emmorey K, McCullough S, Mehta S, Ponto LL, Grabowski TJ",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_ML83seyBN6BH",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "ML83seyBN6BH",
+   "study": "EhdPNXoSU3mg",
+   "study_name": "The biology of linguistic expression impacts neural correlates for spatial language.",
+   "analysis_name": "Lexical Signs > Object Type",
+   "study_year": 2013,
+   "authors": "Emmorey K, McCullough S, Mehta S, Ponto LL, Grabowski TJ",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_XezRQJxC9mWY",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "XezRQJxC9mWY",
+   "study": "EhdPNXoSU3mg",
+   "study_name": "The biology of linguistic expression impacts neural correlates for spatial language.",
+   "analysis_name": "Lexical Signs > Motion with Varied Object Types",
+   "study_year": 2013,
+   "authors": "Emmorey K, McCullough S, Mehta S, Ponto LL, Grabowski TJ",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_yqG4z3DCKHhn",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "yqG4z3DCKHhn",
+   "study": "EhdPNXoSU3mg",
+   "study_name": "The biology of linguistic expression impacts neural correlates for spatial language.",
+   "analysis_name": "Motion with Varied Object Types > Lexical Signs",
+   "study_year": 2013,
+   "authors": "Emmorey K, McCullough S, Mehta S, Ponto LL, Grabowski TJ",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_PtYqiTKZBPEw",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "PtYqiTKZBPEw",
+   "study": "GkTqvJLjgjbF",
+   "study_name": "Brain activations associated with sign production using word and picture inputs in deaf signers.",
+   "analysis_name": "Word signing > Baseline",
+   "study_year": 2011,
+   "authors": "Hu Z, Wang W, Liu H, Peng D, Yang Y, Li K, Zhang JX, Ding G",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_5RZDiSkUxDfW",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "5RZDiSkUxDfW",
+   "study": "GkTqvJLjgjbF",
+   "study_name": "Brain activations associated with sign production using word and picture inputs in deaf signers.",
+   "analysis_name": "Picture signing > Baseline",
+   "study_year": 2011,
+   "authors": "Hu Z, Wang W, Liu H, Peng D, Yang Y, Li K, Zhang JX, Ding G",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_HFBegjcz4Xs9",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "HFBegjcz4Xs9",
+   "study": "GkTqvJLjgjbF",
+   "study_name": "Brain activations associated with sign production using word and picture inputs in deaf signers.",
+   "analysis_name": "Conjunction analysis of word signing and picture signing",
+   "study_year": 2011,
+   "authors": "Hu Z, Wang W, Liu H, Peng D, Yang Y, Li K, Zhang JX, Ding G",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_TvqewDXwnjKN",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "TvqewDXwnjKN",
+   "study": "GkTqvJLjgjbF",
+   "study_name": "Brain activations associated with sign production using word and picture inputs in deaf signers.",
+   "analysis_name": "Word signing - Picture signing ",
+   "study_year": 2011,
+   "authors": "Hu Z, Wang W, Liu H, Peng D, Yang Y, Li K, Zhang JX, Ding G",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_i8gAgy8VrhEo",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "i8gAgy8VrhEo",
+   "study": "GkTqvJLjgjbF",
+   "study_name": "Brain activations associated with sign production using word and picture inputs in deaf signers.",
+   "analysis_name": "Picture signing - Word signing",
+   "study_year": 2011,
+   "authors": "Hu Z, Wang W, Liu H, Peng D, Yang Y, Li K, Zhang JX, Ding G",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_XzMEFUNEBPFp",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "XzMEFUNEBPFp",
+   "study": "HguWz8y385KW",
+   "study_name": "fMRI of Past Tense Processing: The Effects of Phonological Complexity                     and Task Difficulty",
+   "analysis_name": "Generate regular verbs - read regular present verbs",
+   "study_year": 2006,
+   "authors": "Desai, Rutvik;Conant, Lisa L;Waldron, Eric;Binder, Jeffrey R",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_ptY9iQ7REMiv",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "ptY9iQ7REMiv",
+   "study": "HguWz8y385KW",
+   "study_name": "fMRI of Past Tense Processing: The Effects of Phonological Complexity                     and Task Difficulty",
+   "analysis_name": "Generate irregular verbs - read irregular present verbs",
+   "study_year": 2006,
+   "authors": "Desai, Rutvik;Conant, Lisa L;Waldron, Eric;Binder, Jeffrey R",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_pGCNyjDrCn67",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": null
+   },
+   "analysis": "pGCNyjDrCn67",
+   "study": "HguWz8y385KW",
+   "study_name": "fMRI of Past Tense Processing: The Effects of Phonological Complexity                     and Task Difficulty",
+   "analysis_name": "Generate irregular - generate regular verbs",
+   "study_year": 2006,
+   "authors": "Desai, Rutvik;Conant, Lisa L;Waldron, Eric;Binder, Jeffrey R",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_mKQjayHe4zQi",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "mKQjayHe4zQi",
+   "study": "HoeUoKJbP5yG",
+   "study_name": "Interference from related actions in spoken word production: Behavioural and fMRI evidence",
+   "analysis_name": "Naming related > unrelated actions",
+   "study_year": 2017,
+   "authors": "Greig de Zubicaray, Douglas Fraser, Kori Ramajoo, Katie McMahon ",
+   "publication": "Neuropsychologia "
+  },
+  {
+   "id": "tJKDpwLAjr2M_H7wE3wwj5tYC",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "H7wE3wwj5tYC",
+   "study": "HoeUoKJbP5yG",
+   "study_name": "Interference from related actions in spoken word production: Behavioural and fMRI evidence",
+   "analysis_name": "Naming related < unrelated actions",
+   "study_year": 2017,
+   "authors": "Greig de Zubicaray, Douglas Fraser, Kori Ramajoo, Katie McMahon ",
+   "publication": "Neuropsychologia "
+  },
+  {
+   "id": "tJKDpwLAjr2M_YG2qJi8n93Cz",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "YG2qJi8n93Cz",
+   "study": "JXUDnnvKGTDg",
+   "study_name": "Neural correlates of naming actions and of naming spatial relations.",
+   "analysis_name": "Action naming minus control",
+   "study_year": 2001,
+   "authors": "H Damasio, T J Grabowski, D Tranel, L L Ponto, R D Hichwa, A R Damasio",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_sbJtvLSGEmSX",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "sbJtvLSGEmSX",
+   "study": "JXUDnnvKGTDg",
+   "study_name": "Neural correlates of naming actions and of naming spatial relations.",
+   "analysis_name": "Naming spatial relations (concrete entities) minus control",
+   "study_year": 2001,
+   "authors": "H Damasio, T J Grabowski, D Tranel, L L Ponto, R D Hichwa, A R Damasio",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_W7NiSn95ifdN",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "W7NiSn95ifdN",
+   "study": "Kpaq3gc2Tt8A",
+   "study_name": "Sign language and pantomime production differentially engage frontal and parietal cortices.",
+   "analysis_name": "Pantomime > control",
+   "study_year": 2011,
+   "authors": "Karen Emmorey, Stephen McCullough, Sonya Mehta, Laura L B Ponto, Thomas J Grabowski",
+   "publication": "Language and cognitive processes"
+  },
+  {
+   "id": "tJKDpwLAjr2M_dfPyAA5xMPoD",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "dfPyAA5xMPoD",
+   "study": "Kpaq3gc2Tt8A",
+   "study_name": "Sign language and pantomime production differentially engage frontal and parietal cortices.",
+   "analysis_name": "Handling verbs > control",
+   "study_year": 2011,
+   "authors": "Karen Emmorey, Stephen McCullough, Sonya Mehta, Laura L B Ponto, Thomas J Grabowski",
+   "publication": "Language and cognitive processes"
+  },
+  {
+   "id": "tJKDpwLAjr2M_BgrmYPByCHsS",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "BgrmYPByCHsS",
+   "study": "Kpaq3gc2Tt8A",
+   "study_name": "Sign language and pantomime production differentially engage frontal and parietal cortices.",
+   "analysis_name": "Non-handling verbs > control",
+   "study_year": 2011,
+   "authors": "Karen Emmorey, Stephen McCullough, Sonya Mehta, Laura L B Ponto, Thomas J Grabowski",
+   "publication": "Language and cognitive processes"
+  },
+  {
+   "id": "tJKDpwLAjr2M_MDgxhJk67odv",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "MDgxhJk67odv",
+   "study": "Kpaq3gc2Tt8A",
+   "study_name": "Sign language and pantomime production differentially engage frontal and parietal cortices.",
+   "analysis_name": "Pantomime > handling verbs",
+   "study_year": 2011,
+   "authors": "Karen Emmorey, Stephen McCullough, Sonya Mehta, Laura L B Ponto, Thomas J Grabowski",
+   "publication": "Language and cognitive processes"
+  },
+  {
+   "id": "tJKDpwLAjr2M_y6wCajWkD3mo",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "y6wCajWkD3mo",
+   "study": "Kpaq3gc2Tt8A",
+   "study_name": "Sign language and pantomime production differentially engage frontal and parietal cortices.",
+   "analysis_name": "Pantomime > non-handling verbs",
+   "study_year": 2011,
+   "authors": "Karen Emmorey, Stephen McCullough, Sonya Mehta, Laura L B Ponto, Thomas J Grabowski",
+   "publication": "Language and cognitive processes"
+  },
+  {
+   "id": "tJKDpwLAjr2M_tfmWcMyJ23xh",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "tfmWcMyJ23xh",
+   "study": "Kpaq3gc2Tt8A",
+   "study_name": "Sign language and pantomime production differentially engage frontal and parietal cortices.",
+   "analysis_name": "Pantomime > control (2)",
+   "study_year": 2011,
+   "authors": "Karen Emmorey, Stephen McCullough, Sonya Mehta, Laura L B Ponto, Thomas J Grabowski",
+   "publication": "Language and cognitive processes"
+  },
+  {
+   "id": "tJKDpwLAjr2M_V3LX7CXocdCr",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "V3LX7CXocdCr",
+   "study": "Kpaq3gc2Tt8A",
+   "study_name": "Sign language and pantomime production differentially engage frontal and parietal cortices.",
+   "analysis_name": "Handling verb pantomime > control",
+   "study_year": 2011,
+   "authors": "Karen Emmorey, Stephen McCullough, Sonya Mehta, Laura L B Ponto, Thomas J Grabowski",
+   "publication": "Language and cognitive processes"
+  },
+  {
+   "id": "tJKDpwLAjr2M_MYHzfhptrXgx",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "MYHzfhptrXgx",
+   "study": "LZx5SZqePdhu",
+   "study_name": "A role for left temporal pole in the retrieval of words for unique entities.",
+   "analysis_name": "Naming unique entities (persons or landmarks) vs. baseline",
+   "study_year": 2001,
+   "authors": "T J Grabowski, H Damasio, D Tranel, L L Ponto, R D Hichwa, A R Damasio",
+   "publication": "Human brain mapping"
+  },
+  {
+   "id": "tJKDpwLAjr2M_SNkC6852gQsu",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "SNkC6852gQsu",
+   "study": "PvKthaNaH9Qa",
+   "study_name": "Semantic context and visual feature effects in object naming: an fMRI study using arterial spin labeling.",
+   "analysis_name": "Naming in homogenous (within category) versus heterogeneous (between category) blocks",
+   "study_year": 2009,
+   "authors": "Hocking J, McMahon KL, de Zubicaray GI",
+   "publication": "Journal of cognitive neuroscience"
+  },
+  {
+   "id": "tJKDpwLAjr2M_VC5RJfrGuTkY",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "VC5RJfrGuTkY",
+   "study": "QtAjZkCySacQ",
+   "study_name": "Motor-iconicity of sign language does not alter the neural systems underlying tool and action naming.",
+   "analysis_name": "Naming minus control",
+   "study_year": 2004,
+   "authors": "Karen Emmorey, Thomas Grabowski, Stephen McCullough, Hanna Damasio, Laurie Ponto, Richard Hichwa, Ursula Bellugi",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_2aCBAmYoQUVE",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "2aCBAmYoQUVE",
+   "study": "QtAjZkCySacQ",
+   "study_name": "Motor-iconicity of sign language does not alter the neural systems underlying tool and action naming.",
+   "analysis_name": "Naming classifier verbs minus control",
+   "study_year": 2004,
+   "authors": "Karen Emmorey, Thomas Grabowski, Stephen McCullough, Hanna Damasio, Laurie Ponto, Richard Hichwa, Ursula Bellugi",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_VfAyCEELVmXV",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "VfAyCEELVmXV",
+   "study": "QtAjZkCySacQ",
+   "study_name": "Motor-iconicity of sign language does not alter the neural systems underlying tool and action naming.",
+   "analysis_name": "Naming general verbs minus control",
+   "study_year": 2004,
+   "authors": "Karen Emmorey, Thomas Grabowski, Stephen McCullough, Hanna Damasio, Laurie Ponto, Richard Hichwa, Ursula Bellugi",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_sW3S6Uyzy9LV",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "sW3S6Uyzy9LV",
+   "study": "T5gHYYvPCkYk",
+   "study_name": "Neural correlates of word production stages delineated by parametric modulation of psycholinguistic variables.",
+   "analysis_name": "Naming pictures",
+   "study_year": 2009,
+   "authors": "Wilson SM, Isenberg AL, Hickok G",
+   "publication": "Human brain mapping"
+  },
+  {
+   "id": "tJKDpwLAjr2M_UvYqEk5Uqmxg",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "UvYqEk5Uqmxg",
+   "study": "YNG82yfpVnTC",
+   "study_name": "Neural systems underlying spatial language in American Sign Language.",
+   "analysis_name": "Classifier naming minus object naming",
+   "study_year": 2002,
+   "authors": "Karen Emmorey, Hanna Damasio, Stephen McCullough, Thomas Grabowski, Laura L B Ponto, Richard D Hichwa, Ursula Bellugi",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_yKaKPHCuc3fh",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "yKaKPHCuc3fh",
+   "study": "YNG82yfpVnTC",
+   "study_name": "Neural systems underlying spatial language in American Sign Language.",
+   "analysis_name": "Preposition naming minus object naming",
+   "study_year": 2002,
+   "authors": "Karen Emmorey, Hanna Damasio, Stephen McCullough, Thomas Grabowski, Laura L B Ponto, Richard D Hichwa, Ursula Bellugi",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_3fFFMCcAwv7a",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "3fFFMCcAwv7a",
+   "study": "YNG82yfpVnTC",
+   "study_name": "Neural systems underlying spatial language in American Sign Language.",
+   "analysis_name": "Classifier naming minus preposition naming",
+   "study_year": 2002,
+   "authors": "Karen Emmorey, Hanna Damasio, Stephen McCullough, Thomas Grabowski, Laura L B Ponto, Richard D Hichwa, Ursula Bellugi",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_3GShunPiVn3R",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "3GShunPiVn3R",
+   "study": "bKWtiFpLpgcT",
+   "study_name": "The neural circuits recruited for the production of signs and fingerspelled words.",
+   "analysis_name": "Printed word production (fingerspelling) vs baseline",
+   "study_year": 2016,
+   "authors": "Karen Emmorey, Sonya Mehta, Stephen McCullough, Thomas J Grabowski",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_wV95VRRtGjfg",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "wV95VRRtGjfg",
+   "study": "bKWtiFpLpgcT",
+   "study_name": "The neural circuits recruited for the production of signs and fingerspelled words.",
+   "analysis_name": "Printed word production (one handed) vs baseline",
+   "study_year": 2016,
+   "authors": "Karen Emmorey, Sonya Mehta, Stephen McCullough, Thomas J Grabowski",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_V5a3EHQz4ubB",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "V5a3EHQz4ubB",
+   "study": "bKWtiFpLpgcT",
+   "study_name": "The neural circuits recruited for the production of signs and fingerspelled words.",
+   "analysis_name": "Printed word production (body anchored) vs baseline",
+   "study_year": 2016,
+   "authors": "Karen Emmorey, Sonya Mehta, Stephen McCullough, Thomas J Grabowski",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_MeDdqvenTobA",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "MeDdqvenTobA",
+   "study": "bKWtiFpLpgcT",
+   "study_name": "The neural circuits recruited for the production of signs and fingerspelled words.",
+   "analysis_name": "Printed word production (two handed) vs baseline",
+   "study_year": 2016,
+   "authors": "Karen Emmorey, Sonya Mehta, Stephen McCullough, Thomas J Grabowski",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_Z9uyZH9TKqZ7",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "Z9uyZH9TKqZ7",
+   "study": "fbTpqLjwT8GR",
+   "study_name": "A confrontational naming task produces congruent increases and decreases in PET and fMRI.",
+   "analysis_name": "Naming animals > control",
+   "study_year": 1999,
+   "authors": "J R Votaw, T L Faber, C A Popp, T R Henry, J D Trudeau, J L Woodard, H Mao, J M Hoffman, A W Song",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_ruGKRSGo3NsM",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "ruGKRSGo3NsM",
+   "study": "gWjh27sVarEt",
+   "study_name": "Functional magnetic resonance imaging of verbal fluency and confrontation naming  using compressed image acquisition to permit overt responses.",
+   "analysis_name": "Overt verbal fluency",
+   "study_year": 2003,
+   "authors": "Abrahams S, Goldstein LH, Simmons A, Brammer MJ, Williams SC, Giampietro VP, Andrew CM, Leigh PN",
+   "publication": "Human brain mapping"
+  },
+  {
+   "id": "tJKDpwLAjr2M_JCdaRqMT3PpK",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "JCdaRqMT3PpK",
+   "study": "gWjh27sVarEt",
+   "study_name": "Functional magnetic resonance imaging of verbal fluency and confrontation naming  using compressed image acquisition to permit overt responses.",
+   "analysis_name": "Confrontation naming",
+   "study_year": 2003,
+   "authors": "Abrahams S, Goldstein LH, Simmons A, Brammer MJ, Williams SC, Giampietro VP, Andrew CM, Leigh PN",
+   "publication": "Human brain mapping"
+  },
+  {
+   "id": "tJKDpwLAjr2M_VtU6yggok3mh",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "VtU6yggok3mh",
+   "study": "gemqaqnCGX7E",
+   "study_name": "Speech-like cerebral activity in profoundly deaf people processing signed languages: implications for the neural basis of human language.",
+   "analysis_name": "Verb-imitate ",
+   "study_year": 2000,
+   "authors": "L A Petitto, R J Zatorre, K Gauna, E J Nikelski, D Dostie, A C Evans",
+   "publication": "Proceedings of the National Academy of Sciences of the United States of America"
+  },
+  {
+   "id": "tJKDpwLAjr2M_hRX6vZxDZsy8",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "hRX6vZxDZsy8",
+   "study": "gemqaqnCGX7E",
+   "study_name": "Speech-like cerebral activity in profoundly deaf people processing signed languages: implications for the neural basis of human language.",
+   "analysis_name": "Verb-imitate (2)",
+   "study_year": 2000,
+   "authors": "L A Petitto, R J Zatorre, K Gauna, E J Nikelski, D Dostie, A C Evans",
+   "publication": "Proceedings of the National Academy of Sciences of the United States of America"
+  },
+  {
+   "id": "tJKDpwLAjr2M_EvS8Et4rugGW",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "EvS8Et4rugGW",
+   "study": "gemqaqnCGX7E",
+   "study_name": "Speech-like cerebral activity in profoundly deaf people processing signed languages: implications for the neural basis of human language.",
+   "analysis_name": "Verb-imitate (3)",
+   "study_year": 2000,
+   "authors": "L A Petitto, R J Zatorre, K Gauna, E J Nikelski, D Dostie, A C Evans",
+   "publication": "Proceedings of the National Academy of Sciences of the United States of America"
+  },
+  {
+   "id": "tJKDpwLAjr2M_8qn9SJ8snTHB",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "8qn9SJ8snTHB",
+   "study": "iQTX9ojAB2Fk",
+   "study_name": "Distinguishable neurofunctional effects of task practice and item practice in picture naming: a BOLD fMRI study in healthy subjects.",
+   "analysis_name": "Naming animals and tools versus control",
+   "study_year": 2013,
+   "authors": "Basso G, Magon S, Reggiani F, Capasso R, Monittola G, Yang FJ, Miceli G",
+   "publication": "Brain and language"
+  },
+  {
+   "id": "tJKDpwLAjr2M_cZFF48hA6u26",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "cZFF48hA6u26",
+   "study": "oWDGfPLMNPXu",
+   "study_name": "The impact of semantic reference on word class: An fMRI study of action and object naming",
+   "analysis_name": "Verb production versus noun production",
+   "study_year": 2006,
+   "authors": "Saccuman MC, Cappa SF, Bates EA, Arevalo A, Della Rosa P, Danna M, Perani D",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_sUzR7puczYJ5",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "sUzR7puczYJ5",
+   "study": "oWDGfPLMNPXu",
+   "study_name": "The impact of semantic reference on word class: An fMRI study of action and object naming",
+   "analysis_name": "Noun production versus verb production",
+   "study_year": 2006,
+   "authors": "Saccuman MC, Cappa SF, Bates EA, Arevalo A, Della Rosa P, Danna M, Perani D",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_cxBCqnG3WKWB",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "cxBCqnG3WKWB",
+   "study": "oWDGfPLMNPXu",
+   "study_name": "The impact of semantic reference on word class: An fMRI study of action and object naming",
+   "analysis_name": "Naming manipulable versus non-manipulable items",
+   "study_year": 2006,
+   "authors": "Saccuman MC, Cappa SF, Bates EA, Arevalo A, Della Rosa P, Danna M, Perani D",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_gwBnwYwprgbe",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "gwBnwYwprgbe",
+   "study": "oWDGfPLMNPXu",
+   "study_name": "The impact of semantic reference on word class: An fMRI study of action and object naming",
+   "analysis_name": "Naming non-manipulable versus manipulable items ",
+   "study_year": 2006,
+   "authors": "Saccuman MC, Cappa SF, Bates EA, Arevalo A, Della Rosa P, Danna M, Perani D",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_XwZQVHzoav5f",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "XwZQVHzoav5f",
+   "study": "q6oGnN9RJqq8",
+   "study_name": "Mental representations of action: the neural correlates of the verbal and motor components.",
+   "analysis_name": "Object naming",
+   "study_year": 2010,
+   "authors": "Peran P, Demonet JF, Cherubini A, Carbebat D, Caltagirone C, Sabatini U",
+   "publication": "Brain research"
+  },
+  {
+   "id": "tJKDpwLAjr2M_hZ3PZVdMyGyq",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "hZ3PZVdMyGyq",
+   "study": "q6oGnN9RJqq8",
+   "study_name": "Mental representations of action: the neural correlates of the verbal and motor components.",
+   "analysis_name": "Generation of action words",
+   "study_year": 2010,
+   "authors": "Peran P, Demonet JF, Cherubini A, Carbebat D, Caltagirone C, Sabatini U",
+   "publication": "Brain research"
+  },
+  {
+   "id": "tJKDpwLAjr2M_zpc92YZJ3S3R",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "zpc92YZJ3S3R",
+   "study": "s9zZWaRbNLj3",
+   "study_name": "Neural systems for sign language production: mechanisms supporting lexical selection, phonological encoding, and articulation.",
+   "analysis_name": "Repetition of nouns > viewing nouns",
+   "study_year": 2004,
+   "authors": "Lucila San José-Robertson, David P Corina, Debra Ackerman, Andre Guillemin, Allen R Braun",
+   "publication": "Human brain mapping"
+  },
+  {
+   "id": "tJKDpwLAjr2M_XFNZjRDTfWix",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "XFNZjRDTfWix",
+   "study": "s9zZWaRbNLj3",
+   "study_name": "Neural systems for sign language production: mechanisms supporting lexical selection, phonological encoding, and articulation.",
+   "analysis_name": "Verb generation > noun repetition ",
+   "study_year": 2004,
+   "authors": "Lucila San José-Robertson, David P Corina, Debra Ackerman, Andre Guillemin, Allen R Braun",
+   "publication": "Human brain mapping"
+  },
+  {
+   "id": "tJKDpwLAjr2M_wkcpYGt3yb4x",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "wkcpYGt3yb4x",
+   "study": "s9zZWaRbNLj3",
+   "study_name": "Neural systems for sign language production: mechanisms supporting lexical selection, phonological encoding, and articulation.",
+   "analysis_name": "Generating verbs and naming actions > baseline",
+   "study_year": 2004,
+   "authors": "Lucila San José-Robertson, David P Corina, Debra Ackerman, Andre Guillemin, Allen R Braun",
+   "publication": "Human brain mapping"
+  },
+  {
+   "id": "tJKDpwLAjr2M_cx4iz8dU36dN",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "cx4iz8dU36dN",
+   "study": "shnvuBdkkc3e",
+   "study_name": "Argument structure effects in action verb naming in static and dynamic conditions",
+   "analysis_name": "Transitive verb naming > intransitive naming of actions",
+   "study_year": 2009,
+   "authors": "den Ouden, Dirk-Bart;Fix, Steve;Parrish, Todd B;Thompson, Cynthia K",
+   "publication": "Journal of neurolinguistics"
+  },
+  {
+   "id": "tJKDpwLAjr2M_DF4ZdPnutGuu",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": false,
+    "Spoken language": true
+   },
+   "analysis": "DF4ZdPnutGuu",
+   "study": "shnvuBdkkc3e",
+   "study_name": "Argument structure effects in action verb naming in static and dynamic conditions",
+   "analysis_name": "Picture naming > naming of actions",
+   "study_year": 2009,
+   "authors": "den Ouden, Dirk-Bart;Fix, Steve;Parrish, Todd B;Thompson, Cynthia K",
+   "publication": "Journal of neurolinguistics"
+  },
+  {
+   "id": "tJKDpwLAjr2M_3s2W6wLguNKH",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "3s2W6wLguNKH",
+   "study": "tgq8rcxskjsh",
+   "study_name": "Three distinct ventral occipitotemporal regions for reading and object naming.",
+   "analysis_name": "Naming words and objects minus control ",
+   "study_year": 1999,
+   "authors": "C J Moore, C J Price",
+   "publication": "NeuroImage"
+  },
+  {
+   "id": "tJKDpwLAjr2M_4UJPqH9vW2ek",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": null,
+    "Spoken language": true
+   },
+   "analysis": "4UJPqH9vW2ek",
+   "study": "vsvhzLkUUkuk",
+   "study_name": "Different neural systems for recognizing plants, animals, and artifacts.",
+   "analysis_name": "Naming versus control",
+   "study_year": 2001,
+   "authors": "R Kawashima, G Hatano, K Oizumi, M Sugiura, H Fukuda, K Itoh, T Kato, A Nakamura, K Hatano, S Kojima",
+   "publication": "Brain research bulletin"
+  },
+  {
+   "id": "tJKDpwLAjr2M_txFQNPQp8rAL",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "txFQNPQp8rAL",
+   "study": "wXD8HifLktZg",
+   "study_name": "An fMRI study of perception and action in deaf signers",
+   "analysis_name": "Naming > Matching",
+   "study_year": 2016,
+   "authors": "Okada K, Rogalsky C, O'Grady L, Hanaumi L, Bellugi U, Corina D, Hickok G",
+   "publication": "Neuropsychologia"
+  },
+  {
+   "id": "tJKDpwLAjr2M_25Anr3eX7eNn",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "25Anr3eX7eNn",
+   "study": "wXD8HifLktZg",
+   "study_name": "An fMRI study of perception and action in deaf signers",
+   "analysis_name": "Naming Objects > Naming Actions",
+   "study_year": 2016,
+   "authors": "Okada K, Rogalsky C, O'Grady L, Hanaumi L, Bellugi U, Corina D, Hickok G",
+   "publication": "Neuropsychologia"
+  },
+  {
+   "id": "tJKDpwLAjr2M_7ro89jBszDxs",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "7ro89jBszDxs",
+   "study": "yNGFTgjRWmvv",
+   "study_name": "How sensory-motor systems impact the neural organization for language: direct contrasts between spoken and signed language",
+   "analysis_name": "Picture naming sign > Picture naming spoken",
+   "study_year": 2014,
+   "authors": "Emmorey, Karen;McCullough, Stephen;Mehta, Sonya;Grabowski, Thomas J",
+   "publication": "Frontiers in psychology"
+  },
+  {
+   "id": "tJKDpwLAjr2M_tsDL6quq22jU",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "tsDL6quq22jU",
+   "study": "yNGFTgjRWmvv",
+   "study_name": "How sensory-motor systems impact the neural organization for language: direct contrasts between spoken and signed language",
+   "analysis_name": "Picture naming spoken > Picture naming sign",
+   "study_year": 2014,
+   "authors": "Emmorey, Karen;McCullough, Stephen;Mehta, Sonya;Grabowski, Thomas J",
+   "publication": "Frontiers in psychology"
+  },
+  {
+   "id": "tJKDpwLAjr2M_vebbV7oQyrsN",
+   "note": {
+    "Both": null,
+    "included": true,
+    "Sign language": true,
+    "Spoken language": null
+   },
+   "analysis": "vebbV7oQyrsN",
+   "study": "zeyFdZdkjNcL",
+   "study_name": "The neural correlates of spatial language in English and American Sign Language: a PET study with hearing bilinguals",
+   "analysis_name": "Production of classifiers minus nouns",
+   "study_year": 2005,
+   "authors": "Emmorey, Karen;Grabowski, Thomas;McCullough, Stephen;Ponto, Laura L B;Hichwa, Richard D;Damasio, Hanna",
+   "publication": "NeuroImage"
+  }
+ ],
+ "source": null,
+ "source_id": null,
+ "source_updated_at": null,
+ "note_keys": {
+  "Both": {
+   "type": "boolean",
+   "order": 0
+  },
+  "included": {
+   "type": "boolean",
+   "order": 1
+  },
+  "Sign language": {
+   "type": "boolean",
+   "order": 2
+  },
+  "Spoken language": {
+   "type": "boolean",
+   "order": 3
+  }
+ },
+ "metadata": null,
+ "name": "Annotation for studyset 6dsiPLkkriBs",
+ "description": ""
+}
