@@ -13,6 +13,13 @@ THRESHOLDS -- the three maps are not on the same scale, so "p < 0.01" has to be 
                  Shown instead: the top-k voxels, k = the reference's own p < 0.01 extent. This is
                  the same rule the top-k Dice metric uses, and it is the fairest visual match.
 
+ORDER AND SCOPE -- by default only the 35 selected targets (data/selected_targets.csv). Projects
+are ordered by their mean NeuroQuery r2 over those targets, best first (from
+results/r2_by_project_selected.csv); within a project, targets are ordered by the reference's
+split-half ceiling, most reliable first (results/reference_reliability.csv). Reading down a page
+therefore separates "the tool fails on this project" from "this reference is too noisy to
+recover". --all-targets restores all 38.
+
 Writes results/figures/inspection/inspection_slices_p{1..n}.png and a combined PDF.
 """
 
@@ -45,6 +52,8 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--output-dir", type=Path,
                     default=REPO / "results" / "figures" / "inspection")
+    ap.add_argument("--all-targets", action="store_true",
+                    help="include all 38 reference maps, not just the 35 selected targets")
     args = ap.parse_args(argv)
 
     import matplotlib
@@ -63,8 +72,18 @@ def main(argv: list[str] | None = None) -> int:
     rel = ({(r["project"], r["target"]): float(r["reliability_mean"])
             for r in csv.DictReader(open(rel_path))} if rel_path.exists() else {})
 
+    selected = {(r["project"], r["target"])
+                for r in csv.DictReader(open(REPO / "data" / "selected_targets.csv"))}
+    proj_nq = {r["project"]: float(r["neuroquery_mean_r2"])
+               for r in csv.DictReader(open(REPO / "results" / "r2_by_project_selected.csv"))
+               if r["project"] != "ALL" and r["neuroquery_mean_r2"] not in ("", None)}
+    targets = [x for x in E.targets_with_umbrella_flag()
+               if args.all_targets or (x[0], x[1]) in selected]
+    targets.sort(key=lambda x: (-proj_nq.get(x[0], -1.0), x[0],
+                                -rel.get((x[0], x[1]), -9.0), x[1]))
+
     rows = []
-    for proj, targ, umb, _ in E.targets_with_umbrella_flag():
+    for proj, targ, umb, _ in targets:
         rd = E.reference_dir(proj, targ)
         if rd is None:
             continue
@@ -109,7 +128,8 @@ def main(argv: list[str] | None = None) -> int:
         fmt = lambda v: f"{float(v):.2f}" if v not in ("", None) else "--"
         flags = ("  [umbrella]" if umb else "") + \
                 ("  [degenerate]" if e.get("reference_degenerate") == "1" else "")
-        label = (f"{SHORT.get(proj, proj)} / {targ}{flags}\n"
+        label = (f"{SHORT.get(proj, proj)} (project NQ mean {proj_nq.get(proj, float('nan')):.3f})\n"
+                 f"  {(targ[:34] + '…') if len(targ) > 35 else targ}{flags}\n"
                  f"r²  NQ {fmt(e.get('neuroquery_r2'))}   NVLM {fmt(e.get('neurovlm_r2'))}"
                  + (f"   ceiling {rel[(proj, targ)]:.2f}" if (proj, targ) in rel else "")
                  + f"\nquery: \"{e.get('query', '')}\"")
@@ -120,10 +140,10 @@ def main(argv: list[str] | None = None) -> int:
     pdf_path = args.output_dir / "inspection_slices.pdf"
     with PdfPages(pdf_path) as pdf:
         for pi, page in enumerate(pages, 1):
-            fig = plt.figure(figsize=(22, 1.55 * len(page) + 0.5))
+            fig = plt.figure(figsize=(22, 1.6 * len(page) + 0.7))
             gs = fig.add_gridspec(len(page), 4, width_ratios=[0.62, 1, 1, 1],
                                   wspace=0.03, hspace=0.12,
-                                  left=0.005, right=0.995, top=1 - 0.75 / fig.get_figheight(),
+                                  left=0.005, right=0.995, top=1 - 0.95 / fig.get_figheight(),
                                   bottom=0.01)
             for ri, (label, cells) in enumerate(page):
                 lax = fig.add_subplot(gs[ri, 0])
@@ -151,7 +171,8 @@ def main(argv: list[str] | None = None) -> int:
                      f"page {pi}/{len(pages)}   reference & NeuroQuery: z > 2.33 (p < 0.01, "
                      f"uncorrected, one-sided)   NeuroVLM: top-k voxels matched to the "
                      f"reference's p < 0.01 extent (its output is not a z map)   "
-                     f"axial z = {CUTS}",
+                     f"axial z = {CUTS}\nsorted: projects by mean NeuroQuery r² (best first), "
+                     f"targets within a project by reference ceiling (most reliable first)",
                      fontsize=9, color="#444444", va="top")
             png = args.output_dir / f"inspection_slices_p{pi}.png"
             fig.savefig(png, dpi=110, facecolor="white")
