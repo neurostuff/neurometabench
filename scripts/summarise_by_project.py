@@ -28,7 +28,7 @@ import statistics as st
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-ARMS = ("neuroquery", "neurovlm", "pooled")
+ARMS = ("neuroquery", "neurovlm", "neurosynth_assoc", "neurosynth_unif", "pooled")
 
 
 def main() -> int:
@@ -48,7 +48,7 @@ def main() -> int:
     out = []
     projects = sorted({r["project"] for r in ev})
     print(f"{len(ev)} selected targets in {len(projects)} projects\n")
-    print(f"{'project':<25}{'sel':>4}{'deg':>4}" + "".join(f"{a:>17}" for a in ARMS)
+    print(f"{'project':<25}{'sel':>4}{'deg':>4}" + "".join(f"{a[:16]:>17}" for a in ARMS)
           + f"{'ceiling':>9}")
     for proj in projects + ["ALL"]:
         rows = ev if proj == "ALL" else [r for r in ev if r["project"] == proj]

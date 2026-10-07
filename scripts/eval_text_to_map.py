@@ -13,6 +13,11 @@ ARMS
                  Generated here from the published model.
     neurovlm     embedding-based text-to-map. Maps are pre-generated (the model needs its own
                  environment) and read from --neurovlm-maps.
+    neurosynth   Yarkoni et al. 2011, term-based MKDA chi-squared over the 14,371-study v7
+                 corpus (scripts/run_neurosynth_arm.py). One vocabulary term per target, from
+                 data/neurosynth_terms.csv. Scored on BOTH of its outputs: `neurosynth_assoc`
+                 (association test, the map Neurosynth shows users) and `neurosynth_unif`
+                 (uniformity test, the closer analogue of a density reference).
     pooled       every analysis in the project's studyset, meta-analysed together. No text, no
                  tool: this is the benchmark answering "what if you pooled the right literature
                  but did not pick the right analyses within it?" It is the internal reference
@@ -217,6 +222,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="pre-generated NeuroVLM maps, named <project>__<target>.nii.gz")
     ap.add_argument("--neuroquery-cache", type=Path, default=REPO / "results" / "neuroquery_maps",
                     help="where generated NeuroQuery maps are written")
+    ap.add_argument("--neurosynth-maps", type=Path, default=REPO / "results" / "neurosynth_maps")
+    ap.add_argument("--neurosynth-terms", type=Path,
+                    default=REPO / "data" / "neurosynth_terms.csv")
     ap.add_argument("--pooled-dir", type=Path, default=REPO / "results" / "pooled_all_analyses",
                     help="output of scripts/run_pooled_baseline.py, one dir per project")
     ap.add_argument("--chi2-dir", type=Path,
@@ -247,6 +255,10 @@ def main(argv: list[str] | None = None) -> int:
         print("loading the NeuroQuery model")
         model = NeuroQueryModel.from_data_dir(fetch_neuroquery_model())
     args.neuroquery_cache.mkdir(parents=True, exist_ok=True)
+
+    ns_term = ({(r["project"], r["target"]): r["neurosynth_term"]
+                for r in csv.DictReader(open(args.neurosynth_terms))}
+               if args.neurosynth_terms.exists() else {})
 
     rows, notes = [], []
     for project, target, is_umbrella, pool_frac in targets_with_umbrella_flag():
@@ -297,6 +309,24 @@ def main(argv: list[str] | None = None) -> int:
         else:
             notes.append(f"{project}/{target}: no NeuroVLM map")
 
+        # --- Neurosynth: one term per target, both outputs scored
+        term = ns_term.get((project, target))
+        if term:
+            row["neurosynth_term"] = term
+            for arm, fname in (("neurosynth_assoc", "z_desc-association.nii.gz"),
+                               ("neurosynth_unif", "z_desc-uniformity.nii.gz")):
+                fpath = args.neurosynth_maps / term.replace(" ", "_") / fname
+                if not fpath.exists():
+                    notes.append(f"{project}/{target}: no Neurosynth map for '{term}'")
+                    continue
+                img = nib.load(str(fpath))
+                a = (img.get_fdata() if img.shape == g.shape
+                     else np.asarray(resample(img, ref_img).dataobj))
+                arm_arrays[arm] = a
+                row[f"{arm}_r2"] = r2(a, g)
+                row[f"{arm}_topk_dice"] = (top_k_dice(a, g_supra, k, inside)
+                                           if k >= MIN_TOPK else "")
+
         # --- pooled-all-analyses (internal, tool-free)
         pooled = args.pooled_dir / project / "pooled" / UNCORRECTED
         if pooled.exists():
@@ -339,7 +369,11 @@ def main(argv: list[str] | None = None) -> int:
               "neuroquery_r2_uniformity", "neuroquery_r2_association",
               "neurovlm_r2_uniformity", "neurovlm_r2_association",
               "pooled_r2_uniformity", "pooled_r2_association",
-              "neuroquery_r2_vs_pooled", "neurovlm_r2_vs_pooled"]
+              "neuroquery_r2_vs_pooled", "neurovlm_r2_vs_pooled",
+              "neurosynth_term", "neurosynth_assoc_r2", "neurosynth_assoc_topk_dice",
+              "neurosynth_unif_r2", "neurosynth_unif_topk_dice",
+              "neurosynth_assoc_r2_uniformity", "neurosynth_assoc_r2_association",
+              "neurosynth_unif_r2_uniformity", "neurosynth_unif_r2_association"]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
@@ -351,7 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     n_umb = sum(r["umbrella_target"] for r in rows)
     print(f"\n{len(rows)} target contrasts; {len(scored)} with a non-empty reference map; "
           f"{n_umb} umbrella targets (>= {UMBRELLA_FRACTION:.0%} of their project's pool)")
-    for arm in ("neuroquery", "neurovlm", "pooled"):
+    for arm in ("neuroquery", "neurovlm", "neurosynth_assoc", "neurosynth_unif", "pooled"):
         # The pooled arm reproduces an umbrella target exactly, so scoring it there is circular.
         elig = [r for r in scored if not (arm == "pooled" and r["umbrella_target"])]
         v = [float(r[f"{arm}_r2"]) for r in elig if r.get(f"{arm}_r2") not in ("", None)]
@@ -359,7 +393,7 @@ def main(argv: list[str] | None = None) -> int:
              if r.get(f"{arm}_topk_dice") not in ("", None)]
         if v:
             tag = "  (umbrella targets excluded)" if arm == "pooled" else ""
-            print(f"  {arm:<12} mean r2 {st.mean(v):.3f}  median {st.median(v):.3f}  n={len(v)}"
+            print(f"  {arm:<17} mean r2 {st.mean(v):.3f}  median {st.median(v):.3f}  n={len(v)}"
                   + (f"   |  top-k dice mean {st.mean(d):.3f} (n={len(d)})" if d else "") + tag)
     umb = [f"{r['project']}/{r['target']} ({r['fraction_of_project_pool']:.0%})"
            for r in rows if r["umbrella_target"]]
@@ -367,11 +401,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\n  umbrella, excluded from the pooled arm as circular: {', '.join(umb)}")
     if any(r.get("neuroquery_r2_association") not in ("", None) for r in rows):
         print(f"\n  r2 by reference flavour (degenerate excluded; pooled also excludes umbrella)")
-        print(f"  {'arm':<13}" + "".join(f"{f:>16}" for f in
+        print(f"  {'arm':<18}" + "".join(f"{f:>16}" for f in
                                          ("density", "uniformity", "association")))
-        for arm in ("neuroquery", "neurovlm", "pooled"):
+        for arm in ("neuroquery", "neurovlm", "neurosynth_assoc", "neurosynth_unif", "pooled"):
             elig = [r for r in scored if not (arm == "pooled" and r["umbrella_target"])]
-            line = f"  {arm:<13}"
+            line = f"  {arm:<18}"
             for f, col in (("density", f"{arm}_r2"),
                            ("uniformity", f"{arm}_r2_uniformity"),
                            ("association", f"{arm}_r2_association")):

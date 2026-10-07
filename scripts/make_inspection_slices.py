@@ -9,6 +9,7 @@ THRESHOLDS -- the three maps are not on the same scale, so "p < 0.01" has to be 
 
     reference    MKDA z, uncorrected, one-sided p < 0.01  ->  z > 2.326
     NeuroQuery   its output is a z map (brain_map == z_map in this version)  ->  z > 2.326
+    Neurosynth   association and uniformity maps are both z maps  ->  z > 2.326 each
     NeuroVLM     NOT a z map (values ~0-0.4; nothing ever exceeds 2.33), so p < 0.01 is undefined.
                  Shown instead: the top-k voxels, k = the reference's own p < 0.01 extent. This is
                  the same rule the top-k Dice metric uses, and it is the fairest visual match.
@@ -39,7 +40,7 @@ from map_mask import brain_mask  # noqa: E402
 import eval_text_to_map as E  # noqa: E402
 
 Z_P01 = 2.326
-CUTS = [-20, -6, 8, 22, 36, 50]
+CUTS = [-18, -2, 14, 30, 46]
 ROWS_PER_PAGE = 10
 SHORT = {"cue_reactivity": "cue", "decision_making": "decision", "dementia": "dementia",
          "emotion_regulation_2022": "emo-reg", "executive_function": "exec-fn",
@@ -77,6 +78,8 @@ def main(argv: list[str] | None = None) -> int:
     proj_nq = {r["project"]: float(r["neuroquery_mean_r2"])
                for r in csv.DictReader(open(REPO / "results" / "r2_by_project_selected.csv"))
                if r["project"] != "ALL" and r["neuroquery_mean_r2"] not in ("", None)}
+    ns_term = {(r["project"], r["target"]): r["neurosynth_term"]
+               for r in csv.DictReader(open(REPO / "data" / "neurosynth_terms.csv"))}
     targets = [x for x in E.targets_with_umbrella_flag()
                if args.all_targets or (x[0], x[1]) in selected]
     targets.sort(key=lambda x: (-proj_nq.get(x[0], -1.0), x[0],
@@ -116,6 +119,16 @@ def main(argv: list[str] | None = None) -> int:
             cells.append(("NeuroQuery  z>2.33", nib.Nifti1Image(ar, ref.affine), na))
         else:
             cells.append(("NeuroQuery", None, 0))
+        ns_dir = REPO / "results" / "neurosynth_maps" / ns_term.get((proj, targ), "?").replace(" ", "_")
+        for fname, lab in (("z_desc-association.nii.gz", "Neurosynth assoc"),
+                           ("z_desc-uniformity.nii.gz", "Neurosynth unif")):
+            f = ns_dir / fname
+            if f.exists():
+                a = np.asarray(nib.load(str(f)).dataobj, dtype=float)
+                ar, na = thresholded(a, "z")
+                cells.append((f"{lab}  z>2.33", nib.Nifti1Image(ar, ref.affine), na))
+            else:
+                cells.append((lab, None, 0))
         nv = REPO / "data" / "neurovlm_maps" / f"{proj}__{targ}.nii.gz"
         if nv.exists():
             a = np.asarray(E.resample(nib.load(str(nv)), ref).dataobj, dtype=float)
@@ -130,9 +143,10 @@ def main(argv: list[str] | None = None) -> int:
                 ("  [degenerate]" if e.get("reference_degenerate") == "1" else "")
         label = (f"{SHORT.get(proj, proj)} (project NQ mean {proj_nq.get(proj, float('nan')):.3f})\n"
                  f"  {(targ[:34] + '…') if len(targ) > 35 else targ}{flags}\n"
-                 f"r²  NQ {fmt(e.get('neuroquery_r2'))}   NVLM {fmt(e.get('neurovlm_r2'))}"
+                 f"r²  NQ {fmt(e.get('neuroquery_r2'))}  NVLM {fmt(e.get('neurovlm_r2'))}  "
+                 f"NS a/u {fmt(e.get('neurosynth_assoc_r2'))}/{fmt(e.get('neurosynth_unif_r2'))}"
                  + (f"   ceiling {rel[(proj, targ)]:.2f}" if (proj, targ) in rel else "")
-                 + f"\nquery: \"{e.get('query', '')}\"")
+                 + f"\nquery: \"{e.get('query', '')[:38]}\"\nNS term: \"{ns_term.get((proj, targ), '')}\"")
         rows.append((label, cells))
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -140,8 +154,8 @@ def main(argv: list[str] | None = None) -> int:
     pdf_path = args.output_dir / "inspection_slices.pdf"
     with PdfPages(pdf_path) as pdf:
         for pi, page in enumerate(pages, 1):
-            fig = plt.figure(figsize=(22, 1.6 * len(page) + 0.7))
-            gs = fig.add_gridspec(len(page), 4, width_ratios=[0.62, 1, 1, 1],
+            fig = plt.figure(figsize=(30, 1.6 * len(page) + 0.7))
+            gs = fig.add_gridspec(len(page), 6, width_ratios=[0.78, 1, 1, 1, 1, 1],
                                   wspace=0.03, hspace=0.12,
                                   left=0.005, right=0.995, top=1 - 0.95 / fig.get_figheight(),
                                   bottom=0.01)
@@ -168,7 +182,7 @@ def main(argv: list[str] | None = None) -> int:
                     ax.text(0.995, 0.02, f"{n:,} vox", transform=ax.transAxes,
                             ha="right", va="bottom", fontsize=7.5, color="#333333")
             fig.text(0.005, 1 - 0.08 / fig.get_figheight(),
-                     f"page {pi}/{len(pages)}   reference & NeuroQuery: z > 2.33 (p < 0.01, "
+                     f"page {pi}/{len(pages)}   reference, NeuroQuery & Neurosynth: z > 2.33 (p < 0.01, "
                      f"uncorrected, one-sided)   NeuroVLM: top-k voxels matched to the "
                      f"reference's p < 0.01 extent (its output is not a z map)   "
                      f"axial z = {CUTS}\nsorted: projects by mean NeuroQuery r² (best first), "
