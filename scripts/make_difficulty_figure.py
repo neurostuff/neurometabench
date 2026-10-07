@@ -134,8 +134,8 @@ def main(argv=None) -> int:
     axb.plot([0, lim], [0, lim], color=RULE, lw=0.7, ls="--", zorder=1)
     axb.text(0.60, 0.645, "right papers\ndo not help", rotation=0, ha="center", va="bottom",
              fontsize=5.4, color=MUTED, linespacing=1.3)
-    axb.text(0.66, 0.012, "right papers suffice", ha="right", va="bottom", fontsize=5.4,
-             color=MUTED)
+    axb.text(0.68, 0.13, "floor: no sibling contamination\n(annotated analyses only)", ha="right",
+             va="center", fontsize=5.4, color=MUTED, linespacing=1.3)
     draw(axb, [p["dep"] for p in sub], [p["art"] for p in sub], sub)
     lab = {("emotion_regulation_2022", "maintain"): ("ER maintain", (-6, 3), "right"),
            ("emotion_regulation_2022", "increase"): ("ER increase", (6, -2), "left"),
@@ -143,7 +143,7 @@ def main(argv=None) -> int:
            ("emotion_regulation_2022", "reappraisal"): ("ER reappraisal", (-6, 4), "right"),
            ("executive_function", "flexibility"): ("EF flexibility", (2, 7), "left"),
            ("problem_solving", "visuospatialreasoning_mni_final"):
-               ("PS visuospatial", (0, 9), "center"),
+               ("PS visuospatial", (-14, 9), "center"),
            ("problem_solving", "demand_mni_final"): ("PS demand", (6, 0), "left")}
     for p in sub:
         if p["k"] in lab:
@@ -153,7 +153,7 @@ def main(argv=None) -> int:
     axb.set_xlim(-0.03, lim)
     axb.set_ylim(-0.03, lim)
     axb.set_xlabel("Signal lost by pooling the project")
-    axb.set_ylabel("Signal lost with the right papers,\nall analyses kept (1 − $r^2$)")
+    axb.set_ylabel("Signal lost with the right papers,\nall annotated analyses kept (1 − $r^2$)")
     style(axb)
     axb.set_title("b", loc="left", fontweight="bold", fontsize=8, pad=5)
 

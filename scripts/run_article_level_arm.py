@@ -23,8 +23,21 @@ WHY THE NO-ORPHANS PROPERTY HELPS HERE
 The benchmark records only analyses an expert selected for some target; the analyses rejected for
 every target were never written down. So the analyses this arm adds beyond the target's own are
 exactly the analyses its sibling targets took from the same papers. That is the contamination the
-hypothesis is about, isolated. A real article-level system would also pull in the unrecorded
-irrelevant analyses, so this arm is optimistic, which makes a failure here conservative.
+hypothesis is about, isolated.
+
+THE CAVEAT CUTS IN OPPOSITE DIRECTIONS FOR THE TWO HALVES OF THE RESULT
+
+The benchmark only tracks analyses included in some target, so it is biased toward analyses
+relevant to at least one question. A real article-level system would also pull in everything else
+those papers report -- control contrasts, ROI analyses, unrelated tasks -- none of it recorded here.
+Every deficit this arm measures is therefore a LOWER BOUND.
+
+  - A FAILURE is conservative. The emotion-regulation targets lose 0.31-0.50 of their signal from
+    sibling analyses alone; unrecorded analyses could only add to that.
+  - A RESCUE is not established. A near-zero deficit (EF flexibility 0.04, PS visuospatial 0.01)
+    shows only that no recorded sibling analysis shares those papers. Whether the papers' other,
+    unrecorded analyses would dilute the map is unknown. Report these as "not contaminated by
+    sibling targets", never as "finding the right papers is sufficient".
 
 PROCEDURE, per target: collect the PMIDs of its selected analyses; take every analysis in the
 project studyset belonging to those PMIDs (dropping any without coordinates, as the reference fit
