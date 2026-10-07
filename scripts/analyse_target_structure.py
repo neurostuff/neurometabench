@@ -38,6 +38,16 @@ Projects vary widely in how much their targets share: decision making 0.00 and s
 and cue reactivity 0.43. Emotion regulation is the instructive one, with high study overlap
 (0.47) and low analysis overlap (0.17).
 
+CORRECTION (2026-10-07): DISTINCTIVENESS DOES NOT SURVIVE CONTROLLING FOR REFERENCE RELIABILITY.
+
+Section 3 reports that tool r2 falls as a target's map becomes more distinctive from its siblings
+(NeuroVLM rho = -0.45, p = 0.013), which was read as "tools recover the topic but miss the target".
+That reading is not supported. Distinctive targets are the noisy ones -- distinctiveness correlates
+rho = -0.59 with the split-half reliability in results/reference_reliability.csv -- and once that
+ceiling is partialled out the association vanishes: NeuroVLM -0.29 (p = 0.12), NeuroQuery -0.11
+(p = 0.53). A target that looks unlike its siblings is, mostly, a target with a less reliable
+reference, and no tool can track an unreliable map. Report the partial, not the raw coefficient.
+
 Writes results/target_structure.csv (pairs) and results/target_similarity_matrix.csv.
 """
 
@@ -166,6 +176,9 @@ def main(argv: list[str] | None = None) -> int:
     ev = {(r["project"], r["target"]): r for r in
           csv.DictReader(open(REPO / "results" / "text_to_map_baselines.csv"))
           if not int(r["reference_degenerate"])}
+    rel_path = REPO / "results" / "reference_reliability.csv"
+    rel = ({(r["project"], r["target"]): float(r["reliability_mean"])
+            for r in csv.DictReader(open(rel_path))} if rel_path.exists() else {})
     for arm in ("neuroquery", "neurovlm", "pooled"):
         pts = [(distinct[k], float(ev[k][f"{arm}_r2"])) for k in keys
                if k in distinct and k in ev and ev[k].get(f"{arm}_r2") not in ("", None)
@@ -174,7 +187,18 @@ def main(argv: list[str] | None = None) -> int:
             continue
         x, y = zip(*pts)
         rho, p = stats.spearmanr(x, y)
-        print(f"   {arm:<12} n={len(pts):<3} distinctiveness vs r2: rho={rho:+.3f} p={p:.3f}")
+        line = f"   {arm:<12} n={len(pts):<3} distinctiveness vs r2: rho={rho:+.3f} p={p:.3f}"
+        if rel:
+            ks = [k for k in keys if k in distinct and k in ev and k in rel
+                  and ev[k].get(f"{arm}_r2") not in ("", None)
+                  and not (arm == "pooled" and int(ev[k]["umbrella_target"]))]
+            rx, ry, rz = (stats.rankdata(v) for v in (
+                [distinct[k] for k in ks], [float(ev[k][f"{arm}_r2"]) for k in ks],
+                [rel[k] for k in ks]))
+            resid = lambda a: a - np.polyval(np.polyfit(rz, a, 1), rz)
+            pr, pp = stats.pearsonr(resid(rx), resid(ry))
+            line += f"   | partial, ceiling held fixed: {pr:+.3f} p={pp:.3f}"
+        print(line)
 
     print(f"\n   wrote {args.pairs_out.relative_to(REPO)} and "
           f"{args.matrix_out.relative_to(REPO)}")
