@@ -1,59 +1,29 @@
 #!/usr/bin/env python3
-"""Figure: which meta-analyses are reproducible, and what makes the rest hard?
+"""Figure: two routes to needing analysis-level selection.
 
-Each of the 35 selected targets placed on two properties of the BENCHMARK, not of any tool:
+PANEL A -- difficulty taxonomy. x = how reproducible the reference is (split-half ceiling);
+y = how much of its reliable signal the project-pooled map misses (selection dependence,
+1 - min(1, pooled r2 / ceiling)). Colour = analysis-only separability from sibling targets
+(minus the mean of analysis Jaccard - study Jaccard): dark targets share their siblings' papers
+but not their analyses. The upper half is reached by two kinds of target: dark ones (shared
+literature) and pale ones (a literature of their own, diluted by the project pool).
 
-    x  reference reliability   split-half ceiling r_xx (results/reference_reliability.csv),
-                               with the min-max over 10 splits as a horizontal bar.
-                               "Is this synthesis reproducible at all?"
-    y  selection dependence    1 - min(1, pooled r2 / r_xx). The share of the target's
-                               reliable signal that pooling every curated analysis in its
-                               project fails to capture. "Does reproducing it require choosing
-                               analyses within papers?"
+PANEL B -- the direct test that separates them. x = selection dependence under pooling (panel A's
+y); y = the deficit when the right papers are found but every analysis in them is kept
+(1 - r2, article-level arm vs a refit of the target's own analyses). Points on the diagonal lose
+as much with the right papers as with the whole project: finding papers does not help. Points on
+the floor are rescued by finding the right papers. The dark targets stay up; the pale ones drop.
 
-Colour is NeuroVLM's r2 against the reference, the stronger of the two tools. Neither axis
-involves a tool, so the colour is an independent check on the taxonomy -- and it validates only
-ONE axis. Over the 25 measured targets (umbrella and degenerate excluded):
-
-    tool r2 vs reliability, dependence held fixed     NeuroVLM +0.38 (p 0.06)  NeuroQuery +0.42 (p 0.04)
-    tool r2 vs dependence, reliability held fixed     NeuroVLM -0.08 (p 0.71)  NeuroQuery -0.07 (p 0.74)
-
-Selection dependence does not predict where text-to-map tools fail. That is coherent rather than
-contradictory: the y-axis marks where a TOPIC-level method hits a wall, and current tools fail
-before reaching it -- they score ~0.10-0.22 even on targets that pooling the topic recovers
-fully (consistent with the earlier null specificity gradient). EF flexibility and PS
-visuospatial are selection-dependent yet tool-recoverable; emotion regulation is
-selection-dependent and tool-unrecoverable. Do not caption this figure as showing that tools
-fail where analysis selection is required; caption it as a taxonomy of the syntheses, with tool
-performance tracking reference reliability.
-
-WHY Y IS NORMALISED BY THE CEILING
-
-1 - pooled r2 alone is entangled with reliability (rho = -0.56 over the 25 eligible targets): a
-noisy reference scores low against everything, including the pooled map, so every noisy target
-would read as "selection-dependent" and the reliable-but-selection-dependent quadrant would come
-out empty, with emotion regulation just outside it. Dividing by the ceiling asks how much of the
-signal that CAN be recovered the topic-level pool misses; the entanglement drops to rho = -0.35.
-
-CAVEATS DRAWN INTO THE FIGURE OR ITS CAPTION
-
-- pooled / r_xx can exceed 1, because the pooled map is built from the reference's own studies
-  and shares its noise. Capped at 1, which reads "selection adds nothing measurable".
-- The pooled arm is optimistic: the benchmark never recorded the analyses experts rejected, so
-  the pool is already expert-filtered. Selection dependence is a LOWER bound.
-- Umbrella targets (>= 95% of their project's analyses) ARE the pooled set, so their dependence
-  is 0 by construction. Shown hollow at y = 0 rather than dropped.
-- Degenerate targets (reference ceiling ~0, no suprathreshold voxel) have no defined y. Shown
-  in a strip below the axis.
-- Quadrant boundaries (r_xx = 0.7, dependence = 0.2) are illustrative and drawn faintly: two
-  targets sit on them, so quadrant counts are threshold-dependent and should not be quoted.
-
-Writes results/figures/figure_difficulty_quadrants.{pdf,png} and prints the tool r2 per region.
+Umbrella targets (>= 95% of their project pool) sit at zero dependence by construction and are
+drawn hollow; degenerate references (ceiling ~0, no reproducible signal) are omitted from both
+panels and counted in the caption. Colour ramp and accent validated with the dataviz six-check
+validator (sequential: monotone L, light end 2.02:1).
 """
 
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
 import statistics as st
 from pathlib import Path
@@ -61,37 +31,45 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
-
 RAMP = ["#8ABADB", "#6EA7CE", "#5392BF", "#3A7CAC", "#246495", "#124D79", "#06365A"]
-INK, MUTED, RULE, TINT = "#1A1A1A", "#5A5A5A", "#CFCFCF", "#F3F3F1"
-REL_CUT, DEP_CUT = 0.7, 0.2
-DEGEN_Y = -0.125
-
-STRUCTURAL = {("vbm_of_ptsd", "nonptsdgtptsd_merged"), ("dementia", "structural")}
-MIXED = {("dementia", "all"), ("dementia", "decrease")}
-
-LABELS = {
-    ("emotion_regulation_2022", "maintain"): "ER maintain",
-    ("emotion_regulation_2022", "increase"): "ER increase",
-    ("emotion_regulation_2022", "decrease"): "ER decrease",
-    ("emotion_regulation_2022", "reappraisal"): "ER reappraisal",
-    ("executive_function", "flexibility"): "EF flexibility",
-    ("executive_function", "working_memory"): "EF working memory",
-    ("problem_solving", "visuospatialreasoning_mni_final"): "PS visuospatial",
-    ("problem_solving", "calculation_mni_final"): "PS calculation",
-    ("decision_making", "rdm_july2019"): "DM risky",
-}
+INK, MUTED, RULE = "#1A1A1A", "#5A5A5A", "#D8D8D8"
+STRUCTURAL = {"vbm_of_ptsd", "vbm_of_substance_use"}
+SHORT = {"emotion_regulation_2022": "ER", "executive_function": "EF", "problem_solving": "PS",
+         "social": "Soc", "cue_reactivity": "Cue", "decision_making": "DM",
+         "dementia": "Dem", "vbm_of_ptsd": "PTSD", "vbm_of_substance_use": "SUD"}
 
 
-def modality(proj: str, targ: str) -> str:
-    if proj == "vbm_of_substance_use" or (proj, targ) in STRUCTURAL:
-        return "structural"
-    if (proj, targ) in MIXED:
-        return "mixed"
-    return "functional"
+def load():
+    rd = lambda f: list(csv.DictReader(open(REPO / f)))
+    sel = [(r["project"], r["target"]) for r in rd("data/selected_targets.csv")]
+    ev = {(r["project"], r["target"]): r for r in rd("results/text_to_map_baselines.csv")}
+    rel = {(r["project"], r["target"]): float(r["reliability_mean"])
+           for r in rd("results/reference_reliability.csv")}
+    art = {(r["project"], r["target"]): r for r in rd("results/article_level_arm.csv")}
+    gaps = collections.defaultdict(list)
+    for r in rd("results/target_structure.csv"):
+        a, b = (r["project"], r["target_a"]), (r["project"], r["target_b"])
+        if a in set(sel) and b in set(sel):
+            g = float(r["analysis_jaccard"]) - float(r["study_jaccard"])
+            gaps[a].append(g)
+            gaps[b].append(g)
+    pts = []
+    for k in sel:
+        e = ev[k]
+        if e["reference_degenerate"] == "1":
+            continue
+        umb = e["umbrella_target"] == "1"
+        c = rel[k]
+        dep = 0.0 if umb else 1 - min(1.0, float(e["pooled_r2"]) / c)
+        pts.append(dict(k=k, ceil=c, dep=dep, umb=umb,
+                        sep=max(0.0, -st.mean(gaps[k])) if gaps[k] else 0.0,
+                        art=None if umb else 1 - float(art[k]["r2_article"]),
+                        struct=k[0] in STRUCTURAL))
+    n_deg = sum(ev[k]["reference_degenerate"] == "1" for k in sel)
+    return pts, n_deg
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--output-dir", type=Path, default=REPO / "results" / "figures")
@@ -103,158 +81,104 @@ def main(argv: list[str] | None = None) -> int:
     from matplotlib.colors import LinearSegmentedColormap, Normalize
     from matplotlib.lines import Line2D
 
-    sel = {(r["project"], r["target"])
-           for r in csv.DictReader(open(REPO / "data" / "selected_targets.csv"))}
-    ev = {(r["project"], r["target"]): r
-          for r in csv.DictReader(open(REPO / "results" / "text_to_map_baselines.csv"))}
-    rel = {(r["project"], r["target"]): r
-           for r in csv.DictReader(open(REPO / "results" / "reference_reliability.csv"))}
-    num = lambda v: float(v) if v not in ("", None) else None
-
-    pts = []
-    for k in sorted(sel):
-        e, r = ev[k], rel[k]
-        c = float(r["reliability_mean"])
-        umb, deg = e["umbrella_target"] == "1", e["reference_degenerate"] == "1"
-        if deg:
-            y = None
-        elif umb:
-            y = 0.0
-        else:
-            y = 1.0 - min(1.0, float(e["pooled_r2"]) / c)
-        pts.append(dict(key=k, x=c, xlo=float(r["reliability_min"]),
-                        xhi=float(r["reliability_max"]), y=y, umb=umb, deg=deg,
-                        nq=num(e["neuroquery_r2"]), nv=num(e["neurovlm_r2"]),
-                        mod=modality(*k)))
-
-    # ---- the validation the colour encodes, printed so the caption can quote it
-    def region(p):
-        if p["deg"]:
-            return "degenerate"
-        return (("reliable" if p["x"] >= REL_CUT else "underpowered") + " / " +
-                ("selection-dependent" if p["y"] >= DEP_CUT else "topic-recoverable"))
-    print(f"{'region':<44}{'n':>3}{'NeuroVLM r2':>13}{'NeuroQuery r2':>15}")
-    for reg in sorted({region(p) for p in pts}):
-        g = [p for p in pts if region(p) == reg]
-        nv = [p["nv"] for p in g if p["nv"] is not None]
-        nq = [p["nq"] for p in g if p["nq"] is not None]
-        print(f"{reg:<44}{len(g):>3}{st.mean(nv) if nv else float('nan'):>13.3f}"
-              f"{st.mean(nq) if nq else float('nan'):>15.3f}")
-
-    plt.rcParams.update({"font.family": "sans-serif", "font.size": 6.5,
-                         "axes.linewidth": 0.5, "text.color": INK, "axes.labelcolor": INK,
-                         "xtick.color": MUTED, "ytick.color": MUTED,
-                         "xtick.major.width": 0.5, "ytick.major.width": 0.5})
+    plt.rcParams.update({"font.family": "sans-serif", "font.size": 6.5, "axes.linewidth": 0.5,
+                         "xtick.major.width": 0.5, "ytick.major.width": 0.5,
+                         "text.color": INK, "axes.labelcolor": INK,
+                         "xtick.color": MUTED, "ytick.color": MUTED})
     cmap = LinearSegmentedColormap.from_list("nmb_seq", RAMP)
-    vmax = 0.4
-    norm = Normalize(vmin=0.0, vmax=vmax)
+    pts, n_deg = load()
+    vmax = max(p["sep"] for p in pts)
+    norm = Normalize(0, vmax)
 
-    fig, ax = plt.subplots(figsize=(4.9, 3.8))
-    fig.subplots_adjust(left=0.13, right=0.885, top=0.96, bottom=0.13)
-    X0, X1, Y0, Y1 = -0.06, 0.96, -0.165, 0.76
+    fig, (axa, axb) = plt.subplots(1, 2, figsize=(7.2, 3.3),
+                                   gridspec_kw=dict(wspace=0.32, left=0.08, right=0.89,
+                                                    top=0.88, bottom=0.14))
 
-    # quadrant tints: the two "hard" regions faintly tinted, boundaries dotted
-    ax.add_patch(plt.Rectangle((REL_CUT, DEP_CUT), X1 - REL_CUT, Y1 - DEP_CUT,
-                               color=TINT, zorder=0, lw=0))
-    ax.add_patch(plt.Rectangle((X0, 0 - 0.03), REL_CUT - X0, DEP_CUT + 0.03,
-                               color=TINT, zorder=0, lw=0))
-    ax.axvline(REL_CUT, color=RULE, lw=0.6, ls=(0, (2, 2)), zorder=1)
-    ax.plot([X0, X1], [DEP_CUT, DEP_CUT], color=RULE, lw=0.6, ls=(0, (2, 2)), zorder=1)
-    # degenerate strip below the axis proper
-    ax.axhspan(Y0, -0.085, color="#F7F7F7", zorder=0, lw=0)
-    ax.axhline(-0.085, color=RULE, lw=0.5, zorder=1)
-    ax.text(X1 - 0.01, (Y0 - 0.085) / 2, "no reproducible signal (ceiling ≈ 0; y undefined)",
-            ha="right", va="center", fontsize=5.2, color=MUTED, style="italic")
+    def draw(ax, xs, ys, subset):
+        for p, x, y in zip(subset, xs, ys):
+            col = cmap(norm(p["sep"]))
+            ax.scatter([x], [y], s=30, marker="^" if p["struct"] else "o",
+                       facecolors="white" if p["umb"] else col,
+                       edgecolors=col if p["umb"] else "white",
+                       linewidths=1.0 if p["umb"] else 0.5, zorder=3)
 
-    corner = dict(fontsize=5.6, color=MUTED, fontweight="bold", linespacing=1.3)
-    ax.text(X1 - 0.01, Y1 - 0.02, "reliable, but needs\nanalysis selection",
-            ha="right", va="top", **corner)
-    ax.text(X1 - 0.01, 0.155, "reproducible\nfrom the topic", ha="right", va="top", **corner)
-    ax.text(X0 + 0.02, Y1 - 0.02, "underpowered and\nselection-dependent",
-            ha="left", va="top", **corner)
-    ax.text(X0 + 0.02, 0.155, "topical but\nunderpowered", ha="left", va="top", **corner)
+    def style(ax):
+        ax.grid(alpha=0.25, lw=0.4)
+        ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        for sp in ("left", "bottom"):
+            ax.spines[sp].set_color(RULE)
 
-    marker = {"functional": "o", "structural": "^", "mixed": "D"}
-    size = {"functional": 30, "structural": 34, "mixed": 24}
-    for p in pts:
-        y = DEGEN_Y if p["deg"] else p["y"]
-        ax.plot([p["xlo"], p["xhi"]], [y, y], color="#B5B5B5", lw=0.6, zorder=2,
-                solid_capstyle="butt")
-        if p["deg"]:
-            ax.scatter(p["x"], y, marker="x", s=18, color=MUTED, linewidths=0.8, zorder=4)
-            continue
-        col = cmap(norm(min(p["nv"], vmax))) if p["nv"] is not None else "#BBBBBB"
-        if p["umb"]:
-            ax.scatter(p["x"], y, marker=marker[p["mod"]], s=size[p["mod"]],
-                       facecolors="white", edgecolors=col, linewidths=1.1, zorder=4)
-        else:
-            ax.scatter(p["x"], y, marker=marker[p["mod"]], s=size[p["mod"]], color=col,
-                       edgecolors="white", linewidths=0.5, zorder=5)
+    # ---------- A: taxonomy
+    axa.axvspan(0.7, 1.0, ymin=0, ymax=1, color="#F2F2F2", zorder=0, lw=0)
+    axa.axhline(0.2, color=RULE, lw=0.6, ls="--", zorder=1)
+    draw(axa, [p["ceil"] for p in pts], [p["dep"] for p in pts], pts)
+    axa.set_xlim(0.1, 0.95)
+    axa.set_ylim(-0.05, 0.72)
+    axa.set_xlabel("Reference reliability (split-half ceiling)")
+    axa.set_ylabel("Selection dependence\n(reliable signal missed by pooling the project)")
+    # Lower labels sit just under the dashed boundary, the only band free of points: the floor
+    # itself is where most targets are.
+    for (x, y, s, ha) in ((0.93, 0.69, "reliable,\nneeds selection", "right"),
+                          (0.93, 0.185, "reliable,\nrecoverable from the topic", "right"),
+                          (0.12, 0.69, "underpowered,\nneeds selection", "left"),
+                          (0.12, 0.185, "underpowered", "left")):
+        axa.text(x, y, s, ha=ha, va="top", fontsize=5.4, color=MUTED, linespacing=1.3)
+    style(axa)
+    axa.set_title("a", loc="left", fontweight="bold", fontsize=8, pad=5)
 
-    # selective direct labels, offsets hand-set and checked against the render
-    OFF = {
-        "ER maintain": (6, 0), "ER increase": (6, 0), "ER decrease": (-6, 4),
-        "ER reappraisal": (-6, 4), "EF flexibility": (6, 2), "EF working memory": (0, 7),
-        "PS visuospatial": (0, 6), "PS calculation": (0, -8), "DM risky": (0, 7),
-    }
-    for p in pts:
-        name = LABELS.get(p["key"])
-        if not name or p["y"] is None:
-            continue
-        dx, dy = OFF[name]
-        ax.annotate(name, (p["x"], p["y"]), textcoords="offset points", xytext=(dx, dy),
-                    ha="left" if dx > 0 else ("right" if dx < 0 else "center"),
-                    va="center" if dy == 0 else ("bottom" if dy > 0 else "top"),
-                    fontsize=5.2, color=INK, zorder=6)
+    # ---------- B: direct test
+    sub = [p for p in pts if p["art"] is not None]
+    lim = 0.7
+    axb.plot([0, lim], [0, lim], color=RULE, lw=0.7, ls="--", zorder=1)
+    axb.text(0.60, 0.645, "right papers\ndo not help", rotation=0, ha="center", va="bottom",
+             fontsize=5.4, color=MUTED, linespacing=1.3)
+    axb.text(0.66, 0.012, "right papers suffice", ha="right", va="bottom", fontsize=5.4,
+             color=MUTED)
+    draw(axb, [p["dep"] for p in sub], [p["art"] for p in sub], sub)
+    lab = {("emotion_regulation_2022", "maintain"): ("ER maintain", (-6, 3), "right"),
+           ("emotion_regulation_2022", "increase"): ("ER increase", (6, -2), "left"),
+           ("emotion_regulation_2022", "decrease"): ("ER decrease", (6, 2), "left"),
+           ("emotion_regulation_2022", "reappraisal"): ("ER reappraisal", (-6, 4), "right"),
+           ("executive_function", "flexibility"): ("EF flexibility", (2, 7), "left"),
+           ("problem_solving", "visuospatialreasoning_mni_final"):
+               ("PS visuospatial", (0, 9), "center"),
+           ("problem_solving", "demand_mni_final"): ("PS demand", (6, 0), "left")}
+    for p in sub:
+        if p["k"] in lab:
+            text, off, ha = lab[p["k"]]
+            axb.annotate(text, (p["dep"], p["art"]), textcoords="offset points", xytext=off,
+                         ha=ha, va="center", fontsize=5.4, color=INK)
+    axb.set_xlim(-0.03, lim)
+    axb.set_ylim(-0.03, lim)
+    axb.set_xlabel("Signal lost by pooling the project")
+    axb.set_ylabel("Signal lost with the right papers,\nall analyses kept (1 − $r^2$)")
+    style(axb)
+    axb.set_title("b", loc="left", fontweight="bold", fontsize=8, pad=5)
 
-    # The y = 0 row is crowded by construction (every target whose pooled map reaches its
-    # ceiling lands there), so it gets two group labels, placed under the row, instead of
-    # per-target ones that collide.
-    def group(xs, text):
-        lo, hi = min(xs), max(xs)
-        ax.plot([lo, hi], [-0.032, -0.032], color=MUTED, lw=0.5, zorder=3)
-        ax.text((lo + hi) / 2, -0.04, text, ha="center", va="top", fontsize=5.0, color=MUTED)
-    vbm = [p["x"] for p in pts if p["key"][0].startswith("vbm") and not p["deg"]]
-    dem = [p["x"] for p in pts if p["key"][0] == "dementia" and p["key"][1] != "functional"]
-    group(vbm, "VBM")
-    group(dem, "dementia")
-
-    ax.set_xlim(X0, X1)
-    ax.set_ylim(Y0, Y1)
-    ax.set_yticks([0, 0.2, 0.4, 0.6])
-    ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8])
-    ax.set_xlabel("Reference reliability (split-half ceiling, $r_{xx}$)", fontsize=6.6)
-    ax.set_ylabel("Selection dependence\n1 − min(1, pooled $r^2$ / $r_{xx}$)", fontsize=6.6)
-    for sp in ("top", "right"):
-        ax.spines[sp].set_visible(False)
-    for sp in ("left", "bottom"):
-        ax.spines[sp].set_color(RULE)
-
-    sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
-    cax = fig.add_axes([0.905, 0.30, 0.018, 0.55])
-    cb = fig.colorbar(sm, cax=cax, extend="max")
-    cb.set_label("NeuroVLM $r^2$", fontsize=6.2)
-    cb.ax.tick_params(labelsize=5.4, length=2, color=MUTED)
+    # shared legend + colourbar
+    cax = fig.add_axes([0.915, 0.30, 0.012, 0.50])
+    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax)
+    cb.set_label("Analysis-only separability\nfrom sibling targets", fontsize=5.8)
+    cb.ax.tick_params(labelsize=5.2, length=2, color=MUTED)
     cb.outline.set_color(RULE)
-
-    handles = [
-        Line2D([], [], marker="o", ls="", color="#5A5A5A", markersize=4.2, label="functional"),
-        Line2D([], [], marker="^", ls="", color="#5A5A5A", markersize=4.6, label="structural"),
-        Line2D([], [], marker="D", ls="", color="#5A5A5A", markersize=3.6, label="mixed"),
-        Line2D([], [], marker="o", ls="", markerfacecolor="white", markeredgecolor="#5A5A5A",
-               markeredgewidth=1.0, markersize=4.2, label="umbrella"),
-        Line2D([], [], marker="x", ls="", color=MUTED, markersize=4.2, label="degenerate"),
-    ]
-    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.80),
-              frameon=False, fontsize=5.4, handletextpad=0.3, labelspacing=0.45)
+    handles = [Line2D([], [], marker="o", ls="", color="#5392BF", markeredgecolor="white",
+                      markersize=4.6, label="functional"),
+               Line2D([], [], marker="^", ls="", color="#5392BF", markeredgecolor="white",
+                      markersize=4.8, label="structural (VBM)"),
+               Line2D([], [], marker="o", ls="", markerfacecolor="white",
+                      markeredgecolor="#5392BF", markersize=4.6, label="umbrella target")]
+    axa.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 0.83), frameon=False,
+               fontsize=5.4, handletextpad=0.3, labelspacing=0.3)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for ext in ("pdf", "png"):
-        fig.savefig(args.output_dir / f"figure_difficulty_quadrants.{ext}", dpi=400,
-                    facecolor="white")
+        fig.savefig(args.output_dir / f"figure_difficulty_routes.{ext}", dpi=400,
+                    bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print(f"\n  wrote {(args.output_dir / 'figure_difficulty_quadrants').relative_to(REPO)}"
-          f".{{pdf,png}}  ({len(pts)} targets)")
+    print(f"  wrote results/figures/figure_difficulty_routes.{{pdf,png}}  "
+          f"(panel a {len(pts)} targets, panel b {len(sub)}; {n_deg} degenerate omitted)")
     return 0
 
 
