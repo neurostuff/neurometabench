@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Inspection figure: thresholded maps for every target, reference vs NeuroQuery vs NeuroVLM.
+
+For eyeballing, not publication. One row per target, three blocks per row (NeuroMetaBench
+reference, NeuroQuery, NeuroVLM), each shown on the same fixed axial slices so rows are directly
+comparable. Each row is labelled with the tools' r2 against the reference.
+
+THRESHOLDS -- the three maps are not on the same scale, so "p < 0.01" has to be stated per map:
+
+    reference    MKDA z, uncorrected, one-sided p < 0.01  ->  z > 2.326
+    NeuroQuery   its output is a z map (brain_map == z_map in this version)  ->  z > 2.326
+    NeuroVLM     NOT a z map (values ~0-0.4; nothing ever exceeds 2.33), so p < 0.01 is undefined.
+                 Shown instead: the top-k voxels, k = the reference's own p < 0.01 extent. This is
+                 the same rule the top-k Dice metric uses, and it is the fairest visual match.
+
+Writes results/figures/inspection/inspection_slices_p{1..n}.png and a combined PDF.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import inspect
+import sys
+from pathlib import Path
+
+import numpy as np
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from map_mask import brain_mask  # noqa: E402
+import eval_text_to_map as E  # noqa: E402
+
+Z_P01 = 2.326
+CUTS = [-20, -6, 8, 22, 36, 50]
+ROWS_PER_PAGE = 10
+SHORT = {"cue_reactivity": "cue", "decision_making": "decision", "dementia": "dementia",
+         "emotion_regulation_2022": "emo-reg", "executive_function": "exec-fn",
+         "problem_solving": "prob-solv", "social": "social", "vbm_of_ptsd": "vbm-ptsd",
+         "vbm_of_substance_use": "vbm-sud"}
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--output-dir", type=Path,
+                    default=REPO / "results" / "figures" / "inspection")
+    args = ap.parse_args(argv)
+
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+    import nibabel as nib
+    from nilearn import plotting
+    from nilearn.image import resample_to_img
+    E._RESAMPLE_PARAMS = set(inspect.signature(resample_to_img).parameters)
+
+    inside = brain_mask()
+    ev = {(r["project"], r["target"]): r
+          for r in csv.DictReader(open(REPO / "results" / "text_to_map_baselines.csv"))}
+    rel_path = REPO / "results" / "reference_reliability.csv"
+    rel = ({(r["project"], r["target"]): float(r["reliability_mean"])
+            for r in csv.DictReader(open(rel_path))} if rel_path.exists() else {})
+
+    rows = []
+    for proj, targ, umb, _ in E.targets_with_umbrella_flag():
+        rd = E.reference_dir(proj, targ)
+        if rd is None:
+            continue
+        ref = nib.load(str(rd / "z.nii.gz"))
+        g = ref.get_fdata()
+        k = int(((g > Z_P01) & inside).sum())
+
+        def thresholded(arr, rule):
+            out = np.zeros_like(arr)
+            if rule == "z":
+                keep = (arr > Z_P01) & inside
+            else:  # top-k, extent matched to the reference
+                if k == 0:
+                    return out, 0
+                vals = np.where(inside & np.isfinite(arr), arr, -np.inf)
+                idx = np.argpartition(vals.ravel(), -k)[-k:]
+                keep = np.zeros(arr.size, bool)
+                keep[idx] = True
+                keep = keep.reshape(arr.shape)
+            out[keep] = arr[keep]
+            return out, int(keep.sum())
+
+        cells = []
+        gr, nr = thresholded(g, "z")
+        cells.append(("NeuroMetaBench  z>2.33", nib.Nifti1Image(gr, ref.affine), nr))
+        nq = REPO / "results" / "neuroquery_maps" / f"{proj}__{targ}.nii.gz"
+        if nq.exists():
+            a = np.asarray(nib.load(str(nq)).dataobj, dtype=float)
+            ar, na = thresholded(a, "z")
+            cells.append(("NeuroQuery  z>2.33", nib.Nifti1Image(ar, ref.affine), na))
+        else:
+            cells.append(("NeuroQuery", None, 0))
+        nv = REPO / "data" / "neurovlm_maps" / f"{proj}__{targ}.nii.gz"
+        if nv.exists():
+            a = np.asarray(E.resample(nib.load(str(nv)), ref).dataobj, dtype=float)
+            ar, na = thresholded(a, "topk")
+            cells.append((f"NeuroVLM  top-{k:,} voxels", nib.Nifti1Image(ar, ref.affine), na))
+        else:
+            cells.append(("NeuroVLM", None, 0))
+
+        e = ev.get((proj, targ), {})
+        fmt = lambda v: f"{float(v):.2f}" if v not in ("", None) else "--"
+        flags = ("  [umbrella]" if umb else "") + \
+                ("  [degenerate]" if e.get("reference_degenerate") == "1" else "")
+        label = (f"{SHORT.get(proj, proj)} / {targ}{flags}\n"
+                 f"r²  NQ {fmt(e.get('neuroquery_r2'))}   NVLM {fmt(e.get('neurovlm_r2'))}"
+                 + (f"   ceiling {rel[(proj, targ)]:.2f}" if (proj, targ) in rel else "")
+                 + f"\nquery: \"{e.get('query', '')}\"")
+        rows.append((label, cells))
+
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    pages = [rows[i:i + ROWS_PER_PAGE] for i in range(0, len(rows), ROWS_PER_PAGE)]
+    pdf_path = args.output_dir / "inspection_slices.pdf"
+    with PdfPages(pdf_path) as pdf:
+        for pi, page in enumerate(pages, 1):
+            fig = plt.figure(figsize=(22, 1.55 * len(page) + 0.5))
+            gs = fig.add_gridspec(len(page), 4, width_ratios=[0.62, 1, 1, 1],
+                                  wspace=0.03, hspace=0.12,
+                                  left=0.005, right=0.995, top=1 - 0.75 / fig.get_figheight(),
+                                  bottom=0.01)
+            for ri, (label, cells) in enumerate(page):
+                lax = fig.add_subplot(gs[ri, 0])
+                lax.axis("off")
+                lax.text(0.0, 0.5, label, va="center", ha="left", fontsize=8.5,
+                         family="monospace", linespacing=1.5)
+                for ci, (title, img, n) in enumerate(cells):
+                    ax = fig.add_subplot(gs[ri, ci + 1])
+                    if img is None:
+                        ax.axis("off")
+                        ax.text(0.5, 0.5, f"{title}: no map", ha="center", va="center",
+                                fontsize=9, color="#888888")
+                        continue
+                    data = np.asarray(img.dataobj)
+                    vmax = float(np.nanmax(data)) if np.any(data > 0) else 1.0
+                    plotting.plot_stat_map(img, display_mode="z", cut_coords=CUTS,
+                                           axes=ax, colorbar=False, annotate=False,
+                                           draw_cross=False, black_bg=False,
+                                           threshold=1e-9, vmax=vmax, cmap="hot")
+                    if ri == 0:
+                        ax.set_title(title.split("  ")[0], fontsize=11, pad=4)
+                    ax.text(0.995, 0.02, f"{n:,} vox", transform=ax.transAxes,
+                            ha="right", va="bottom", fontsize=7.5, color="#333333")
+            fig.text(0.005, 1 - 0.08 / fig.get_figheight(),
+                     f"page {pi}/{len(pages)}   reference & NeuroQuery: z > 2.33 (p < 0.01, "
+                     f"uncorrected, one-sided)   NeuroVLM: top-k voxels matched to the "
+                     f"reference's p < 0.01 extent (its output is not a z map)   "
+                     f"axial z = {CUTS}",
+                     fontsize=9, color="#444444", va="top")
+            png = args.output_dir / f"inspection_slices_p{pi}.png"
+            fig.savefig(png, dpi=110, facecolor="white")
+            pdf.savefig(fig, facecolor="white")
+            plt.close(fig)
+            print(f"  wrote {png.relative_to(REPO)}  ({len(page)} targets)")
+    print(f"  wrote {pdf_path.relative_to(REPO)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
