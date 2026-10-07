@@ -197,6 +197,65 @@ variants in 6 of 10 targets, so there is no evidence the tools are disadvantaged
 queries are fixed by a stated rule and never selected on benchmark score, and the spread belongs
 in the paper.
 
+**R4b — Reference reliability bounds every score, and topic decides the rest** (added
+2026-10-07; `scripts/compute_reference_reliability.py`, `scripts/make_reliability_figure.py`).
+Split-half noise ceilings, splitting at the study level so halves share no studies, 10 seeds,
+Spearman–Brown corrected: mean ceiling 0.55 (median 0.63), 24 of 38 targets below 0.7, rising
+with study count (ρ = +0.79). The four degenerate substance-use targets sit at ≈ 0 — their halves
+agree at chance — which is a principled reason to exclude them, not just "empty FDR map".
+
+- Tool r² tracks the ceiling (ρ = +0.55 NeuroQuery, +0.57 NeuroVLM, p = 0.001, n = 31 selected
+  non-degenerate targets). That is expected — a noisy reference bounds any score — so the
+  finding is the gap: as a fraction of the ceiling the tools recover ~0.14 (NQ) and ~0.24 (NVLM)
+  of the explainable variance, ~0.19 / ~0.26 on targets with ceiling ≥ 0.7.
+- Study count and the structural/functional split predict tool r² only through the ceiling
+  (both ≈ 0 with ceiling held fixed). Project alone explains 81–83% of the variance in tool r²:
+  executive function and problem solving are recovered, almost nothing else is.
+- **Emotion regulation is the clearest reliable-but-unrecovered case** (ceilings 0.56–0.84, tool
+  r² 0.00–0.09). The tools also miss its *topic*: r² against the project-pooled map is 0.02
+  (NQ) and 0.07 (NVLM), against ~0.3 for executive function and problem solving (columns
+  `*_r2_vs_pooled` in `results/text_to_map_baselines.csv`). So their failure is at the topic
+  level — the inspection slices show them mapping the emotion named in the query (amygdala,
+  insula) rather than the regulation contrast (prefrontal–parietal control network) — and
+  **must not be attributed to the targets' analysis-level separability**.
+- Figure: tool r² vs ceiling, one panel per tool, y = x as the ceiling, EF/PS/ER coloured.
+  Suggested caption line: "Emotion regulation is the clearest case where a reliable reference is
+  not recovered; the tools miss even its topic-level map (r² ≤ 0.07), mapping the emotion named
+  in the query rather than the regulation contrast. Its analysis-level separability poses a
+  further, distinct difficulty for methods that select papers but not analyses (Fig. X)."
+
+**R4c — Two routes to needing analysis-level selection** (added 2026-10-07;
+`scripts/run_article_level_arm.py`, `scripts/analyse_separability.py`,
+`scripts/make_difficulty_figure.py`). The second emotion-regulation finding, kept separate from
+R4b's.
+
+- *Separability.* A target's analysis-only separability (mean over within-project siblings of
+  analysis Jaccard − study Jaccard) predicts its selection dependence (1 − min(1, pooled r² /
+  ceiling)) at ρ = −0.48 (p = 0.014) — but drop emotion regulation and it vanishes (−0.10,
+  p = 0.65). ER is the only project separated at the analysis level but not the study level;
+  report the leave-one-project-out result with the coefficient, never without it.
+- *Direct test — the article-level arm.* For each target, meta-analyse every annotated analysis
+  in its own studies: the right papers, no analysis selection. ER loses 0.31–0.50 of its signal
+  (mean 0.39) vs 0.02 for the other 21 targets (Mann–Whitney p = 0.0009); separability predicts
+  the loss at ρ = −0.75, still −0.58 (p = 0.006) without ER (problem-solving demand 0.14,
+  social self/affiliation 0.08). EF flexibility and PS visuospatial need selection under pooling
+  (0.31, 0.24) but lose almost nothing once the right papers are found (0.04, 0.01): a
+  literature of their own, diluted by the project pool.
+- **The annotated-only caveat cuts both ways.** The benchmark records only analyses included in
+  some target, so every deficit is a lower bound. The ER *failure* is therefore conservative;
+  the own-literature *rescue* is NOT established — it shows only that no recorded sibling shares
+  those papers. Write "not contaminated by sibling targets", never "the right papers suffice".
+- Tool scores are unrelated to separability, selection dependence or the article-arm loss
+  (all |ρ| ≤ 0.25 with ceiling held). The current tools fail before contrast-level structure can
+  matter, so the benchmark measures a dimension they do not yet address.
+- Figure: panel a = ceiling × selection dependence, coloured by separability (ER increase is pale
+  despite behaving as shared-literature — only 18 studies dilute its mean overlap; note in
+  caption); panel b = pooling loss × article-arm loss, diagonal = "right papers do not help".
+
+**Retracted, do not use:** "tool r² falls with a target's spatial distinctiveness from its
+siblings" (NeuroVLM ρ = −0.45). Distinctive targets are the noisy ones (ρ = −0.59 with the
+ceiling); with the ceiling held fixed it drops to −0.29 (p = 0.12) and −0.11 (NQ, p = 0.53).
+
 **R5 — What the benchmark discriminates.** Where the tools agree and diverge; which target types
 are hard for all of them. This is what makes it a *useful* benchmark rather than a leaderboard.
 
@@ -300,6 +359,12 @@ across project means when comparing tools.
 - **Fig 3** — Internal validity: pooled-all-analyses and random-subset arms vs expert reference,
   across 38 targets.
 - **Fig 4** — Tool comparison: *r*² per target per tool, with the internal arms as reference bands.
+- **Tool vs reliability** — `figure_tool_vs_reliability` (R4b); candidate for Fig 4 or a panel of it.
+- **Two routes** — `figure_difficulty_routes` (R4c).
+- **Target structure** — `figure_target_structure` (block matrix + study/analysis overlap panels).
+- **Inspection slices** — `inspection/inspection_slices.pdf`, thresholded axial slices for all
+  selected targets; source for 2–3 illustrative rows (a success, a literal-reading failure, an ER
+  emotion-not-regulation failure).
 - **S1** — All 38 reference maps (contact sheet).
 - **S2** — Query sensitivity.
 - **Table 1** — The registry: one row per meta-analysis, with layer coverage.
@@ -319,6 +384,12 @@ across project means when comparing tools.
 5. **Update the README** — it still says NiMADS conversion is a TODO, which is long done.
 6. **Clean the working tree** — deleted raw source files are currently uncommitted.
 7. **Archive/DOI** — Zenodo deposit, needed for the preprint to be citable as a dataset.
+8. **Five on-disk reference maps are stale** (found 2026-10-07): social others / soccomm / all and
+   substance-use nicotine / opioids were built from an older version of the NiMADS records
+   (refit r² vs map 0.964–0.9995). Regenerating changes ground truth and every downstream score —
+   decide, then rerun.
+9. **`analysis/` is gitignored**: none of the 39 reference z maps is version-controlled. Commit
+   them or archive with checksums before release.
 
 ## Open questions for the author
 

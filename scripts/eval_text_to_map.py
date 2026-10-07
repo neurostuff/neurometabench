@@ -306,6 +306,16 @@ def main(argv: list[str] | None = None) -> int:
                 row["pooled_r2"] = r2(a, g)
                 row["pooled_topk_dice"] = (top_k_dice(a, g_supra, k, inside)
                                            if k >= MIN_TOPK else "")
+                # Each tool against the PROJECT-POOLED map: does the tool recover the topic,
+                # even if it misses the target? Separates two failure modes. If a tool lands
+                # near the pooled map but not the target, it has the topic and lacks the
+                # contrast-level distinction. If it misses the pooled map too, it fails at the
+                # topic level -- which is what happens for emotion regulation (NeuroQuery 0.02,
+                # NeuroVLM 0.07, against 0.3 for executive function and problem solving), so
+                # its low scores cannot be attributed to the targets' analysis-level separability.
+                for arm in ("neuroquery", "neurovlm"):
+                    if arm in arm_arrays:
+                        row[f"{arm}_r2_vs_pooled"] = r2(arm_arrays[arm], a)
         # --- the same arms, scored against the chi-squared reference flavours
         for flavour, fname in CHI2_FLAVOURS.items():
             fpath = args.chi2_dir / project / target / fname
@@ -328,7 +338,8 @@ def main(argv: list[str] | None = None) -> int:
               "neurovlm_r2", "neurovlm_topk_dice", "pooled_r2", "pooled_topk_dice",
               "neuroquery_r2_uniformity", "neuroquery_r2_association",
               "neurovlm_r2_uniformity", "neurovlm_r2_association",
-              "pooled_r2_uniformity", "pooled_r2_association"]
+              "pooled_r2_uniformity", "pooled_r2_association",
+              "neuroquery_r2_vs_pooled", "neurovlm_r2_vs_pooled"]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with open(args.output, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
