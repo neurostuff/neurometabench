@@ -151,7 +151,8 @@ def main(argv: list[str] | None = None) -> int:
         ax.set_ylabel("Map similarity ($r$)", fontsize=6.2)
 
     plt.setp(axb.get_xticklabels(), visible=False)
-    axc.set_xlabel("Overlap between the two targets (Jaccard)", fontsize=6.5)
+    axc.set_xlabel("Overlap between the two targets (Jaccard; 71 within-project pairs)",
+                   fontsize=6.5)
 
     # b: the pairs study overlap mispredicts. One label for the cluster, not one per point.
     disc = is_er & (sj > 0.5) & (mr < 0.3)
