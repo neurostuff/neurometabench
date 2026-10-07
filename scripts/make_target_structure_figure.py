@@ -5,12 +5,19 @@ PANEL A -- a 38 x 38 spatial similarity matrix between target reference maps, or
 project so the block structure is visible. Shows that targets resemble their siblings
 (r = +0.55) more than strangers (r = +0.18) without being interchangeable.
 
-PANEL B -- every within-project pair of targets plotted TWICE on one axis: at its study overlap
-(open) and at its analysis overlap (filled), joined by a segment. The segment length is what
-annotating at the analysis level adds over an article inclusion list. Analysis overlap tracks map
-similarity more closely than study overlap does (rho +0.88 vs +0.73), and the emotion-regulation
-pairs are the extreme case: long leftward segments running from shared studies to zero shared
-analyses, landing at r ~ 0.
+PANELS B AND C -- the same 71 within-project pairs on identical axes, against STUDY overlap (b)
+and ANALYSIS overlap (c). The argument is the difference between the panels: b has catastrophic
+outliers -- the emotion-regulation pairs share ~60% of their studies yet their maps are
+uncorrelated -- and in c those same pairs fall exactly where their zero analysis overlap predicts.
+Study overlap mispredicts; analysis overlap does not (rho +0.73 vs +0.88). Panel c also carries
+the converse phenomenon: executive-function pairs with no shared evidence whose maps still
+correlate at r ~ 0.7, convergent anatomy rather than shared curation.
+
+An earlier version drew both measures on one axis as a paired dumbbell. It was replaced: 65 of
+71 segments were near zero length (mean |analysis J - study J| = 0.048), the shared axis could
+no longer name what it measured, and the statistical claim lived in a text box rather than in
+the geometry. Two panels whose only difference is the x variable make the comparison itself the
+picture.
 
 DESIGN NOTES
 
@@ -82,12 +89,12 @@ def main(argv: list[str] | None = None) -> int:
 
     pairs = list(csv.DictReader(open(REPO / "results" / "target_structure.csv")))
 
-    fig = plt.figure(figsize=(7.2, 3.5))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.12, 1], wspace=0.42,
-                          left=0.14, right=0.97, top=0.88, bottom=0.17)
+    fig = plt.figure(figsize=(7.2, 3.9))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.22, 1], hspace=0.16, wspace=0.38,
+                          left=0.14, right=0.975, top=0.91, bottom=0.14)
 
     # ---------- Panel A
-    ax = fig.add_subplot(gs[0, 0])
+    ax = fig.add_subplot(gs[:, 0])
     im = ax.imshow(M, cmap=cmap, vmin=0, vmax=1, interpolation="nearest")
     bounds, start = [], 0
     for i in range(1, len(proj) + 1):
@@ -112,66 +119,63 @@ def main(argv: list[str] | None = None) -> int:
     cb.outline.set_color(RULE)
     ax.set_title("a", loc="left", fontweight="bold", fontsize=8, pad=6)
 
-    # ---------- Panel B
-    # Each within-project PAIR appears twice on one axis: once at its study overlap, once at
-    # its analysis overlap, joined by a segment. The segment is what analysis-level annotation
-    # adds over an article inclusion list, and its length is that quantity per pair. Pairs whose
-    # analyses are disjoint while their studies are shared become long leftward segments landing
-    # at r ~ 0 -- the benchmark's argument, drawn rather than asserted.
-    ax = fig.add_subplot(gs[0, 1])
-    ax.axhline(0, color=RULE, lw=0.6, zorder=1)
-
+    # ---------- Panels B and C: identical axes, one x variable each.
     sj = np.array([float(p["study_jaccard"]) for p in pairs])
     aj = np.array([float(p["analysis_jaccard"]) for p in pairs])
     mr = np.array([float(p["map_r"]) for p in pairs])
     is_er = np.array([p["project"] == "emotion_regulation_2022" for p in pairs])
 
-    for x0, x1, y, flag in zip(sj, aj, mr, is_er):
-        ax.plot([x0, x1], [y, y], color=ACCENT if flag else RULE,
-                lw=1.0 if flag else 0.7, alpha=0.9 if flag else 0.55,
-                zorder=2 if flag else 1, solid_capstyle="round")
-    # study overlap: open; analysis overlap: filled. Fill survives greyscale and print.
-    ax.scatter(sj, mr, s=22, facecolors="white", edgecolors=BASE, linewidths=0.9, zorder=3)
-    ax.scatter(aj, mr, s=22, color=ACCENT, edgecolors="white", linewidths=0.5, zorder=4)
+    axb = fig.add_subplot(gs[0, 1])
+    axc = fig.add_subplot(gs[1, 1], sharex=axb, sharey=axb)
 
-    rho_s = stats.spearmanr(sj, mr)[0]
-    rho_a = stats.spearmanr(aj, mr)[0]
-    # Lower-right of the data cloud is the only region free of marks and segments.
-    ax.text(0.98, 0.56,
-            f"study overlap  $\\rho$ = {rho_s:+.2f}\nanalysis overlap  $\\rho$ = {rho_a:+.2f}",
-            transform=ax.transAxes, ha="right", va="center", fontsize=5.6, color=MUTED,
-            linespacing=1.6)
+    for ax, x, name in ((axb, sj, "Study overlap"), (axc, aj, "Analysis overlap")):
+        ax.axhline(0, color=RULE, lw=0.6, zorder=1)
+        # Fill carries the ER distinction as well as hue, so the panels survive greyscale.
+        ax.scatter(x[~is_er], mr[~is_er], s=20, facecolors="white", edgecolors=BASE,
+                   linewidths=0.9, zorder=3)
+        ax.scatter(x[is_er], mr[is_er], s=26, color=ACCENT, edgecolors="white",
+                   linewidths=0.5, zorder=4)
+        rho = stats.spearmanr(x, mr)[0]
+        # Above the axes, not inside them: interior corners are all data in one panel or the
+        # other, and the two panels should carry the header in the same place.
+        ax.text(1.0, 1.015, f"{name}   $\\rho$ = {rho:+.2f}", transform=ax.transAxes,
+                ha="right", va="bottom", fontsize=5.8, color=INK)
+        ax.set_xlim(-0.05, 1.05)
+        ax.set_ylim(-0.18, 1.1)
+        ax.grid(alpha=0.25, lw=0.4)
+        ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        for sp in ("left", "bottom"):
+            ax.spines[sp].set_color(RULE)
+        ax.set_ylabel("Map similarity ($r$)", fontsize=6.2)
 
-    disc = [p for p in pairs if p["project"] == "emotion_regulation_2022"
-            and float(p["study_jaccard"]) > 0.5 and float(p["map_r"]) < 0.3]
-    if disc:
-        cx = sum(float(p["study_jaccard"]) for p in disc) / len(disc)
-        cy = sum(float(p["map_r"]) for p in disc) / len(disc)
-        ax.annotate("emotion regulation:\nsame studies,\nno shared analyses",
-                    xy=(cx + 0.02, cy), xytext=(0.99, 0.15),
-                    ha="right", va="center", fontsize=5.4, color=ACCENT, linespacing=1.5,
-                    arrowprops=dict(arrowstyle="-", color=ACCENT, lw=0.6,
-                                    shrinkA=2, shrinkB=4,
-                                    connectionstyle="angle,angleA=0,angleB=90,rad=2"))
+    plt.setp(axb.get_xticklabels(), visible=False)
+    axc.set_xlabel("Overlap between the two targets (Jaccard)", fontsize=6.5)
 
-    ax.set_xlabel("Overlap between the two targets (Jaccard)", fontsize=6.5)
-    ax.set_ylabel("Spatial correlation between\nreference maps ($r$)", fontsize=6.5)
-    ax.set_xlim(-0.05, 1.05)
-    ax.set_ylim(-0.18, 1.08)
-    ax.grid(alpha=0.25, lw=0.4)
-    ax.set_axisbelow(True)
-    for sp in ("top", "right"):
-        ax.spines[sp].set_visible(False)
-    for sp in ("left", "bottom"):
-        ax.spines[sp].set_color(RULE)
-    ax.legend(handles=[
+    # b: the pairs study overlap mispredicts. One label for the cluster, not one per point.
+    disc = is_er & (sj > 0.5) & (mr < 0.3)
+    if disc.any():
+        cx, cy = float(sj[disc].mean()), float(mr[disc].mean())
+        axb.annotate("same studies,\ndisjoint analyses",
+                     xy=(cx + 0.015, cy + 0.03), xytext=(0.82, 0.24),
+                     ha="center", va="center", fontsize=5.4, color=ACCENT, linespacing=1.4,
+                     arrowprops=dict(arrowstyle="-", color=ACCENT, lw=0.6,
+                                     shrinkA=2, shrinkB=4))
+    # The converse case -- executive-function pairs with no shared evidence whose maps still
+    # correlate at r ~ 0.7 -- is real but gets no in-panel label: panel c's point cloud leaves no
+    # collision-free harbor for two lines of text (verified against renders), and it is an aside,
+    # not the claim. It lives in the caption instead.
+
+    axb.legend(handles=[
         Line2D([], [], marker="o", ls="", markerfacecolor="white", markeredgecolor=BASE,
-               markeredgewidth=0.9, markersize=4.4, label="Study overlap"),
-        Line2D([], [], marker="o", ls="", color=ACCENT, markersize=4.6,
-               label="Analysis overlap")],
-        loc="upper left", frameon=False, fontsize=5.6, handletextpad=0.4,
-        labelspacing=0.35)
-    ax.set_title("b", loc="left", fontweight="bold", fontsize=8, pad=6)
+               markeredgewidth=0.9, markersize=4.2, label="Other projects"),
+        Line2D([], [], marker="o", ls="", color=ACCENT, markersize=4.4,
+               label="Emotion regulation")],
+        loc="upper right", bbox_to_anchor=(1.0, 0.70), frameon=False, fontsize=5.4,
+        handletextpad=0.35, labelspacing=0.3, borderaxespad=0.1)
+    axb.set_title("b", loc="left", fontweight="bold", fontsize=8, pad=4)
+    axc.set_title("c", loc="left", fontweight="bold", fontsize=8, pad=4)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for ext in ("pdf", "png"):
@@ -180,8 +184,8 @@ def main(argv: list[str] | None = None) -> int:
     plt.close(fig)
     print(f"  wrote {args.output_dir.relative_to(REPO)}/figure_target_structure.{{pdf,png}}")
     print(f"  panel a: {M.shape[0]}x{M.shape[1]} targets in {len(bounds)} project blocks")
-    print(f"  panel b: {len(pairs)} within-project pairs, {int(is_er.sum())} emotion-regulation; mean |analysisJ - studyJ| = "
-          f"{float(np.abs(aj - sj).mean()):.3f}")
+    print(f"  panels b/c: {len(pairs)} pairs; rho study vs analysis = "
+          f"{stats.spearmanr(sj, mr)[0]:+.2f} / {stats.spearmanr(aj, mr)[0]:+.2f}")
     return 0
 
 
