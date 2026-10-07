@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Figure: text-to-map tool performance against reference reliability.
 
-One panel per tool, identical axes. x = the reference's split-half ceiling (Spearman-Brown
+One panel per tool on identical axes, 2 x 2: NeuroQuery and NeuroVLM above, Neurosynth's two
+maps below -- association (the reverse-inference map Neurosynth shows users) and uniformity (the
+forward-inference map, which asks the same "where do these studies activate?" question as the
+references, and uses the same MKDA estimator). x = the reference's split-half ceiling (Spearman-Brown
 corrected reliability); y = the tool's r2 against that reference, inside the brain mask. The
 dashed line y = x is the ceiling itself: a perfect model of the expert synthesis is expected to
 reach about the reference's reliability and no further, so the vertical gap to the line is the
@@ -14,9 +17,10 @@ recovered -- against grey for the rest; project alone explains 81-83% of the var
 Triangles are structural (VBM) targets. Palette validated (three-slot categorical, worst CVD
 dE 11.0, all >= 3:1 on surface).
 
-What it shows: both tools track reliability (Spearman rho +0.55 NeuroQuery, +0.57 NeuroVLM, both
-p = 0.001), and every point sits well below the ceiling. Reliability bounds the score, so a
-positive correlation is expected; the gap to the line is the finding.
+What it shows: every tool tracks reliability and every point sits below the ceiling. Reliability
+bounds the score, so a positive correlation is expected; the gap to the line is the finding.
+Neurosynth uniformity sits far closer to it than the other three (mean r2 0.30 vs 0.09-0.15), and
+Neurosynth association scores like NeuroQuery.
 """
 
 from __future__ import annotations
@@ -51,11 +55,14 @@ def main() -> int:
     rel = {(r["project"], r["target"]): r for r in rd("results/reference_reliability.csv")}
     keys = [k for k in sorted(sel) if ev[k]["reference_degenerate"] == "0"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3), sharex=True, sharey=True,
-                             gridspec_kw=dict(wspace=0.08, left=0.08, right=0.98,
-                                              top=0.86, bottom=0.15))
-    for ax, (col, name), letter in zip(axes, (("neuroquery_r2", "NeuroQuery"),
-                                              ("neurovlm_r2", "NeuroVLM")), "ab"):
+    fig, grid = plt.subplots(2, 2, figsize=(7.2, 6.4), sharex=True, sharey=True,
+                             gridspec_kw=dict(wspace=0.08, hspace=0.16, left=0.08, right=0.98,
+                                              top=0.93, bottom=0.08))
+    axes = grid.ravel()
+    tools = (("neuroquery_r2", "NeuroQuery"), ("neurovlm_r2", "NeuroVLM"),
+             ("neurosynth_assoc_r2", "Neurosynth association"),
+             ("neurosynth_unif_r2", "Neurosynth uniformity"))
+    for ax, (col, name), letter in zip(axes, tools, "abcd"):
         ax.plot([0, 1], [0, 1], color=RULE, lw=0.8, ls="--", zorder=1)
         ax.text(0.90, 0.875, "ceiling", rotation=45, ha="center", va="bottom",
                 fontsize=5.6, color=MUTED, rotation_mode="anchor")
@@ -78,8 +85,9 @@ def main() -> int:
         rho, p = stats.spearmanr(xs, ys)
         ax.text(0.06, 1.035, name, transform=ax.transAxes, ha="left", va="bottom",
                 fontsize=7.5, fontweight="bold")
-        ax.text(1.0, 1.035, f"Spearman $\\rho$ = {rho:+.2f}, p = {p:.3f}, n = {len(xs)}",
-                transform=ax.transAxes, ha="right", va="bottom", fontsize=5.8, color=MUTED)
+        p_txt = "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
+        ax.text(0.06, 0.985, f"Spearman $\\rho$ = {rho:+.2f}, {p_txt}, n = {len(xs)}",
+                transform=ax.transAxes, ha="left", va="top", fontsize=5.8, color=MUTED)
         ax.set_xlim(0.1, 0.95)
         ax.set_ylim(-0.02, 0.95)
         ax.grid(alpha=0.25, lw=0.4)
@@ -88,10 +96,12 @@ def main() -> int:
             ax.spines[sp].set_visible(False)
         for sp in ("left", "bottom"):
             ax.spines[sp].set_color(RULE)
-        ax.set_xlabel("Reference reliability (split-half ceiling)")
+        if letter in "cd":
+            ax.set_xlabel("Reference reliability (split-half ceiling)")
         ax.text(0.0, 1.035, letter, transform=ax.transAxes, ha="left", va="bottom",
                 fontweight="bold", fontsize=8)
-    axes[0].set_ylabel("Tool $r^2$ against the reference")
+    for ax in (axes[0], axes[2]):
+        ax.set_ylabel("Tool $r^2$ against the reference")
     handles = [Line2D([], [], marker="o", ls="", color=c, markeredgecolor="white",
                       markersize=4.8, label=lab) for lab, c in HIGHLIGHT.values()]
     handles += [Line2D([], [], marker="o", ls="", color=OTHER, markeredgecolor="white",
@@ -99,7 +109,7 @@ def main() -> int:
                 Line2D([], [], marker="^", ls="", color=OTHER, markeredgecolor="white",
                        markersize=5.0, label="Structural (VBM)"),
                 Line2D([], [], color=MUTED, lw=0.6, label="ceiling range over splits")]
-    axes[0].legend(handles=handles, loc="upper left", frameon=False, fontsize=5.4,
+    axes[0].legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 0.94), frameon=False, fontsize=5.4,
                    handletextpad=0.3, labelspacing=0.3)
 
     out = REPO / "results" / "figures"
