@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Figure: the references that are reliable but that no automated method predicts.
 
-x = the reference's split-half reliability; y = how well the four methods (NeuroQuery, NeuroVLM,
-held-out Neurosynth association and uniformity) predict it, averaged over methods, with the
-range across methods as a whisker. Panel a scores target-specific signal (residual r2: each map
-residualised on its set's mean map); panel b scores identification (rank of the correct reference
-among all 31; 0.5 is chance). Both come from scripts/eval_specificity.py. Dotted lines are the
-medians over the 31 targets; the shaded corner -- above-median reliability, below-median
-prediction -- is "reliable but unpredicted": the expert map is stable, so the miss is the
-method's, not the reference's noise.
+x = the reference's split-half reliability; y = identification: the share of the other 30
+references that a method's map correlates with less than with the correct one (0.5 is chance),
+averaged over the four methods (NeuroQuery, NeuroVLM, held-out Neurosynth association and
+uniformity), with the range across methods as a whisker. From scripts/eval_specificity.py.
+Identification is used rather than r2 because a component shared by every reference -- where
+studies tend to activate at all -- moves all 31 correlations together and cannot change the rank.
+Dotted lines are the medians over the 31 targets; the shaded corner -- above-median reliability,
+below-median identification -- is "reliable but unpredicted": the expert map is stable, so the
+miss is the method's, not the reference's noise.
 
 Colour is the mechanism that makes these targets hard, not the project as such:
 
@@ -42,7 +43,7 @@ GROUPS = {"emotion_regulation_2022": ("Emotion regulation: select the contrast w
           "cue_reactivity": ("Cue reactivity: separate variants of one paradigm", "#A0479A"),
           "executive_function": ("Executive function: reliable and predicted, for comparison",
                                  "#0072B2")}
-OTHER, ANCHOR = "#B5B5B5", "#5A5A5A"
+OTHER = "#B5B5B5"
 INK, MUTED, RULE, SHADE = "#1A1A1A", "#5A5A5A", "#D8D8D8", "#F3EDE8"
 NAMES = {("emotion_regulation_2022", "decrease"): "ER decrease",
          ("emotion_regulation_2022", "increase"): "ER increase",
@@ -55,20 +56,12 @@ NAMES = {("emotion_regulation_2022", "decrease"): "ER decrease",
          ("executive_function", "all"): "EF all",
          ("executive_function", "inhibition"): "EF inhibition",
          ("executive_function", "flexibility"): "EF flexibility"}
-# label offsets in points, per panel: (dx, dy, ha)
-OFFSETS = {"residual_r2": {"ER decrease": (0, -9, "center"), "ER increase": (-6, -7, "right"),
-                           "ER maintain": (-6, 4, "right"), "ER reappraisal": (6, 2, "left"),
-                           "Cue reward": (6, 4, "left"), "Cue drug": (-6, 3, "right"),
-                           "Cue natural": (0, -9, "center"),
-                           "EF working memory": (-6, 0, "right"),
-                           "EF all": (6, 0, "left"), "EF inhibition": (6, 4, "left"),
-                           "EF flexibility": (-22, -26, "right")},
-           "identification": {"ER decrease": (6, 0, "left"), "ER increase": (-6, 0, "right"),
-                              "ER maintain": (-6, -6, "right"), "ER reappraisal": (6, -6, "left"),
-                              "Cue reward": (6, -2, "left"), "Cue drug": (-8, -10, "right"),
-                              "Cue natural": (-6, 6, "right"),
-                              "EF flexibility": (-6, -10, "right")}}
-
+# label offsets in points: (dx, dy, ha)
+OFFSETS = {"ER decrease": (6, 0, "left"), "ER increase": (-6, 0, "right"),
+           "ER maintain": (-6, -6, "right"), "ER reappraisal": (6, -6, "left"),
+           "Cue reward": (6, -2, "left"), "Cue drug": (-8, -10, "right"),
+           "Cue natural": (0, 10, "center"), "EF flexibility": (-6, -10, "right")}
+EF_CLUSTER = ("executive_function", ("working_memory", "inhibition", "all"))
 
 def main() -> int:
     import matplotlib
@@ -85,54 +78,50 @@ def main() -> int:
     key = lambda r: (r["project"], r["target"])
     rel = np.array([float(r["reliability"]) for r in rows])
 
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3),
-                             gridspec_kw=dict(wspace=0.22, left=0.07, right=0.99,
-                                              top=0.90, bottom=0.28))
-    panels = (("residual_r2", "Target-specific signal (residual $r^2$)", (-0.08, 0.50), None),
-              ("identification", "Identification (rank among 31 references)", (0.0, 1.05), 0.5))
-    for ax, (score, title, ylim, chance), letter in zip(axes, panels, "ab"):
-        y = np.array([float(r[f"{score}_mean"]) for r in rows])
-        lo = np.array([float(r[f"{score}_min"]) for r in rows])
-        hi = np.array([float(r[f"{score}_max"]) for r in rows])
-        mx, my = np.median(rel), np.median(y)
-        ax.fill_between([mx, 1.0], ylim[0], my, color=SHADE, zorder=0, lw=0)
-        ax.axvline(mx, color=RULE, lw=0.6, ls=":", zorder=1)
-        ax.axhline(my, color=RULE, lw=0.6, ls=":", zorder=1)
-        if chance is not None:
-            ax.axhline(chance, color=MUTED, lw=0.6, ls="--", zorder=1)
-            ax.text(0.105, chance + 0.012, "chance", fontsize=5.6, color=MUTED, va="bottom")
-        order = sorted(range(len(rows)), key=lambda i: rows[i]["project"] in GROUPS)
-        for i in order:
-            p = rows[i]["project"]
-            c = GROUPS.get(p, (None, OTHER))[1]
-            hl = p in GROUPS
-            ax.plot([rel[i], rel[i]], [lo[i], hi[i]], color=c, lw=0.6,
-                    alpha=0.55 if hl else 0.35, zorder=2)
-            ax.scatter([rel[i]], [y[i]], s=34 if hl else 18, color=c, edgecolors="white",
-                       linewidths=0.6, zorder=4 if hl else 3,
-                       marker="^" if p.startswith("vbm") else "o")
-            name = NAMES.get(key(rows[i]))
-            if name in OFFSETS[score]:
-                dx, dy, ha = OFFSETS[score][name]
-                lead = abs(dx) > 10 or abs(dy) > 10
-                ax.annotate(name, (rel[i], y[i]), xytext=(dx, dy), textcoords="offset points",
-                            ha=ha, va="center", fontsize=5.8,
-                            arrowprops=dict(arrowstyle="-", color=c, lw=0.4,
-                                            shrinkA=1, shrinkB=3) if lead else None,
-                            color=c if hl else ANCHOR, fontweight="bold" if hl else "normal")
-        ax.set_xlim(0.1, 1.0)
-        ax.set_ylim(*ylim)
-        ax.set_xlabel("Reference reliability (split-half ceiling)")
-        ax.set_title(title, fontsize=7, loc="left", fontweight="bold")
-        ax.text(-0.01, 1.035, letter, transform=ax.transAxes, ha="right", va="bottom",
-                fontweight="bold", fontsize=8)
-        ax.grid(alpha=0.2, lw=0.4)
-        ax.set_axisbelow(True)
-        for sp in ("top", "right"):
-            ax.spines[sp].set_visible(False)
-        for sp in ("left", "bottom"):
-            ax.spines[sp].set_color(RULE)
-    axes[0].set_ylabel("Mean over the four methods")
+    fig, ax = plt.subplots(figsize=(4.6, 4.3),
+                           gridspec_kw=dict(left=0.12, right=0.98, top=0.95, bottom=0.30))
+    ylim, chance = (0.0, 1.10), 0.5
+    y = np.array([float(r["identification_mean"]) for r in rows])
+    lo = np.array([float(r["identification_min"]) for r in rows])
+    hi = np.array([float(r["identification_max"]) for r in rows])
+    mx, my = np.median(rel), np.median(y)
+    ax.fill_between([mx, 1.0], ylim[0], my, color=SHADE, zorder=0, lw=0)
+    ax.axvline(mx, color=RULE, lw=0.6, ls=":", zorder=1)
+    ax.axhline(my, color=RULE, lw=0.6, ls=":", zorder=1)
+    ax.axhline(chance, color=MUTED, lw=0.6, ls="--", zorder=1)
+    ax.text(0.105, chance + 0.012, "chance", fontsize=5.6, color=MUTED, va="bottom")
+    order = sorted(range(len(rows)), key=lambda i: rows[i]["project"] in GROUPS)
+    for i in order:
+        p = rows[i]["project"]
+        c = GROUPS.get(p, (None, OTHER))[1]
+        hl = p in GROUPS
+        ax.plot([rel[i], rel[i]], [lo[i], hi[i]], color=c, lw=0.6,
+                alpha=0.55 if hl else 0.35, zorder=2)
+        ax.scatter([rel[i]], [y[i]], s=34 if hl else 18, color=c, edgecolors="white",
+                   linewidths=0.6, zorder=4 if hl else 3,
+                   marker="^" if p.startswith("vbm") else "o")
+        name = NAMES.get(key(rows[i]))
+        if name in OFFSETS:
+            dx, dy, ha = OFFSETS[name]
+            ax.annotate(name, (rel[i], y[i]), xytext=(dx, dy), textcoords="offset points",
+                        ha=ha, va="center", fontsize=5.8, color=c, fontweight="bold")
+    # the three predicted EF targets sit together at the top: one label for the cluster
+    ef = [i for i, r in enumerate(rows)
+          if r["project"] == EF_CLUSTER[0] and r["target"] in EF_CLUSTER[1]]
+    ax.text(np.mean(rel[ef]), 1.035, "EF working memory, inhibition, all", ha="center",
+            va="bottom", fontsize=5.8, color=GROUPS[EF_CLUSTER[0]][1], fontweight="bold")
+    ax.set_xlim(0.1, 1.0)
+    ax.set_ylim(*ylim)
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
+    ax.set_xlabel("Reference reliability (split-half ceiling)")
+    ax.set_ylabel("Identification: share of the other 30 references beaten\n"
+                  "(mean over the four methods)")
+    ax.grid(alpha=0.2, lw=0.4)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_color(RULE)
 
     handles = [Line2D([], [], ls="", marker="o", color=c, mec="white", ms=5.5, label=lab)
                for lab, c in GROUPS.values()]
@@ -141,8 +130,8 @@ def main() -> int:
                 Line2D([], [], color=MUTED, lw=0.6, label="range across the four methods"),
                 Patch(facecolor=SHADE, edgecolor="none",
                       label="reliable but unpredicted (above-median reliability, "
-                            "below-median prediction)")]
-    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.07, 0.0), ncol=2,
+                            "below-median identification)")]
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.04, 0.0), ncol=1,
                frameon=False, fontsize=6, handletextpad=0.3, columnspacing=1.5)
 
     out = REPO / "results" / "figures"
