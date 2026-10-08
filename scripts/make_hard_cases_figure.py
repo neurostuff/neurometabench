@@ -16,11 +16,17 @@ Colour is the mechanism that makes these targets hard, not the project as such:
                                  contrast was taken (analysis-only separability gap -0.14 to
                                  -0.48; every other project's is within +-0.05 of zero). A
                                  method must select the correct contrast within a paper.
-    cue reactivity (purple)      siblings are variants of one paradigm (reward / drug / natural
+    cue reactivity (magenta)      siblings are variants of one paradigm (reward / drug / natural
                                  cue vs neutral) drawn from different studies; methods recover
                                  the paradigm but sibling discrimination is exactly at chance.
 
-Palette: two highlight slots validated (worst CVD dE 25.1), grey for the rest.
+    executive function (blue)    the contrast case: equally reliable, and predicted -- working
+                                 memory, inhibition and the pooled EF map are the best-recovered
+                                 references in the benchmark. Flexibility, the one EF target
+                                 drawn from a small separate literature, is neither.
+
+Palette: three highlight slots validated (worst CVD dE 21.8), grey for the rest; EF keeps the
+blue it has in the other figures.
 """
 
 from __future__ import annotations
@@ -33,7 +39,9 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 GROUPS = {"emotion_regulation_2022": ("Emotion regulation: select the contrast within shared "
                                       "studies", "#D55E00"),
-          "cue_reactivity": ("Cue reactivity: separate variants of one paradigm", "#7B4FB0")}
+          "cue_reactivity": ("Cue reactivity: separate variants of one paradigm", "#A0479A"),
+          "executive_function": ("Executive function: reliable and predicted, for comparison",
+                                 "#0072B2")}
 OTHER, ANCHOR = "#B5B5B5", "#5A5A5A"
 INK, MUTED, RULE, SHADE = "#1A1A1A", "#5A5A5A", "#D8D8D8", "#F3EDE8"
 NAMES = {("emotion_regulation_2022", "decrease"): "ER decrease",
@@ -44,18 +52,22 @@ NAMES = {("emotion_regulation_2022", "decrease"): "ER decrease",
          ("cue_reactivity", "2_drug_neutral_2020_wbonly"): "Cue drug",
          ("cue_reactivity", "3_natural_neutral_2020_wbonly"): "Cue natural",
          ("executive_function", "working_memory"): "EF working memory",
-         ("problem_solving", "calculation_mni_final"): "PS calculation"}
+         ("executive_function", "all"): "EF all",
+         ("executive_function", "inhibition"): "EF inhibition",
+         ("executive_function", "flexibility"): "EF flexibility"}
 # label offsets in points, per panel: (dx, dy, ha)
 OFFSETS = {"residual_r2": {"ER decrease": (0, -9, "center"), "ER increase": (-6, -7, "right"),
                            "ER maintain": (-6, 4, "right"), "ER reappraisal": (6, 2, "left"),
                            "Cue reward": (6, 4, "left"), "Cue drug": (-6, 3, "right"),
                            "Cue natural": (0, -9, "center"),
                            "EF working memory": (-6, 0, "right"),
-                           "PS calculation": (-6, 0, "right")},
+                           "EF all": (6, 0, "left"), "EF inhibition": (6, 4, "left"),
+                           "EF flexibility": (-22, -26, "right")},
            "identification": {"ER decrease": (6, 0, "left"), "ER increase": (-6, 0, "right"),
                               "ER maintain": (-6, -6, "right"), "ER reappraisal": (6, -6, "left"),
                               "Cue reward": (6, -2, "left"), "Cue drug": (-8, -10, "right"),
-                              "Cue natural": (-6, 6, "right")}}
+                              "Cue natural": (-6, 6, "right"),
+                              "EF flexibility": (-6, -10, "right")}}
 
 
 def main() -> int:
@@ -76,7 +88,7 @@ def main() -> int:
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3),
                              gridspec_kw=dict(wspace=0.22, left=0.07, right=0.99,
                                               top=0.90, bottom=0.28))
-    panels = (("residual_r2", "Target-specific signal (residual $r^2$)", (-0.05, 0.50), None),
+    panels = (("residual_r2", "Target-specific signal (residual $r^2$)", (-0.08, 0.50), None),
               ("identification", "Identification (rank among 31 references)", (0.0, 1.05), 0.5))
     for ax, (score, title, ylim, chance), letter in zip(axes, panels, "ab"):
         y = np.array([float(r[f"{score}_mean"]) for r in rows])
@@ -102,8 +114,11 @@ def main() -> int:
             name = NAMES.get(key(rows[i]))
             if name in OFFSETS[score]:
                 dx, dy, ha = OFFSETS[score][name]
+                lead = abs(dx) > 10 or abs(dy) > 10
                 ax.annotate(name, (rel[i], y[i]), xytext=(dx, dy), textcoords="offset points",
                             ha=ha, va="center", fontsize=5.8,
+                            arrowprops=dict(arrowstyle="-", color=c, lw=0.4,
+                                            shrinkA=1, shrinkB=3) if lead else None,
                             color=c if hl else ANCHOR, fontweight="bold" if hl else "normal")
         ax.set_xlim(0.1, 1.0)
         ax.set_ylim(*ylim)
