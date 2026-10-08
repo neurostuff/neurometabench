@@ -2,7 +2,7 @@
 """Figure: text-to-map tool performance against reference reliability.
 
 One panel per tool on identical axes, 2 x 2: NeuroQuery and NeuroVLM above, Neurosynth's two
-maps below -- association (the reverse-inference map Neurosynth shows users) and uniformity (the
+held-out maps below (every benchmark study removed from the v7 corpus before fitting) -- association (the reverse-inference map Neurosynth shows users) and uniformity (the
 forward-inference map, which asks the same "where do these studies activate?" question as the
 references, and uses the same MKDA estimator). x = the reference's split-half ceiling (Spearman-Brown
 corrected reliability); y = the tool's r2 against that reference, inside the brain mask. The
@@ -19,7 +19,7 @@ dE 11.0, all >= 3:1 on surface).
 
 What it shows: every tool tracks reliability and every point sits below the ceiling. Reliability
 bounds the score, so a positive correlation is expected; the gap to the line is the finding.
-Neurosynth uniformity sits far closer to it than the other three (mean r2 0.30 vs 0.09-0.15), and
+Neurosynth uniformity sits far closer to it than the other three (mean r2 0.27 held out vs 0.07-0.15), and
 Neurosynth association scores like NeuroQuery.
 """
 
@@ -52,6 +52,11 @@ def main() -> int:
     rd = lambda f: list(csv.DictReader(open(REPO / f)))
     sel = {(r["project"], r["target"]) for r in rd("data/selected_targets.csv")}
     ev = {(r["project"], r["target"]): r for r in rd("results/text_to_map_baselines.csv")}
+    # Neurosynth panels use the held-out maps (benchmark studies removed from the corpus
+    # before fitting), so a Neurosynth term map never contains the target's own studies.
+    for r in rd("results/text_to_map_baselines_neurosynth_heldout.csv"):
+        for col in ("neurosynth_assoc_r2", "neurosynth_unif_r2"):
+            ev[(r["project"], r["target"])][col] = r[col]
     rel = {(r["project"], r["target"]): r for r in rd("results/reference_reliability.csv")}
     keys = [k for k in sorted(sel) if ev[k]["reference_degenerate"] == "0"]
 
@@ -60,8 +65,8 @@ def main() -> int:
                                               top=0.93, bottom=0.08))
     axes = grid.ravel()
     tools = (("neuroquery_r2", "NeuroQuery"), ("neurovlm_r2", "NeuroVLM"),
-             ("neurosynth_assoc_r2", "Neurosynth association"),
-             ("neurosynth_unif_r2", "Neurosynth uniformity"))
+             ("neurosynth_assoc_r2", "Neurosynth association (held out)"),
+             ("neurosynth_unif_r2", "Neurosynth uniformity (held out)"))
     for ax, (col, name), letter in zip(axes, tools, "abcd"):
         ax.plot([0, 1], [0, 1], color=RULE, lw=0.8, ls="--", zorder=1)
         ax.text(0.90, 0.875, "ceiling", rotation=45, ha="center", va="bottom",
