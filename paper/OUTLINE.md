@@ -217,7 +217,10 @@ agree at chance — which is a principled reason to exclude them, not just "empt
   `*_r2_vs_pooled` in `results/text_to_map_baselines.csv`). So their failure is at the topic
   level — the inspection slices show them mapping the emotion named in the query (amygdala,
   insula) rather than the regulation contrast (prefrontal–parietal control network) — and
-  **must not be attributed to the targets' analysis-level separability**.
+  **must not be attributed to the targets' analysis-level separability**. *Exception, found
+  after the held-out Neurosynth arm was added (R4d):* Neurosynth uniformity does recover the ER
+  topic (0.34–0.35 against the pooled map) and fails at the contrast, so for that one method the
+  separability reading does apply.
 - Figure: tool r² vs ceiling, one panel per tool, y = x as the ceiling, EF/PS/ER coloured.
   Suggested caption line: "Emotion regulation is the clearest case where a reliable reference is
   not recovered; the tools miss even its topic-level map (r² ≤ 0.07), mapping the emotion named
@@ -251,6 +254,94 @@ R4b's.
 - Figure: panel a = ceiling × selection dependence, coloured by separability (ER increase is pale
   despite behaving as shared-literature — only 18 studies dilute its mean overlap; note in
   caption); panel b = pooling loss × article-arm loss, diagonal = "right papers do not help".
+
+**R4d — Scored on what is specific to each target, the methods tie; the hard cases are reliable
+references that require selecting or separating contrasts** (added 2026-10-08;
+`scripts/eval_specificity.py`, `scripts/make_specificity_figures.py`,
+`scripts/make_hard_cases_figure.py`). Four methods: NeuroQuery, NeuroVLM, and Neurosynth's
+association and uniformity maps, both *held out* (every benchmark study removed from the v7 corpus
+before fitting). Density references throughout; the chi-squared association references are
+dropped (R4's flavour table is superseded, at most a supplementary sentence).
+
+- *Why raw r² is not enough.* Every forward-inference map carries a generic "where studies
+  activate at all" component, and raw r² rewards sharing it with the reference. Neurosynth
+  uniformity shares it by construction (MKDA over keyword-selected studies, the references'
+  own estimator). Tested with no benchmark data involved — each tool's map against the held-out
+  Neurosynth maps for the same term: NeuroQuery leans towards association (r² 0.196 vs 0.136 with
+  uniformity, closer in 55% of targets, p = 0.13); NeuroVLM is forward-inference-like (0.321 vs
+  0.121, 3%), as are the density references (0.274 vs 0.071). So the inference-direction concern
+  is real for NeuroQuery, not for NeuroVLM.
+- *Scores a shared component cannot inflate.* **Residual r²**: every map residualised on its
+  set's mean map (references on the mean of the 31 references, each method on the mean of its own
+  31 maps), signed. **Identification**: the share of the other 30 references a method's map
+  correlates with less than with the correct one (0.5 = chance) — a component common to every
+  reference moves all 31 correlations together and cannot change the rank. **Sibling
+  discrimination**: the same restricted to the target's own-project siblings. Residualise, do not
+  subtract: subtracting the mean turns a weak map into roughly minus the mean, and every method's
+  mean resembles the references' mean, so weak atypical targets correlate for no topical reason
+  (vbm_of_ptsd went from raw 0.04 to 0.21 under subtraction; 0.03 residualised).
+- *Statistics.* Cluster bootstrap over the 9 projects (10,000 draws) for 95% CIs; exact sign-flip
+  test on per-project mean differences (512 assignments), Holm across the six pairs per score.
+  Nine clusters make the smallest attainable p 0.004 — intervals are wide by design.
+
+  | method | raw r² | residual r² | identification | sibling discrimination |
+  |---|---|---|---|---|
+  | NeuroQuery | 0.093 [0.028, 0.165] | 0.063 [0.036, 0.088] | 0.83 [0.70, 0.92] | 0.59 [0.43, 0.75] |
+  | NeuroVLM | 0.146 [0.070, 0.216] | 0.075 [0.032, 0.117] | 0.78 [0.66, 0.88] | 0.65 [0.49, 0.80] |
+  | NS association | 0.071 [0.026, 0.132] | 0.058 [0.022, 0.095] | 0.82 [0.71, 0.91] | 0.63 [0.47, 0.77] |
+  | NS uniformity | 0.274 [0.173, 0.360] | 0.099 [0.045, 0.151] | 0.74 [0.58, 0.86] | 0.57 [0.42, 0.71] |
+
+  Raw r²: five of six pairs differ (Holm p = 0.023; NQ vs NS association does not). Residual r²:
+  only NS uniformity > NS association survives (+0.040 [0.021, 0.059], Holm p = 0.047).
+  Identification and sibling discrimination: no pair survives (NQ > NS uniformity on
+  identification, uncorrected p = 0.039, Holm 0.23); every method's sibling interval includes
+  chance. **Headline: the raw-r² ranking is mostly the shared component; on target-specific signal
+  the methods are statistically indistinguishable, and none can tell apart one project's targets.**
+- *Which references are predictable.* Per reference, the mean over the four methods (range across
+  methods as the spread). Predictability tracks reliability (identification ρ = +0.50, p = 0.004;
+  residual r² ρ = +0.54, p = 0.002), so low scores on dementia, VBM and DM-adm are largely
+  unreliable references. **The informative cases are reliable but unpredicted** (above-median
+  reliability 0.64, below-median identification 0.88):
+
+  | reference | reliability | identification |
+  |---|---|---|
+  | ER decrease | 0.84 | 0.26 |
+  | ER maintain | 0.69 | 0.70 |
+  | Cue reward vs neutral | 0.77 | 0.71 |
+  | Cue natural vs neutral | 0.72 | 0.72 |
+  | *ER increase (just below the reliability median)* | 0.56 | 0.44 |
+  | *for comparison: EF working memory / inhibition / all* | 0.85 / 0.72 / 0.90 | 0.97 / 0.98 / 0.99 |
+
+  ER reappraisal escapes (0.84 / 0.89), as does cue drug (0.66 / 0.88, on the line). EF
+  flexibility (0.49 / 0.68) is the EF exception — the target drawn from a small separate
+  literature (R4c).
+- *Two mechanisms, kept distinct.*
+  1. **Selecting the correct contrast within shared studies — emotion regulation.** The only
+     project whose targets are separated at the analysis level but not the study level (gap −0.14
+     to −0.48; every other project within ±0.05). Held-out NS uniformity recovers the ER
+     *paradigm* (r² 0.34–0.35 against the project-pooled map) and then drops on decrease /
+     increase (0.09–0.10): the contrast-selection failure in its clean form. NeuroQuery, NeuroVLM
+     and NS association miss even the paradigm (≤ 0.10 against the pooled map), so for them the
+     failure is topic-level too (R4b).
+  2. **Separating variants of one paradigm — cue reactivity.** Siblings are reward / drug / natural
+     cue vs neutral, drawn from *different* studies (gap ≈ 0). NeuroVLM and NS uniformity recover
+     the pooled cue map (0.17–0.40), but sibling discrimination is exactly chance (0.50; ER 0.58,
+     EF 0.65, PS 0.66, DM 0.79).
+- **Framing for the paper:** current automated tools have a hard time with meta-analytic
+  contrasts that separate within-paradigm conditions or require selecting the correct contrast,
+  and these reliable-but-unpredicted references are the cases primed for testing future tools —
+  the benchmark records exactly which analyses define each contrast, so a tool that claims to
+  select contrasts can be scored on that.
+- **Caveats to state with it.** (i) ER is one project; the separability result vanishes without
+  it (R4c), so it is one strong instance, not a general law — more ER-like datasets are the
+  extension. (ii) Cue reactivity is three targets: suggestive. (iii) The median split is a
+  presentation choice, not a test; pair the figure with the shortfall-from-reliability ranking
+  (`results/specificity_by_target.csv`). (iv) Identification depends on the reference set: a
+  target unlike every other is easier to pick out.
+- Figure: `figure_hard_cases` — x = reliability, y = identification (mean over methods, whisker =
+  range), shaded reliable-but-unpredicted corner; ER orange, cue reactivity magenta, EF blue as
+  the reliable-and-predicted comparison. Supplementary: `figure_method_specificity` (four scores
+  with CIs and Holm brackets) and `figure_reference_predictability` (per-reference rows).
 
 **Retracted, do not use:** "tool r² falls with a target's spatial distinctiveness from its
 siblings" (NeuroVLM ρ = −0.45). Distinctive targets are the noisy ones (ρ = −0.59 with the
@@ -297,7 +388,7 @@ the future stage-wise work.
 
 | arm | what it is | role |
 |---|---|---|
-| Neurosynth | term-based association map | published tool |
+| Neurosynth | term-based association and uniformity maps, held out (benchmark studies removed from the corpus) | published tool |
 | NeuroQuery | text-to-map regression (Dockès et al. 2020) | published tool |
 | NeuroVLM | embedding/vision-language text-to-map | published tool |
 | project-pooled | the union of expert-selected analyses in the project, MKDA | internal, tool-free; an optimistic bound (see R2) |
@@ -312,7 +403,10 @@ expert selected somewhere, never the ones they rejected (R2, caveat 1).
 **Metric.** Squared voxelwise Pearson correlation (*r*²) between unthresholded maps, computed
 within a common brain mask. Dice on FDR-corrected maps at *z* > 1.96 as a secondary measure —
 noting that text-to-map tools produce no thresholded map natively, so Dice needs an explicit
-thresholding rule or should be reported only among the coordinate-based arms.
+thresholding rule or should be reported only among the coordinate-based arms. Report raw *r*²
+alongside the two scores a shared generic component cannot inflate — residual *r*² and
+identification (R4d) — since raw *r*² partly measures whether a method shares the references'
+inference direction and estimator.
 
 **Query construction is the main methodological risk.** Text-to-map tools are only as good as the
 query, and a hostile reviewer will say the queries were chosen to make them look bad. Mitigations,
@@ -359,7 +453,12 @@ across project means when comparing tools.
 - **Fig 3** — Internal validity: pooled-all-analyses and random-subset arms vs expert reference,
   across 38 targets.
 - **Fig 4** — Tool comparison: *r*² per target per tool, with the internal arms as reference bands.
-- **Tool vs reliability** — `figure_tool_vs_reliability` (R4b); candidate for Fig 4 or a panel of it.
+- **Hard cases** — `figure_hard_cases` (R4d); reliability × identification, the reliable-but-
+  unpredicted corner. **Preferred over tool-vs-reliability as the main tool figure** (author,
+  2026-10-08).
+- **Method specificity / reference predictability** — `figure_method_specificity`,
+  `figure_reference_predictability` (R4d); supplementary.
+- **Tool vs reliability** — `figure_tool_vs_reliability` (R4b); demoted to supplementary.
 - **Two routes** — `figure_difficulty_routes` (R4c).
 - **Target structure** — `figure_target_structure` (block matrix + study/analysis overlap panels).
 - **Inspection slices** — `inspection/inspection_slices.pdf`, thresholded axial slices for all
