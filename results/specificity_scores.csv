@@ -1,0 +1,125 @@
+project,target,method,raw_r2,residual_r2,identification,sibling_win
+cue_reactivity,1_reward_neutral_2020_wbonly,NeuroQuery,0.052403,0.107737,0.866667,1.0
+cue_reactivity,2_drug_neutral_2020_wbonly,NeuroQuery,0.035449,0.073236,0.8,0.0
+cue_reactivity,3_natural_neutral_2020_wbonly,NeuroQuery,0.042911,0.03404,0.8,0.0
+decision_making,adm_july2019,NeuroQuery,0.011857,-0.011942,0.4,0.5
+decision_making,rdm_july2019,NeuroQuery,0.075672,0.035961,0.933333,1.0
+decision_making,perceptual_dm_july2019,NeuroQuery,0.077109,0.045068,0.966667,1.0
+dementia,all,NeuroQuery,0.01078,0.040333,0.966667,0.666667
+dementia,decrease,NeuroQuery,0.011918,0.059904,1.0,1.0
+dementia,functional,NeuroQuery,0.00068,0.011584,0.9,0.0
+dementia,structural,NeuroQuery,0.020429,0.082457,0.933333,0.333333
+emotion_regulation_2022,decrease,NeuroQuery,0.004776,0.000105,0.066667,0.0
+emotion_regulation_2022,increase,NeuroQuery,0.004197,0.006723,0.6,0.666667
+emotion_regulation_2022,maintain,NeuroQuery,0.002409,-0.004392,0.533333,1.0
+emotion_regulation_2022,reappraisal,NeuroQuery,0.070508,0.052096,0.833333,1.0
+executive_function,all,NeuroQuery,0.364639,0.15503,1.0,1.0
+executive_function,working_memory,NeuroQuery,0.324348,0.195644,1.0,1.0
+executive_function,inhibition,NeuroQuery,0.233588,0.07921,0.933333,0.333333
+executive_function,flexibility,NeuroQuery,0.116041,0.019329,0.7,0.0
+problem_solving,global_calculationandvisuospatialandword_mni_final,NeuroQuery,0.312398,0.075032,0.933333,1.0
+problem_solving,calculation_mni_final,NeuroQuery,0.27479,0.133348,0.966667,0.75
+problem_solving,wordproblems_mni_final,NeuroQuery,0.163814,0.061774,0.8,0.25
+problem_solving,visuospatialreasoning_mni_final,NeuroQuery,0.191246,0.067943,0.833333,0.25
+problem_solving,demand_mni_final,NeuroQuery,0.149656,0.042298,0.833333,0.5
+social,affiliation_merged,NeuroQuery,0.070284,0.105974,1.0,1.0
+social,self_merged,NeuroQuery,0.036796,0.062587,0.8,0.0
+social,others_merged,NeuroQuery,0.038768,0.092375,0.866667,0.5
+social,soccomm_merged,NeuroQuery,0.044579,0.069973,1.0,1.0
+social,all_merged,NeuroQuery,0.092915,0.148984,1.0,1.0
+vbm_of_ptsd,nonptsdgtptsd_merged,NeuroQuery,0.020211,0.04088,0.9,nan
+vbm_of_substance_use,all_drug_classes,NeuroQuery,0.020313,0.044234,0.8,1.0
+vbm_of_substance_use,alcohol,NeuroQuery,0.000567,0.016512,0.8,0.0
+cue_reactivity,1_reward_neutral_2020_wbonly,NeuroVLM,0.198682,0.000271,0.766667,1.0
+cue_reactivity,2_drug_neutral_2020_wbonly,NeuroVLM,0.222832,0.074914,1.0,1.0
+cue_reactivity,3_natural_neutral_2020_wbonly,NeuroVLM,0.115703,0.005575,0.7,0.0
+decision_making,adm_july2019,NeuroVLM,0.093766,0.002978,0.666667,0.5
+decision_making,rdm_july2019,NeuroVLM,0.077359,0.024894,0.7,1.0
+decision_making,perceptual_dm_july2019,NeuroVLM,0.065539,0.036987,0.8,1.0
+dementia,all,NeuroVLM,0.050388,0.087505,0.933333,0.666667
+dementia,decrease,NeuroVLM,0.016326,0.018479,0.633333,0.0
+dementia,functional,NeuroVLM,0.027156,0.007208,0.1,0.333333
+dementia,structural,NeuroVLM,0.055045,0.064967,0.9,1.0
+emotion_regulation_2022,decrease,NeuroVLM,0.001512,-0.006892,0.333333,0.0
+emotion_regulation_2022,increase,NeuroVLM,0.008483,0.002461,0.466667,0.666667
+emotion_regulation_2022,maintain,NeuroVLM,0.084409,0.04248,0.633333,1.0
+emotion_regulation_2022,reappraisal,NeuroVLM,0.086434,0.067134,0.766667,1.0
+executive_function,all,NeuroVLM,0.294504,0.257489,1.0,1.0
+executive_function,working_memory,NeuroVLM,0.383364,0.208903,0.9,0.666667
+executive_function,inhibition,NeuroVLM,0.22795,0.123738,1.0,1.0
+executive_function,flexibility,NeuroVLM,0.280303,0.069106,0.733333,0.0
+problem_solving,global_calculationandvisuospatialandword_mni_final,NeuroVLM,0.32418,0.131313,0.966667,1.0
+problem_solving,calculation_mni_final,NeuroVLM,0.344072,0.287491,0.966667,0.75
+problem_solving,wordproblems_mni_final,NeuroVLM,0.260468,0.075054,1.0,1.0
+problem_solving,visuospatialreasoning_mni_final,NeuroVLM,0.171685,0.083806,0.933333,0.5
+problem_solving,demand_mni_final,NeuroVLM,0.266878,0.120097,0.9,0.75
+social,affiliation_merged,NeuroVLM,0.105024,0.06256,0.766667,0.75
+social,self_merged,NeuroVLM,0.170823,0.012428,0.8,0.25
+social,others_merged,NeuroVLM,0.135667,0.133449,0.833333,0.5
+social,soccomm_merged,NeuroVLM,0.09882,0.075349,0.9,0.25
+social,all_merged,NeuroVLM,0.285147,0.194352,1.0,1.0
+vbm_of_ptsd,nonptsdgtptsd_merged,NeuroVLM,0.041325,0.040811,0.866667,nan
+vbm_of_substance_use,all_drug_classes,NeuroVLM,0.014263,0.01045,0.733333,1.0
+vbm_of_substance_use,alcohol,NeuroVLM,0.003981,0.000694,0.566667,0.0
+cue_reactivity,1_reward_neutral_2020_wbonly,Neurosynth association,0.034859,-0.001815,0.6,0.5
+cue_reactivity,2_drug_neutral_2020_wbonly,Neurosynth association,0.002358,0.011358,0.8,1.0
+cue_reactivity,3_natural_neutral_2020_wbonly,Neurosynth association,0.005632,0.014629,0.633333,0.0
+decision_making,adm_july2019,Neurosynth association,0.000268,-0.007235,0.133333,0.5
+decision_making,rdm_july2019,Neurosynth association,0.029569,0.029727,0.833333,1.0
+decision_making,perceptual_dm_july2019,Neurosynth association,0.097147,0.04084,0.966667,1.0
+dementia,all,Neurosynth association,0.027182,0.006935,0.966667,0.666667
+dementia,decrease,Neurosynth association,0.030928,0.009033,1.0,1.0
+dementia,functional,Neurosynth association,0.008078,0.001378,0.9,0.0
+dementia,structural,Neurosynth association,0.018179,0.013203,0.966667,0.666667
+emotion_regulation_2022,decrease,Neurosynth association,0.00071,-0.000971,0.466667,0.0
+emotion_regulation_2022,increase,Neurosynth association,0.000485,0.015993,0.466667,0.0
+emotion_regulation_2022,maintain,Neurosynth association,0.033995,0.138188,0.733333,1.0
+emotion_regulation_2022,reappraisal,Neurosynth association,0.119225,0.097324,0.966667,0.666667
+executive_function,all,Neurosynth association,0.104417,0.097355,0.966667,0.666667
+executive_function,working_memory,Neurosynth association,0.545577,0.312954,1.0,1.0
+executive_function,inhibition,Neurosynth association,0.164053,0.091689,1.0,1.0
+executive_function,flexibility,Neurosynth association,0.016185,0.005511,0.666667,0.0
+problem_solving,global_calculationandvisuospatialandword_mni_final,Neurosynth association,0.02827,0.028192,0.733333,0.5
+problem_solving,calculation_mni_final,Neurosynth association,0.265724,0.14924,1.0,1.0
+problem_solving,wordproblems_mni_final,Neurosynth association,0.166286,0.058414,0.866667,0.5
+problem_solving,visuospatialreasoning_mni_final,Neurosynth association,0.093463,0.071564,0.966667,0.75
+problem_solving,demand_mni_final,Neurosynth association,0.042977,0.032096,0.866667,1.0
+social,affiliation_merged,Neurosynth association,0.085415,0.061396,0.933333,0.5
+social,self_merged,Neurosynth association,0.027008,0.064753,0.8,0.75
+social,others_merged,Neurosynth association,0.124719,0.20339,1.0,1.0
+social,soccomm_merged,Neurosynth association,0.034973,0.083581,0.933333,0.5
+social,all_merged,Neurosynth association,0.07786,0.159037,0.966667,0.75
+vbm_of_ptsd,nonptsdgtptsd_merged,Neurosynth association,0.017078,0.01136,0.9,nan
+vbm_of_substance_use,all_drug_classes,Neurosynth association,0.004001,0.007473,0.866667,1.0
+vbm_of_substance_use,alcohol,Neurosynth association,0.001595,0.00243,0.633333,0.0
+cue_reactivity,1_reward_neutral_2020_wbonly,Neurosynth uniformity,0.219675,-0.026475,0.6,1.0
+cue_reactivity,2_drug_neutral_2020_wbonly,Neurosynth uniformity,0.223829,0.022804,0.9,0.5
+cue_reactivity,3_natural_neutral_2020_wbonly,Neurosynth uniformity,0.168839,0.016333,0.766667,0.0
+decision_making,adm_july2019,Neurosynth uniformity,0.103904,-0.010587,0.333333,0.5
+decision_making,rdm_july2019,Neurosynth uniformity,0.139113,0.042212,0.6,0.5
+decision_making,perceptual_dm_july2019,Neurosynth uniformity,0.405327,0.126982,0.933333,1.0
+dementia,all,Neurosynth uniformity,0.160066,0.066955,0.933333,0.666667
+dementia,decrease,Neurosynth uniformity,0.137433,0.063554,0.866667,0.333333
+dementia,functional,Neurosynth uniformity,0.065025,0.017936,0.366667,0.0
+dementia,structural,Neurosynth uniformity,0.162305,0.06688,0.866667,1.0
+emotion_regulation_2022,decrease,Neurosynth uniformity,0.08926,0.000682,0.166667,0.0
+emotion_regulation_2022,increase,Neurosynth uniformity,0.103022,0.015168,0.233333,0.333333
+emotion_regulation_2022,maintain,Neurosynth uniformity,0.308024,0.237937,0.9,1.0
+emotion_regulation_2022,reappraisal,Neurosynth uniformity,0.249702,0.138627,1.0,1.0
+executive_function,all,Neurosynth uniformity,0.521013,0.17079,1.0,1.0
+executive_function,working_memory,Neurosynth uniformity,0.663899,0.469981,0.966667,0.666667
+executive_function,inhibition,Neurosynth uniformity,0.451795,0.15939,1.0,1.0
+executive_function,flexibility,Neurosynth uniformity,0.158505,0.02018,0.6,0.0
+problem_solving,global_calculationandvisuospatialandword_mni_final,Neurosynth uniformity,0.412367,0.038596,0.966667,1.0
+problem_solving,calculation_mni_final,Neurosynth uniformity,0.553083,0.290687,0.966667,0.75
+problem_solving,wordproblems_mni_final,Neurosynth uniformity,0.420259,0.117267,0.866667,0.5
+problem_solving,visuospatialreasoning_mni_final,Neurosynth uniformity,0.261393,0.087996,0.7,0.0
+problem_solving,demand_mni_final,Neurosynth uniformity,0.325768,0.045814,0.833333,0.5
+social,affiliation_merged,Neurosynth uniformity,0.290174,0.128229,0.8,0.0
+social,self_merged,Neurosynth uniformity,0.25283,0.086382,0.866667,0.25
+social,others_merged,Neurosynth uniformity,0.480925,0.265478,0.966667,0.75
+social,soccomm_merged,Neurosynth uniformity,0.410701,0.122647,0.966667,0.75
+social,all_merged,Neurosynth uniformity,0.514145,0.228414,1.0,1.0
+vbm_of_ptsd,nonptsdgtptsd_merged,Neurosynth uniformity,0.064434,0.02991,0.566667,nan
+vbm_of_substance_use,all_drug_classes,Neurosynth uniformity,0.106053,0.014598,0.333333,1.0
+vbm_of_substance_use,alcohol,Neurosynth uniformity,0.081091,0.004731,0.166667,0.0
