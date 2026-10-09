@@ -38,12 +38,10 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
-GROUPS = {"emotion_regulation_2022": ("Emotion regulation: select the contrast within shared "
-                                      "studies", "#D55E00"),
-          "cue_reactivity": ("Cue reactivity: nested targets (reward contains drug and natural)",
-                             "#A0479A"),
-          "executive_function": ("Executive function: reliable and predicted, for comparison",
-                                 "#0072B2")}
+# legend labels are names only; what each group illustrates is in the figure caption
+GROUPS = {"emotion_regulation_2022": ("Emotion regulation", "#D55E00"),
+          "cue_reactivity": ("Cue reactivity", "#A0479A"),
+          "executive_function": ("Executive function", "#0072B2")}
 OTHER = "#B5B5B5"
 INK, MUTED, RULE, SHADE = "#1A1A1A", "#5A5A5A", "#D8D8D8", "#F3EDE8"
 NAMES = {("emotion_regulation_2022", "decrease"): "ER decrease",
@@ -80,7 +78,7 @@ def main() -> int:
     rel = np.array([float(r["reliability"]) for r in rows])
 
     fig, ax = plt.subplots(figsize=(4.6, 4.3),
-                           gridspec_kw=dict(left=0.12, right=0.98, top=0.95, bottom=0.30))
+                           gridspec_kw=dict(left=0.12, right=0.98, top=0.95, bottom=0.18))
     ylim, chance = (0.0, 1.10), 0.5
     y = np.array([float(r["identification_mean"]) for r in rows])
     lo = np.array([float(r["identification_min"]) for r in rows])
@@ -147,13 +145,11 @@ def main() -> int:
     handles = [Line2D([], [], ls="", marker="o", color=c, mec="white", ms=5.5, label=lab)
                for lab, c in GROUPS.values()]
     handles += [Line2D([], [], ls="", marker="o", color=OTHER, mec="white", ms=4.5,
-                       label="Other targets (triangles: VBM)"),
-                Line2D([], [], color=MUTED, lw=0.6, label="range across the four methods"),
-                Line2D([], [], color=INK, lw=1.4, alpha=0.45, label="least-squares trend (all 31 targets)"),
-                Patch(facecolor=SHADE, edgecolor="none",
-                      label="reliable but unpredicted (above-median reliability, "
-                            "below-median identification)")]
-    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.04, 0.0), ncol=1,
+                       label="Other (▲ VBM)"),
+                Line2D([], [], color=MUTED, lw=0.6, label="Range across methods"),
+                Line2D([], [], color=INK, lw=1.4, alpha=0.45, label="Trend"),
+                Patch(facecolor=SHADE, edgecolor="none", label="Reliable but unpredicted")]
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.10, 0.0), ncol=4,
                frameon=False, fontsize=6, handletextpad=0.3, columnspacing=1.5)
 
     out = REPO / "results" / "figures"
