@@ -147,17 +147,24 @@ def run_meta_analysis_for_column(
         return None
 
     sliced = studyset.slice(analyses=analysis_ids)
+    # NiMARE >= 0.21 returns a view whose .studies still lists every analysis of the parent
+    # studyset; 0.2.1 returns a copy holding only the selected ones. Restricting to the selected
+    # ids makes both behave the same (a no-op under 0.2.1).
+    selected = set(analysis_ids)
 
     keep = _normalize_include_ids(include_ids)
     if keep is not None:
-        ids = [a.id for s in sliced.studies if s.id in keep for a in s.analyses]
+        ids = [a.id for s in sliced.studies if s.id in keep for a in s.analyses
+               if a.id in selected]
         if not ids:
             print(f"No analyses remain after include-ids filtering for {column}. Skipping.")
             return None
         sliced = sliced.slice(analyses=ids)
+        selected = set(ids)
 
-    valid = [a.id for s in sliced.studies for a in s.analyses if _has_valid_coordinates(a)]
-    dropped = sum(len(s.analyses) for s in sliced.studies) - len(valid)
+    valid = [a.id for s in sliced.studies for a in s.analyses
+             if a.id in selected and _has_valid_coordinates(a)]
+    dropped = sum(a.id in selected for s in sliced.studies for a in s.analyses) - len(valid)
     if dropped:
         print(f"  dropped {dropped} analysis/analyses without usable coordinates")
     if not valid:

@@ -1,22 +1,22 @@
 score,method_a,method_b,mean_diff,ci_low,ci_high,p_signflip,p_holm
-raw_r2,NeuroQuery,NeuroVLM,-0.0528,-0.0846,-0.0219,0.0078,0.0234
-raw_r2,NeuroQuery,Neurosynth association,0.0215,-0.0134,0.0663,0.2031,0.2031
-raw_r2,NeuroQuery,Neurosynth uniformity,-0.1815,-0.244,-0.1246,0.0039,0.0234
-raw_r2,NeuroVLM,Neurosynth association,0.0743,0.0262,0.1223,0.0039,0.0234
-raw_r2,NeuroVLM,Neurosynth uniformity,-0.1288,-0.1793,-0.0755,0.0039,0.0234
-raw_r2,Neurosynth association,Neurosynth uniformity,-0.2031,-0.2611,-0.1385,0.0039,0.0234
-residual_r2,NeuroQuery,NeuroVLM,-0.012,-0.0386,0.0146,0.625,0.8204
-residual_r2,NeuroQuery,Neurosynth association,0.0044,-0.0225,0.031,0.4102,0.8204
-residual_r2,NeuroQuery,Neurosynth uniformity,-0.036,-0.0739,0.0052,0.1914,0.801
-residual_r2,NeuroVLM,Neurosynth association,0.0164,-0.0128,0.0475,0.1602,0.801
-residual_r2,NeuroVLM,Neurosynth uniformity,-0.024,-0.0584,0.0095,0.1719,0.801
-residual_r2,Neurosynth association,Neurosynth uniformity,-0.0404,-0.0589,-0.0207,0.0078,0.0468
-identification,NeuroQuery,NeuroVLM,0.0484,-0.0364,0.1654,0.2344,0.7656
+raw_r2,NeuroQuery,NeuroVLM,-0.0527,-0.0843,-0.0219,0.0078,0.0234
+raw_r2,NeuroQuery,Neurosynth association,0.0217,-0.0132,0.0664,0.1953,0.1953
+raw_r2,NeuroQuery,Neurosynth uniformity,-0.1816,-0.2443,-0.1246,0.0039,0.0234
+raw_r2,NeuroVLM,Neurosynth association,0.0744,0.0263,0.1224,0.0039,0.0234
+raw_r2,NeuroVLM,Neurosynth uniformity,-0.1289,-0.1795,-0.0755,0.0039,0.0234
+raw_r2,Neurosynth association,Neurosynth uniformity,-0.2033,-0.2614,-0.1385,0.0039,0.0234
+residual_r2,NeuroQuery,NeuroVLM,-0.0119,-0.0385,0.0147,0.625,0.8282
+residual_r2,NeuroQuery,Neurosynth association,0.0045,-0.0223,0.031,0.4141,0.8282
+residual_r2,NeuroQuery,Neurosynth uniformity,-0.0358,-0.0735,0.0053,0.1914,0.801
+residual_r2,NeuroVLM,Neurosynth association,0.0164,-0.0125,0.0475,0.1602,0.801
+residual_r2,NeuroVLM,Neurosynth uniformity,-0.0239,-0.0583,0.0096,0.1719,0.801
+residual_r2,Neurosynth association,Neurosynth uniformity,-0.0404,-0.059,-0.0206,0.0078,0.0468
+identification,NeuroQuery,NeuroVLM,0.0473,-0.0383,0.1648,0.25,0.75
 identification,NeuroQuery,Neurosynth association,0.0075,-0.0615,0.075,0.5938,1.0
-identification,NeuroQuery,Neurosynth uniformity,0.0882,0.0019,0.2086,0.0391,0.2346
-identification,NeuroVLM,Neurosynth association,-0.0409,-0.1602,0.059,0.5,1.0
-identification,NeuroVLM,Neurosynth uniformity,0.0398,-0.0404,0.1397,0.1914,0.7656
-identification,Neurosynth association,Neurosynth uniformity,0.0806,-0.0009,0.1889,0.0664,0.332
+identification,NeuroQuery,Neurosynth uniformity,0.0914,0.0036,0.2131,0.0352,0.2112
+identification,NeuroVLM,Neurosynth association,-0.0398,-0.1586,0.0594,0.5,1.0
+identification,NeuroVLM,Neurosynth uniformity,0.0441,-0.0359,0.1435,0.1523,0.6092
+identification,Neurosynth association,Neurosynth uniformity,0.0839,0.0023,0.192,0.0586,0.293
 sibling_win,NeuroQuery,NeuroVLM,-0.0611,-0.2349,0.1071,0.375,1.0
 sibling_win,NeuroQuery,Neurosynth association,-0.0389,-0.2051,0.125,0.5625,1.0
 sibling_win,NeuroQuery,Neurosynth uniformity,0.025,-0.1094,0.1618,0.8125,1.0

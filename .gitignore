@@ -49,3 +49,5 @@ data/studies/ace/
 !.pixi/config.toml
 
 .DS_Store
+analysis_pre021_nimare0.2.1/
+analysis_nimare021/

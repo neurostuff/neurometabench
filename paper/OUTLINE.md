@@ -143,18 +143,20 @@ sensitivity) and R4d's method comparison: four methods, held-out Neurosynth, pro
 **Section 4 — Identifiability × reliability: the hard cases.** R4d's second half; absorbs R5.
 - Figure: `figure_hard_cases` (reliability × identification; ER orange, cue reactivity magenta,
   EF blue as the reliable-and-predicted comparison).
-- *Are the hard cases predicted by selection dependence?* Tested 2026-10-09 (n = 25 selected,
-  non-degenerate, non-umbrella; Spearman, partial on reliability by residualising ranks).
-  Identification falls with selection dependence once reliability is held fixed: partial
-  ρ = −0.49 (p = 0.012; raw ρ = −0.35, p = 0.086); with the article-arm loss, −0.41 (p = 0.041).
-  **It is emotion regulation again:** drop ER and it falls to −0.25 (n.s.); drop any other
-  project and it stays −0.41 to −0.61 (significant for six of the seven). Residual r² is
-  unrelated (partial −0.12, p = 0.57).
-- So the answer splits by mechanism. **ER's hard cases are selection-dependent** (maintain 0.64,
-  increase 0.52, decrease 0.27; article-arm loss 0.37–0.50) — consistent with "select the
-  contrast". **Cue reactivity's are not** (reward 0.00, natural 0.09): pooling the project
-  already recovers them, so their difficulty is the methods failing to separate paradigm
-  variants, not a selection problem in the data.
+- **Framing (author, 2026-10-09): ER is presented as an example of the pattern, not as evidence
+  for a general claim.** Write it as "emotion regulation illustrates a reliable reference whose
+  targets differ only in which contrast was taken, and which no current method recovers" — no
+  correlation across targets is reported as a finding. The benchmark's job here is to expose the
+  case so future tools can be tested on it.
+- What the data say about the example, for the text: ER's hard cases are the selection-dependent
+  ones (selection dependence maintain 0.64, increase 0.52, decrease 0.27; article-arm loss
+  0.37–0.50), consistent with "select the contrast". Cue reactivity's are not (reward 0.00,
+  natural 0.09) — pooling the project already recovers them — so if mentioned, they are a
+  different kind of difficulty (separating paradigm variants), not a second instance of ER's.
+- *Background only, not for the paper as a claim:* across the 25 non-umbrella targets,
+  identification falls with selection dependence once reliability is held fixed (partial
+  ρ = −0.49, p = 0.012), but it is ER — without ER, −0.25 (n.s.). That is why the framing is an
+  example, not a pattern.
 - **Query caveat for cue reward:** its query is the bare paradigm name, "cue reactivity" — it
   does not name reward — so its poor identification may be partly query underspecification.
   Cue natural ("natural reward cue reactivity") is specific and still fails, which limits but
@@ -407,9 +409,13 @@ are hard for all of them. This is what makes it a *useful* benchmark rather than
 ### Methods
 **Drafted by the author (2026-10-09); the draft lives outside this repo.** Checked against the
 code; corrections and fills for its placeholders:
-- **NiMARE version.** The draft says 0.21.0; this repo pins `nimare==0.2.1` with
-  `nilearn==0.10.1` (`pixi.toml`), and every reference map and score here came from that stack.
-  NiMARE master vs 0.2.1 gave r = 0.96 between maps, so state the version that produced the maps.
+- **NiMARE version.** 0.21.0, as the draft says (environment `nimare021`, with nilearn 0.13.1,
+  numpy 2.4). All 38 reference maps were rebuilt under it on 2026-10-09 and agree with the
+  earlier 0.2.1 build to 4.8e-07 (MKDA density) and 4.7e-07 (MKDA chi-squared, checked on one
+  fit), so no result depends on the version; git master (0.22.0rc1) does differ (r = 0.96).
+  The rebuild also replaced five stale committed maps (social others / soccomm / all, r ≥ 0.998
+  with the old; SUD nicotine / opioids, degenerate anyway). Top-k Dice shifts by ≤ 0.03 between
+  stacks from tie-breaking, not from the maps; r² is unchanged.
 - **Kernel and estimator.** MKDA density, NiMARE defaults, untuned: 10 mm binary sphere, the
   maximum retained where spheres from one analysis overlap; approximate null; Benjamini–Hochberg
   FDR, q = 0.05 (`scripts/nimads_meta.py`).
@@ -447,9 +453,10 @@ code; corrections and fills for its placeholders:
   over targets; 95% CIs from a cluster bootstrap over the 9 projects (10,000 draws); pairwise
   method comparisons by exact sign-flip test on per-project mean differences, Holm-corrected
   across the six pairs per score.
-- **Release blockers.** Five reference maps are stale (social others / soccomm / all, SUD
-  nicotine / opioids) and `analysis/` is gitignored, so 0 of 39 maps are tracked. Regenerate and
-  version them before the data-availability statement can name a release.
+- **Release blocker.** `analysis/` is gitignored, so none of the 38 reference maps is tracked;
+  version or archive them before the data-availability statement can name a release. (The five
+  stale maps were regenerated in the 0.21.0 rebuild; the old set is kept, untracked, in
+  `analysis_pre021_nimare0.2.1/`.)
 
 Original outline items, kept:
 - Provenance and curation procedure per meta-analysis; how analyses and coordinates were
