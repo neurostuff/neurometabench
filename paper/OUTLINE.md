@@ -573,11 +573,13 @@ across project means when comparing tools.
 - **Fig 3** — Internal validity: pooled-all-analyses and random-subset arms vs expert reference,
   across 38 targets.
 - **Fig 4** — Tool comparison: *r*² per target per tool, with the internal arms as reference bands.
-**Main figures under the 2026-10-09 structure:** S1 target distance map (to design); S2
-reliability × selection dependence (standalone version of `figure_difficulty_routes` a); S3
-`figure_method_specificity` (raw r², identification, sibling discrimination); S4
-`figure_hard_cases`. **Supplementary:** `figure_reference_predictability`,
-`figure_tool_vs_reliability`, inspection slices, query sensitivity, reference contact sheet.
+**Figures as referenced in the author's Results draft (2026-10-09; text in
+`paper/RESULTS_DRAFT.md`):** Fig 2 `figure_target_overlap` (study × analysis overlap of sibling
+pairs); Fig 3 `figure_target_map_embedding` (MDS of the 31 reference maps); Fig 4
+`figure_method_specificity` (raw r², identification, sibling discrimination); Fig 5
+`figure_hard_cases` (reliability × identification, with trend and project-bootstrap CI). Every
+other figure was moved to `results/figures/unused/` (scripts kept; re-running one writes it back
+to `results/figures/`).
 
 - **Hard cases** — `figure_hard_cases` (R4d); reliability × identification, the reliable-but-
   unpredicted corner. **Preferred over tool-vs-reliability as the main tool figure** (author,

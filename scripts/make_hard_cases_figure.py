@@ -40,7 +40,8 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 GROUPS = {"emotion_regulation_2022": ("Emotion regulation: select the contrast within shared "
                                       "studies", "#D55E00"),
-          "cue_reactivity": ("Cue reactivity: separate variants of one paradigm", "#A0479A"),
+          "cue_reactivity": ("Cue reactivity: nested targets (reward contains drug and natural)",
+                             "#A0479A"),
           "executive_function": ("Executive function: reliable and predicted, for comparison",
                                  "#0072B2")}
 OTHER = "#B5B5B5"
@@ -90,6 +91,26 @@ def main() -> int:
     ax.axhline(my, color=RULE, lw=0.6, ls=":", zorder=1)
     ax.axhline(chance, color=MUTED, lw=0.6, ls="--", zorder=1)
     ax.text(0.105, chance + 0.012, "chance", fontsize=5.6, color=MUTED, va="bottom")
+    # least-squares trend over all 31 targets, with Spearman rho and a project-level bootstrap
+    # interval (targets within a project are not independent)
+    from scipy import stats
+    b = np.polyfit(rel, y, 1)
+    xx = np.array([0.12, 0.98])
+    ax.plot(xx, np.polyval(b, xx), color=INK, lw=1.4, alpha=0.45, zorder=1)
+    rho, p_rho = stats.spearmanr(rel, y)
+    projects = np.array([r["project"] for r in rows])
+    groups = [np.flatnonzero(projects == q) for q in np.unique(projects)]
+    rng = np.random.default_rng(0)
+    boots = []
+    for _ in range(10000):
+        idx = np.concatenate([rng.choice(g, len(g)) for g in
+                              (groups[k] for k in rng.integers(0, len(groups), len(groups)))])
+        if np.ptp(rel[idx]) > 0 and np.ptp(y[idx]) > 0:
+            boots.append(stats.spearmanr(rel[idx], y[idx])[0])
+    lo_ci, hi_ci = np.percentile(boots, [2.5, 97.5])
+    ax.text(0.105, 0.03, f"trend over all {len(rows)} targets: Spearman ρ = {rho:+.2f} "
+            f"(p = {p_rho:.3f})\n95% CI {lo_ci:+.2f} to {hi_ci:+.2f}, bootstrap over the "
+            f"{len(groups)} projects", ha="left", va="bottom", fontsize=5.6, color=MUTED)
     order = sorted(range(len(rows)), key=lambda i: rows[i]["project"] in GROUPS)
     for i in order:
         p = rows[i]["project"]
@@ -128,6 +149,7 @@ def main() -> int:
     handles += [Line2D([], [], ls="", marker="o", color=OTHER, mec="white", ms=4.5,
                        label="Other targets (triangles: VBM)"),
                 Line2D([], [], color=MUTED, lw=0.6, label="range across the four methods"),
+                Line2D([], [], color=INK, lw=1.4, alpha=0.45, label="least-squares trend (all 31 targets)"),
                 Patch(facecolor=SHADE, edgecolor="none",
                       label="reliable but unpredicted (above-median reliability, "
                             "below-median identification)")]
