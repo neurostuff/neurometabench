@@ -106,6 +106,60 @@ text-to-map tools end-to-end and find [result] → the dataset and evaluation co
 Written as dataset description first, evaluation second. This is a data paper: the descriptives
 *are* a result.
 
+**Structure (author, 2026-10-09) — four sections.** The R-blocks further down are the source
+material and keep the numbers; this is how they are now arranged.
+
+**Section 1 — What is in NeuroMetaBench?** Composition (Methods Table 3 moves here or stays in
+Methods with a pointer) and the analysis-level unit (R1, R2's descriptive half: 49% of studies
+contribute > 1 analysis; a target uses a median 42% of its project's pool).
+- Figure: distance map of the targets in brain space — how different the 31 reference maps are in
+  high-dimensional space, targets × topic. Existing candidates: `figure_target_structure` (block
+  matrix + study/analysis overlap) and the author's diagonal-distance figure; neither is yet a
+  topic-level embedding. Still to design.
+
+**Section 2 — How much selection does each meta-analysis need?**
+- *How reliable is each meta-analysis?* Split-half ceilings (R4b first bullet): mean 0.55,
+  median 0.63, 24 of 38 below 0.7, ρ = +0.79 with study count; the four degenerate SUD targets
+  at ≈ 0 are excluded on that basis (evaluation set: 35 selected → 31 evaluable).
+- *Selection dependence — the signal pooling misses.* 1 − min(1, pooled r² / ceiling), from the
+  project-pooled arm (R2's pooling half and its three caveats, which must travel with it) and
+  R4c (separability, the article-level arm, the annotated-only caveat). 17 of the 25 scoreable
+  targets sit at ≤ 0.01: most targets need no selection beyond the project; ER needs a lot
+  (0.27–0.64), EF flexibility and PS visuospatial some (0.31, 0.24).
+- Figure: reliability × selection dependence. Exists as panel a of `figure_difficulty_routes`
+  (coloured by separability); make it standalone.
+- R3 (re-estimation under one estimator) is a Methods / supplementary point, not a section.
+
+**Section 3 — Evaluating existing automated meta-analysis methods.** R4 (framing, query
+sensitivity) and R4d's method comparison: four methods, held-out Neurosynth, project-level CIs.
+- Figure: `figure_method_specificity`, three panels — a raw r², b identification, c sibling
+  discrimination. Residual r² stays in the tables and Methods, not the figure.
+- Message: raw r² separates the methods (five of six pairs differ) because it rewards sharing
+  the generic component; on picking out the correct reference and on telling a project's targets
+  apart, no pair differs after Holm, and every sibling interval includes chance.
+- Supplementary: `figure_reference_predictability` (per-reference rows) and
+  `figure_tool_vs_reliability` (author, 2026-10-09).
+
+**Section 4 — Identifiability × reliability: the hard cases.** R4d's second half; absorbs R5.
+- Figure: `figure_hard_cases` (reliability × identification; ER orange, cue reactivity magenta,
+  EF blue as the reliable-and-predicted comparison).
+- *Are the hard cases predicted by selection dependence?* Tested 2026-10-09 (n = 25 selected,
+  non-degenerate, non-umbrella; Spearman, partial on reliability by residualising ranks).
+  Identification falls with selection dependence once reliability is held fixed: partial
+  ρ = −0.49 (p = 0.012; raw ρ = −0.35, p = 0.086); with the article-arm loss, −0.41 (p = 0.041).
+  **It is emotion regulation again:** drop ER and it falls to −0.25 (n.s.); drop any other
+  project and it stays −0.41 to −0.61 (significant for six of the seven). Residual r² is
+  unrelated (partial −0.12, p = 0.57).
+- So the answer splits by mechanism. **ER's hard cases are selection-dependent** (maintain 0.64,
+  increase 0.52, decrease 0.27; article-arm loss 0.37–0.50) — consistent with "select the
+  contrast". **Cue reactivity's are not** (reward 0.00, natural 0.09): pooling the project
+  already recovers them, so their difficulty is the methods failing to separate paradigm
+  variants, not a selection problem in the data.
+- **Query caveat for cue reward:** its query is the bare paradigm name, "cue reactivity" — it
+  does not name reward — so its poor identification may be partly query underspecification.
+  Cue natural ("natural reward cue reactivity") is specific and still fails, which limits but
+  does not remove the concern. Say this in the text.
+
 **R1 — Composition of the benchmark.** The three-layer structure and the per-project table above.
 Domains, modalities, original methods, publication years. What is and is not available at each
 layer, stated plainly.
@@ -351,6 +405,53 @@ are hard for all of them. This is what makes it a *useful* benchmark rather than
   targets where unthresholded maps exist.
 
 ### Methods
+**Drafted by the author (2026-10-09); the draft lives outside this repo.** Checked against the
+code; corrections and fills for its placeholders:
+- **NiMARE version.** The draft says 0.21.0; this repo pins `nimare==0.2.1` with
+  `nilearn==0.10.1` (`pixi.toml`), and every reference map and score here came from that stack.
+  NiMARE master vs 0.2.1 gave r = 0.96 between maps, so state the version that produced the maps.
+- **Kernel and estimator.** MKDA density, NiMARE defaults, untuned: 10 mm binary sphere, the
+  maximum retained where spheres from one analysis overlap; approximate null; Benjamini–Hochberg
+  FDR, q = 0.05 (`scripts/nimads_meta.py`).
+- **Weighting.** Unit weights. Sample sizes are recorded in the NiMADS analysis metadata but are
+  not passed to the estimator (NiMARE reads them from the coordinates table, which has no
+  sample-size column), so every analysis is weighted equally as random-effects. Either state
+  this, or re-run with √n weights before release.
+- **Dependence.** The MKDA "experiment" is the analysis. Analyses from the same study are treated
+  as independent units, not grouped — relevant where studies contribute several analyses
+  (social 3.6, ER 2.8 per study). The draft's "[describe handling of dependence]" should say so.
+- **Space and grid.** MNI152 2 mm (91 × 109 × 91); Talairach coordinates converted by NiMARE on
+  conversion. Comparisons use the committed mask `data/brain_mask_mni152_2mm.nii.gz` (228,483
+  voxels), applied to every map; unmasked, 75% of the grid is out-of-brain zeros and inflates r²
+  by ~0.06–0.08 (`scripts/map_mask.py`).
+- **Maps retained.** Unthresholded z maps for every spatial comparison; FDR-corrected maps for
+  Dice and the inspection slices only.
+- **Automated methods.** The draft lists Neurosynth association only. The evaluation uses both
+  Neurosynth maps — association and uniformity — recomputed with MKDA chi-squared over the v7
+  corpus with every benchmark study removed first (435 of 1,033 benchmark PMIDs are in v7), i.e.
+  held out, not the website maps. Term choice per target in `data/neurosynth_terms.csv`
+  (unreviewed: 10 targets share a term with a sibling).
+- **Degenerate references.** The draft names three substance-use targets (cannabis, opioids,
+  stimulants); four are excluded — nicotine as well — because their split-half reliability is
+  ≈ 0, which is the stated criterion, not the absence of a significant source result.
+- **Evaluation set.** 38 annotated targets → 35 selected (the three cue-reactivity targets with
+  non-whole-brain coordinates are replaced by their whole-brain-only versions) → 31 evaluable
+  (four degenerate). Table 3's six cue-reactivity targets are therefore three in evaluation.
+- **Queries.** One query per target, fixed in `scripts/eval_text_to_map.py` and unchanged since
+  the evaluation was ported (commit 8bd5c1e); sensitivity in `results/query_sensitivity.csv`.
+  Whether they were fixed before any correspondence was seen is for the author to state — they
+  originate in the earlier autonima-results mapping, not in this repo.
+- **Metrics and aggregation.** r² (squared Pearson, in-mask); identification (share of the other
+  30 references beaten); sibling discrimination (share of own-project siblings beaten);
+  residual r² (each map residualised on its set's mean map) as a robustness score. Unweighted mean
+  over targets; 95% CIs from a cluster bootstrap over the 9 projects (10,000 draws); pairwise
+  method comparisons by exact sign-flip test on per-project mean differences, Holm-corrected
+  across the six pairs per score.
+- **Release blockers.** Five reference maps are stale (social others / soccomm / all, SUD
+  nicotine / opioids) and `analysis/` is gitignored, so 0 of 39 maps are tracked. Regenerate and
+  version them before the data-availability statement can name a release.
+
+Original outline items, kept:
 - Provenance and curation procedure per meta-analysis; how analyses and coordinates were
   extracted from author-supplied materials.
 - The NiMADS schema and how target assignment is encoded.
@@ -435,12 +536,18 @@ across project means when comparing tools.
 - **Fig 3** — Internal validity: pooled-all-analyses and random-subset arms vs expert reference,
   across 38 targets.
 - **Fig 4** — Tool comparison: *r*² per target per tool, with the internal arms as reference bands.
+**Main figures under the 2026-10-09 structure:** S1 target distance map (to design); S2
+reliability × selection dependence (standalone version of `figure_difficulty_routes` a); S3
+`figure_method_specificity` (raw r², identification, sibling discrimination); S4
+`figure_hard_cases`. **Supplementary:** `figure_reference_predictability`,
+`figure_tool_vs_reliability`, inspection slices, query sensitivity, reference contact sheet.
+
 - **Hard cases** — `figure_hard_cases` (R4d); reliability × identification, the reliable-but-
   unpredicted corner. **Preferred over tool-vs-reliability as the main tool figure** (author,
   2026-10-08).
-- **Method specificity / reference predictability** — `figure_method_specificity`,
-  `figure_reference_predictability` (R4d); supplementary.
-- **Tool vs reliability** — `figure_tool_vs_reliability` (R4b); demoted to supplementary.
+- **Method specificity / reference predictability** — `figure_method_specificity` (main, S3),
+  `figure_reference_predictability` (supplementary) (R4d).
+- **Tool vs reliability** — `figure_tool_vs_reliability` (R4b); supplementary.
 - **Two routes** — `figure_difficulty_routes` (R4c).
 - **Target structure** — `figure_target_structure` (block matrix + study/analysis overlap panels).
 - **Inspection slices** — `inspection/inspection_slices.pdf`, thresholded axial slices for all

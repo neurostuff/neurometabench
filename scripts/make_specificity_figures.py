@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Figures for scripts/eval_specificity.py: which method wins, and which references are predictable.
 
-figure_method_specificity    one panel per score (raw r2, residual r2, identification, sibling
-                             discrimination); each method's mean over the 31 targets with its 95%
+figure_method_specificity    one panel per score (raw r2, identification, sibling
+                             discrimination; residual r2 stays in the tables, not the figure); each method's mean over the 31 targets with its 95%
                              cluster-bootstrap CI over projects. Brackets mark pairs that differ
                              after Holm correction (exact sign-flip test over the 9 projects).
-                             The story is the contrast between panels a and b: raw r2 separates
-                             the methods, but once each map's projection onto its set's mean map
-                             is removed only Neurosynth uniformity > association survives.
+                             The story is the contrast between panel a and panels b-c: raw r2
+                             separates the methods (it rewards sharing the generic component),
+                             but on picking out the correct reference, or telling apart one
+                             project's targets, no pair differs after correction.
 
 figure_reference_predictability   one row per reference, sorted by residual r2 averaged over the
                              four methods. Small open marks are the individual methods, the
@@ -32,7 +33,6 @@ SHORT = {"NeuroQuery": "NQ", "NeuroVLM": "NVLM", "Neurosynth association": "NS a
 MARKERS = {"NeuroQuery": "o", "NeuroVLM": "s", "Neurosynth association": "D",
            "Neurosynth uniformity": "^"}
 SCORES = (("raw_r2", "Raw $r^2$\n(against own reference)", None),
-          ("residual_r2", "Residual $r^2$\n(shared mean map removed)", None),
           ("identification", "Identification\n(rank among 31 references)", 0.5),
           ("sibling_win", "Sibling discrimination\n(beats own-project siblings)", 0.5))
 HIGHLIGHT = {"executive_function": ("Executive function", "#0072B2"),
@@ -73,11 +73,11 @@ def method_figure(plt):
         if float(r["p_holm"]) < 0.05:
             pairs[r["score"]].append(r)
 
-    fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.5), sharey=True,
+    fig, axes = plt.subplots(1, len(SCORES), figsize=(6.0, 2.5), sharey=True,
                              gridspec_kw=dict(wspace=0.12, left=0.13, right=0.99,
                                               top=0.80, bottom=0.22))
     ys = np.arange(len(METHODS))[::-1]
-    for ax, (score, title, chance), letter in zip(axes, SCORES, "abcd"):
+    for ax, (score, title, chance), letter in zip(axes, SCORES, "abc"):
         hi_x = 0.0
         for y, m in zip(ys, METHODS):
             r = summ[score][m]
@@ -112,7 +112,7 @@ def method_figure(plt):
         ax.text(-0.02, 1.13, letter, transform=ax.transAxes,
                 ha="right", va="bottom", fontweight="bold", fontsize=8)
         ax.tick_params(axis="y", length=0)
-    fig.text(0.13, 0.03, "Mean over 31 targets; bars are 95% cluster-bootstrap CIs over the 9 "
+    fig.text(0.13, 0.03, "Mean over 31 targets (30 with siblings in c); bars are 95% cluster-bootstrap CIs over the 9 "
              "projects; brackets join pairs that differ after Holm correction (p < 0.05).",
              fontsize=5.6, color=MUTED, ha="left")
     return fig
