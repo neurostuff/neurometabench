@@ -112,6 +112,36 @@ material and keep the numbers; this is how they are now arranged.
 **Section 1 — What is in NeuroMetaBench?** Composition (Methods Table 3 moves here or stays in
 Methods with a pointer) and the analysis-level unit (R1, R2's descriptive half: 49% of studies
 contribute > 1 analysis; a target uses a median 42% of its project's pool).
+- *Study overlap between sibling targets* (`scripts/describe_target_overlap.py`, 2026-10-09;
+  35 selected targets, umbrella targets kept out of the project means because they contain their
+  siblings by construction). Projects range from one literature split into sub-questions to one
+  literature per sub-target:
+
+  | project | non-umbrella pairs | study Jaccard, mean (range) | overlap coef. | analysis Jaccard | studies in > 1 target |
+  |---|---|---|---|---|---|
+  | Emotion regulation | 6 | 0.47 (0.18–0.98) | 0.91 | 0.16 | 98% |
+  | Dementia | 3 | 0.45 (0.21–0.58) | 0.69 | 0.44 | 83% |
+  | Cue reactivity | 3 | 0.35 (0.02–0.71) | 0.69 | 0.33 | 100% |
+  | Social cognition | 6 | 0.10 (0.03–0.25) | 0.27 | 0.08 | 34% |
+  | Problem solving | 6 | 0.07 (0.01–0.15) | 0.19 | 0.06 | 18% |
+  | Executive function | 3 | 0.01 (0.00–0.02) | 0.04 | 0.00 | 2% |
+  | VBM of substance use | 10 | 0.01 (0.00–0.04) | 0.02 | 0.00 | 3% |
+  | Decision making | 3 | 0.00 | 0.00 | 0.00 | 0% |
+
+  (VBM of PTSD has one target.) Overlap coefficient = shared / smaller target, which Jaccard
+  hides when targets differ in size.
+- What the rows mean: **emotion regulation** is one literature split by contrast — decrease and
+  maintain share 55 of maintain's 59 studies but no analyses. **Cue reactivity is nested, not
+  parallel**: the reward target contains every drug and natural study (overlap 1.0) while drug and
+  natural share 3; reward sits just below the umbrella threshold (80% of analyses). **Problem
+  solving's** calculation / word problems / visuospatial are near-disjoint and demand draws on all
+  three. **Dementia's** decrease target contains most of functional and structural.
+  **Executive function, VBM of substance use and decision making** assemble each target from its
+  own papers.
+- **Consequence for Section 4:** the cue-reactivity "siblings at chance" result has to be read
+  against this nesting — the reward reference is a superset of drug and natural, so its map is
+  expected to resemble theirs. Do not present cue reactivity as parallel paradigm variants.
+
 - Figure: distance map of the targets in brain space — how different the 31 reference maps are in
   high-dimensional space, targets × topic. Existing candidates: `figure_target_structure` (block
   matrix + study/analysis overlap) and the author's diagonal-distance figure; neither is yet a
