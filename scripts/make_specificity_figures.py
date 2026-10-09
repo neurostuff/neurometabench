@@ -112,9 +112,6 @@ def method_figure(plt):
         ax.text(-0.02, 1.13, letter, transform=ax.transAxes,
                 ha="right", va="bottom", fontweight="bold", fontsize=8)
         ax.tick_params(axis="y", length=0)
-    fig.text(0.13, 0.03, "Mean over 31 targets (30 with siblings in c); bars are 95% cluster-bootstrap CIs over the 9 "
-             "projects; brackets join pairs that differ after Holm correction (p < 0.05).",
-             fontsize=5.6, color=MUTED, ha="left")
     return fig
 
 

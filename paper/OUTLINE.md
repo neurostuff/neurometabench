@@ -563,20 +563,14 @@ across project means when comparing tools.
   the data anyway).
 - Proposing a new method.
 
-## Figures (target: 4 main + 2 supplementary)
+## Figures
 
-- **Fig 1** — Benchmark schematic: the three layers, and one worked example showing a paper
-  fanning out into several analyses assigned to different targets. This is the argument in a
-  picture and is worth real effort.
-- **Fig 2** — Composition: studies/analyses/coordinates per project, analyses-per-study
-  distribution, selected-fraction per target.
-- **Fig 3** — Internal validity: pooled-all-analyses and random-subset arms vs expert reference,
-  across 38 targets.
-- **Fig 4** — Tool comparison: *r*² per target per tool, with the internal arms as reference bands.
+No schematic figure (author, 2026-10-09); figures are numbered from 1.
+
 **Figures as referenced in the author's Results draft (2026-10-09; text in
-`paper/RESULTS_DRAFT.md`):** Fig 2 `figure_target_overlap` (study × analysis overlap of sibling
-pairs); Fig 3 `figure_target_map_embedding` (MDS of the 31 reference maps); Fig 4
-`figure_method_specificity` (raw r², identification, sibling discrimination); Fig 5
+`paper/RESULTS_DRAFT.md`):** Fig 1 `figure_target_overlap` (study × analysis overlap of sibling
+pairs); Fig 2 `figure_target_map_embedding` (MDS of the 31 reference maps); Fig 3
+`figure_method_specificity` (raw r², identification, sibling discrimination); Fig 4
 `figure_hard_cases` (reliability × identification, with trend and project-bootstrap CI). Every
 other figure was moved to `results/figures/unused/` (scripts kept; re-running one writes it back
 to `results/figures/`).

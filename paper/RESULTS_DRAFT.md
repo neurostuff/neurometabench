@@ -47,7 +47,7 @@ To characterize how the meta-analytic targets were composed, we computed, for ev
 at least two targets, the overlap between each pair of sibling targets in the studies they draw
 on and in the individual analyses they use (Jaccard index; umbrella targets containing ≥ 95% of
 their project's analyses are excluded because they contain their siblings by construction;
-Figure 2). This revealed wide differences in how the original authors constructed their
+Figure 1). This revealed wide differences in how the original authors constructed their
 meta-analyses. At one extreme, emotion regulation showed high study-level but low
 analysis-level overlap (mean study Jaccard 0.47, analysis Jaccard 0.16), and 98% of its studies
 contributed analyses to more than one target. The decrease and maintain targets, for example,
@@ -61,7 +61,7 @@ drug class. Social cognition and problem solving fell between (mean study Jaccar
 while dementia and cue reactivity shared studies and analyses alike — in cue reactivity because
 the reward-cue target contains every study of the drug-cue and natural-cue targets.
 
-Across projects, the reference maps covered a wide range of brain responses (Figure 3). Maps from
+Across projects, the reference maps covered a wide range of brain responses (Figure 2). Maps from
 the same project were more similar to each other than to maps from other projects (mean
 voxelwise correlation 0.60 within projects, 0.21 between), so the benchmark spans distinct
 regions of map space rather than variants of a single generic map. Executive function, problem
@@ -80,7 +80,7 @@ projects: the 35 selected targets less four substance-use references whose split
 reliability is near zero. Every method produced a map for all 31 targets.
 
 Across the evaluated targets, automated maps generally showed limited spatial correspondence
-with the expert references (Figure 4). The primary metric, squared voxelwise correlation within
+with the expert references (Figure 3). The primary metric, squared voxelwise correlation within
 a common brain mask, averaged 0.071 for Neurosynth association, 0.093 for NeuroQuery, 0.146 for
 NeuroVLM and 0.275 for Neurosynth uniformity (95% CIs from a bootstrap over projects: 0.026–0.131,
 0.028–0.165, 0.070–0.216 and 0.173–0.360). We characterize this as limited relative to the
@@ -102,7 +102,7 @@ study retrieval, contrast selection, query interpretation or map estimation. Dis
 these contributions requires comparison of intermediate evidence decisions as well as the final
 maps.
 
-How well a reference was identified depended partly on how reproducible it was (Figure 5). We
+How well a reference was identified depended partly on how reproducible it was (Figure 4). We
 estimated each reference's reliability by splitting its contributing studies into two halves,
 re-estimating each half and correlating the two maps (ten random splits, Spearman–Brown
 corrected). Identification, averaged over the four methods, rose with reliability (Spearman
@@ -118,7 +118,7 @@ analyses, not only articles, can be tested.
 
 ## Figure captions
 
-**Figure 2. Study and analysis overlap between sibling targets.** Each point is one pair of
+**Figure 1. Study and analysis overlap between sibling targets.** Each point is one pair of
 targets from the same project; x, the Jaccard overlap of the studies the two targets draw on;
 y, the Jaccard overlap of the analyses they use. Colour indicates project. On the dashed
 diagonal, a pair shares studies and analyses equally; below it, the two targets take different
@@ -127,7 +127,7 @@ because they contain their siblings by construction; VBM of PTSD has a single ta
 from executive function, decision making and VBM of substance use lies at the origin. Pairs:
 selected targets, n = 40.
 
-**Figure 3. Reference maps in brain-map space.** Each point is one of the 31 evaluable reference
+**Figure 2. Reference maps in brain-map space.** Each point is one of the 31 evaluable reference
 maps, coloured by project and placed by metric multidimensional scaling of the correlation
 distance (1 − r) between unthresholded maps within the brain mask. Distances between points
 approximate distances between maps; axes have no units. Multidimensional scaling was preferred
@@ -135,7 +135,7 @@ to t-SNE because it preserves the global arrangement of the 31 maps (Shepard cor
 versus 0.67–0.77 for t-SNE across perplexities 5–12) while keeping local neighbourhoods
 comparably well. Maps correlate 0.60 on average within a project and 0.21 between projects.
 
-**Figure 4. Performance of automated methods against expert references.** Means over the 31
+**Figure 3. Performance of automated methods against expert references.** Means over the 31
 evaluable targets (30 for panel c, which requires a sibling) for Neurosynth association,
 NeuroQuery, NeuroVLM and Neurosynth uniformity; bars are 95% confidence intervals from a cluster
 bootstrap over the nine projects (10,000 draws). (a) Squared voxelwise correlation with the
@@ -145,7 +145,7 @@ share restricted to the target's siblings within its project. Dashed lines mark 
 Brackets join pairs of methods that differ after Holm correction (exact sign-flip test on
 per-project mean differences).
 
-**Figure 5. Reference reliability and identification.** Each point is one evaluable target;
+**Figure 4. Reference reliability and identification.** Each point is one evaluable target;
 x, split-half reliability of its reference; y, identification averaged over the four methods,
 with the vertical line spanning the four methods. The solid line is the least-squares trend over
 all 31 targets (Spearman ρ = 0.50, p = 0.004; 95% CI −0.07 to 0.87 from a bootstrap over
