@@ -12,11 +12,12 @@ over the 31 targets), so difficulty is a property of the target, not of one tool
 limited to references with split-half reliability of at least 0.5, so every hard case shown is a
 reproducible reference, not a noisy one.
 
-PANEL B -- one of those reliable hard cases, emotion regulation decrease. Its reference map;
-NeuroQuery's map for the target's query; and the reference that map most resembles (executive
-function, all). Each glass brain shows the map's top 5% of in-mask voxels (positive values), so
-maps on different scales are comparable; r values are voxelwise correlations of the
-unthresholded maps inside the brain mask.
+PANELS B AND C -- two reliable hard cases: emotion regulation decrease and cue reactivity
+reward. For each, chosen by one rule: the reference map; the map from the method that identifies
+it worst (lowest identification); and the other reference that method's map correlates with
+most -- the reference it is mistaken for. Each glass brain shows the map's top 5% of in-mask
+voxels (positive values), so maps on different scales are comparable; r values are voxelwise
+correlations of the unthresholded maps inside the brain mask.
 """
 
 from __future__ import annotations
@@ -41,8 +42,8 @@ MARKERS = {"NeuroQuery": "o", "NeuroVLM": "s", "Neurosynth association": "D",
            "Neurosynth uniformity": "^"}
 SHORT = {"NeuroQuery": "NQ", "NeuroVLM": "NVLM", "Neurosynth association": "NS assoc",
          "Neurosynth uniformity": "NS unif"}
-EXEMPLAR = ("emotion_regulation_2022", "decrease")
-CONFUSED_WITH = ("executive_function", "all")
+EXEMPLARS = (("emotion_regulation_2022", "decrease"),
+             ("cue_reactivity", "1_reward_neutral_2020_wbonly"))
 TOP_FRACTION = 0.05
 MIN_RELIABILITY = 0.5     # rows shown: references at least this reliable (scores are unchanged)
 
@@ -59,28 +60,38 @@ def profile_data():
     return keys, ident, mean, rel
 
 
-def exemplar_maps():
+def exemplar_maps(target, ident):
+    """Reference, worst method's map, and the other reference that map resembles most."""
     import nibabel as nib
     from nilearn.image import resample_to_img
     E._RESAMPLE_PARAMS = set(inspect.signature(resample_to_img).parameters)
     ev = {(r["project"], r["target"]): r
           for r in csv.DictReader(open(REPO / "results" / "text_to_map_baselines.csv"))}
-    ref_img = nib.load(str(E.reference_dir(*EXEMPLAR) / "z.nii.gz"))
+    n_studies = {(r["project"], r["target"]): int(r["n_studies"])
+                 for r in csv.DictReader(open(REPO / "results" / "pooled_vs_overlap.csv"))}
+    ref_img = nib.load(str(E.reference_dir(*target) / "z.nii.gz"))
     brain = np.asarray(E.resample(nib.load(str(REPO / "data" / "brain_mask_mni152_2mm.nii.gz")),
                                   ref_img).dataobj) > 0.5
-    imgs = {"ref": ref_img,
-            "tool": E.resample(nib.load(str(S.method_path("NeuroQuery", *EXEMPLAR, ""))), ref_img),
-            "other": nib.load(str(E.reference_dir(*CONFUSED_WITH) / "z.nii.gz"))}
-    arr = {k: np.nan_to_num(np.asarray(v.dataobj, dtype=float)) for k, v in imgs.items()}
-    r = lambda a, b: float(np.corrcoef(arr[a][brain], arr[b][brain])[0, 1])
-    stats = {"tool_ref": r("tool", "ref"), "tool_other": r("tool", "other")}
+    load = lambda img: np.nan_to_num(np.asarray(E.resample(img, ref_img).dataobj, dtype=float))
+    method = min(ident[target], key=ident[target].get)
+    term = ev[target]["neurosynth_term"]
+    tool = load(nib.load(str(S.method_path(method, *target, term))))
+    others = {k: load(nib.load(str(E.reference_dir(*k) / "z.nii.gz")))
+              for k in ident if k != target}
+    r = lambda a, b: float(np.corrcoef(a[brain], b[brain])[0, 1])
+    closest = max(others, key=lambda k: r(tool, others[k]))
+    arr = {"ref": load(ref_img), "tool": tool, "other": others[closest]}
     shown = {}
     for k, a in arr.items():
         pos = np.where(brain, np.clip(a, 0, None), 0.0)
         thr = np.quantile(a[brain], 1 - TOP_FRACTION)
         shown[k] = (nib.Nifti1Image(pos.astype(np.float32), ref_img.affine), thr,
                     np.quantile(pos[brain & (pos > thr)], 0.99))
-    return shown, stats, ev[EXEMPLAR]["query"]
+    query = (f"term \u201c{term}\u201d" if method.startswith("Neurosynth")
+             else f"\u201c{ev[target]['query']}\u201d")
+    return dict(shown=shown, method=method, query=query, closest=closest,
+                ident=ident[target][method], n_studies=n_studies[target],
+                tool_ref=r(tool, arr["ref"]), tool_other=r(tool, arr["other"]))
 
 
 def main() -> int:
@@ -99,8 +110,8 @@ def main() -> int:
     n = len(keys)
     ys = np.arange(n)[::-1]                                # hardest at the top
 
-    fig = plt.figure(figsize=(6.6, 6.2))
-    left = fig.add_gridspec(1, 1, left=0.19, right=0.56, top=0.93, bottom=0.11)
+    fig = plt.figure(figsize=(8.8, 6.2))
+    left = fig.add_gridspec(1, 1, left=0.145, right=0.42, top=0.93, bottom=0.11)
     ax_id = fig.add_subplot(left[0])
 
     # panel a: identification by four methods
@@ -121,7 +132,7 @@ def main() -> int:
     ax_id.set_yticks(ys, [f"{P.PROJECTS[k[0]][1]} · {P.target_label(*k)}" for k in keys])
     for tick, k in zip(ax_id.get_yticklabels(), keys):
         tick.set_color(P.colour(k[0]))
-        if k == EXEMPLAR:
+        if k in EXEMPLARS:
             tick.set_fontweight("bold")
     ax_id.tick_params(axis="y", length=0)
     ax_id.set_ylim(-0.7, n - 0.3)
@@ -141,32 +152,42 @@ def main() -> int:
     fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.01, 0.0), ncol=5,
                frameon=False, fontsize=5.8, handletextpad=0.2, columnspacing=0.9)
 
-    # panel b: the exemplar
-    shown, stats, query = exemplar_maps()
+    # panels b and c: two reliable hard cases
     cmap = LinearSegmentedColormap.from_list("ramp", RAMP)
-    er_c, ef_c = P.colour(EXEMPLAR[0]), P.colour(CONFUSED_WITH[0])
-    rows = (("ref", f"ER · decrease reference\n86 studies, reliability {rel[EXEMPLAR]:.2f}", er_c),
-            ("tool", f"NeuroQuery, “{query}”\nr = {stats['tool_ref']:+.2f} with the reference",
-             INK),
-            ("other", f"EF · all reference\nr = {stats['tool_other']:+.2f} with the "
-                      f"NeuroQuery map", ef_c))
-    right = fig.add_gridspec(3, 1, left=0.61, right=0.995, top=0.90, bottom=0.11, hspace=0.45)
-    for i, (key, title, colour) in enumerate(rows):
-        ax = fig.add_subplot(right[i])
-        ax.axis("off")
-        img, thr, vmax = shown[key]
-        plotting.plot_glass_brain(img, display_mode="ortho", threshold=thr, vmax=vmax,
-                                  cmap=cmap, plot_abs=False, colorbar=False, axes=ax,
-                                  annotate=False, black_bg=False, alpha=0.35)
-        ax.set_title(title, fontsize=6.0, loc="left", pad=2, color=colour)
-    fig.text(0.61, 0.955, "b  A reliable reference mapped elsewhere", fontsize=7,
-             fontweight="bold", ha="left", va="bottom")
+    summary = {}
+    for col, (target, letter) in enumerate(zip(EXEMPLARS, "bc")):
+        ex = exemplar_maps(target, ident)
+        summary[target] = {k: ex[k] for k in ("method", "closest", "ident", "tool_ref",
+                                              "tool_other")}
+        name = f"{P.PROJECTS[target[0]][1]} \u00b7 {P.target_label(*target)}"
+        other = f"{P.PROJECTS[ex['closest'][0]][1]} \u00b7 {P.target_label(*ex['closest'])}"
+        rows = (("ref", f"{name} reference\n{ex['n_studies']} studies, reliability "
+                        f"{rel[target]:.2f}", P.colour(target[0])),
+                ("tool", f"{ex['method']}, {ex['query']}\nr = {ex['tool_ref']:+.2f} with the "
+                         f"reference", INK),
+                ("other", f"{other} reference\nr = {ex['tool_other']:+.2f} with the "
+                          f"{ex['method']} map", P.colour(ex["closest"][0])))
+        x0 = 0.455 + col * 0.275
+        grid = fig.add_gridspec(3, 1, left=x0, right=x0 + 0.255, top=0.90, bottom=0.11,
+                                hspace=0.45)
+        for i, (key, title, colour) in enumerate(rows):
+            ax = fig.add_subplot(grid[i])
+            ax.axis("off")
+            img, thr, vmax = ex["shown"][key]
+            plotting.plot_glass_brain(img, display_mode="ortho", threshold=thr, vmax=vmax,
+                                      cmap=cmap, plot_abs=False, colorbar=False, axes=ax,
+                                      annotate=False, black_bg=False, alpha=0.35)
+            ax.set_title(title, fontsize=5.8, loc="left", pad=2, color=colour)
+        fig.text(x0, 0.955, f"{letter}  {name}", fontsize=7, fontweight="bold", ha="left",
+                 va="bottom")
 
     out = REPO / "results" / "figures"
     for ext in ("pdf", "png"):
         fig.savefig(out / f"figure_difficulty_profile.{ext}", dpi=400, bbox_inches="tight",
                     facecolor="white")
-    print(f"  wrote results/figures/figure_difficulty_profile.{{pdf,png}} {stats}")
+    print(f"  wrote results/figures/figure_difficulty_profile.{{pdf,png}}")
+    for t, v in summary.items():
+        print(f"    {t}: {v}")
     return 0
 
 
