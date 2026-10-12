@@ -146,25 +146,23 @@ Brackets join pairs of methods that differ after Holm correction (exact sign-fli
 per-project mean differences).
 
 **Figure 4. Reliable references that automated methods fail to identify.** (a) Identification
-of each reference by four automated methods: the share of the other references that a method's
-map correlates with less than with the correct reference (0.5, dashed line, is chance; 1 means
-the method's map is closer to its own reference than to any other). Catch-all targets that pool
-their siblings (executive function all, social all, problem solving global, dementia all,
-substance-use all drug classes, and cue reactivity reward, which contains every drug- and
-natural-cue study) are excluded, leaving 25 references; identification is computed among
-these. Open symbols are the individual methods — NeuroQuery (circle), NeuroVLM (square), and
-Neurosynth association (diamond) and uniformity (triangle), both recomputed with every
-benchmark study removed from the Neurosynth corpus — and the filled symbol is their mean;
-colour indicates project. Rows show the 13 references with split-half reliability of at least
-0.6, hardest first. The methods largely agree on which references are hard (Kendall's W = 0.70
-across the 25). (b, c) Two reliable references, each shown with NeuroQuery's map for the
-target's query and with the other reference that NeuroQuery map correlates with most. (b)
-Emotion regulation decrease (86 studies, reliability 0.84): NeuroQuery's map for "decreasing
+of each reference by four automated methods: the share of the other 24 references that a
+method's map correlates with less than with the correct reference (dashed line, chance = 0.5).
+Open symbols show NeuroQuery (circle), NeuroVLM (square), Neurosynth association (diamond) and
+Neurosynth uniformity (triangle); both Neurosynth maps were recomputed with all benchmark
+studies removed from the corpus. Filled symbols show the mean across methods; colour indicates
+project. Catch-all targets that pool their siblings (executive function all, social all,
+problem solving global, dementia all, substance use all drug classes and cue reactivity reward)
+were excluded, leaving 25 references among which identification was computed. Rows show the 13
+references with split-half reliability ≥ 0.6, ordered from hardest to easiest. Methods largely
+agree on which references are hard (Kendall's W = 0.70). (b, c) Two reliable references shown
+with NeuroQuery's map for the target's query and the other reference that map most resembles.
+(b) Emotion regulation decrease (86 studies, reliability 0.84). NeuroQuery's map for "decreasing
 negative emotion" correlates r = 0.07 with the reference but r = 0.31 with the executive
-function working memory reference, and is closer to its own reference than to only 2 of the
-other 24. (c) Cue reactivity natural cues, the least well identified cue-reactivity target
-(50 studies, reliability 0.72): NeuroQuery's map for "natural reward cue reactivity" correlates
-r = 0.21 with the reference and r = 0.34 with the drug-cue reference; it beats 20 of the other
-24, so the error is confusion with its sibling rather than with another topic. Glass brains show
-each map's top 5% of in-brain voxels (positive values only), so maps on different scales are
-comparable; correlations are between the unthresholded maps within the brain mask.
+function working memory reference; it is closer to its own reference than to only 2 of the 24
+others. (c) Cue reactivity natural cues, the least well identified cue reactivity target
+(50 studies, reliability 0.72). NeuroQuery's map for "natural reward cue reactivity" correlates
+r = 0.21 with the reference and r = 0.34 with the drug cue reference; it outranks 20 of the 24
+others, so the error is confusion with a sibling contrast rather than with another topic. Glass
+brains show the top 5% of positive in-brain voxels of each map; correlations were computed
+between unthresholded maps within the brain mask.
