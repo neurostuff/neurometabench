@@ -116,9 +116,12 @@ def target_studies(studyset, annotation: dict, column: str) -> dict[str, list[st
     if not ids:
         return {}
     sliced = studyset.slice(analyses=ids)
+    # NiMARE >= 0.21 returns a view whose .studies still lists the parent's analyses; keep only
+    # the selected ones (a no-op under 0.2.1, which returns a copy)
+    selected = set(ids)
     out: dict[str, list[str]] = {}
     for s in sliced.studies:
-        valid = [a.id for a in s.analyses if _has_valid_coordinates(a)]
+        valid = [a.id for a in s.analyses if a.id in selected and _has_valid_coordinates(a)]
         if valid:
             out[s.id] = valid
     return out
