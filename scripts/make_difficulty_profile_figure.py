@@ -106,29 +106,29 @@ def main(argv=None) -> int:
     from matplotlib.lines import Line2D
     from nilearn import plotting
 
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 6.5, "axes.linewidth": 0.5,
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.5, "axes.linewidth": 0.8,
                          "text.color": INK, "axes.labelcolor": INK,
                          "xtick.color": MUTED, "ytick.color": INK,
-                         "xtick.labelsize": 5.8, "ytick.labelsize": 6.0})
+                         "xtick.labelsize": 7.5, "ytick.labelsize": 8.0})
     keys, ident, mean, rel = profile_data()
     n = len(keys)
     ys = np.arange(n)[::-1]                                # hardest at the top
 
-    fig = plt.figure(figsize=(8.8, 6.2))
-    left = fig.add_gridspec(1, 1, left=0.145, right=0.42, top=0.93, bottom=0.11)
+    fig = plt.figure(figsize=(9.6, 4.6))
+    left = fig.add_gridspec(1, 1, left=0.15, right=0.42, top=0.92, bottom=0.16)
     ax_id = fig.add_subplot(left[0])
 
     # panel a: identification by four methods
-    ax_id.axvline(0.5, color=MUTED, lw=0.7, ls="--", zorder=1)
-    ax_id.text(0.515, n - 0.35, "chance", fontsize=5.6, color=MUTED, va="bottom")
+    ax_id.axvline(0.5, color=MUTED, lw=1.1, ls="--", zorder=1)
+    ax_id.text(0.515, n - 0.45, "chance", fontsize=7.5, color=MUTED, va="bottom")
     for y, k in zip(ys, keys):
         c = P.colour(k[0])
         vals = list(ident[k].values())
-        ax_id.plot([min(vals), max(vals)], [y, y], color=c, lw=0.6, alpha=0.45, zorder=1)
+        ax_id.plot([min(vals), max(vals)], [y, y], color=c, lw=1.4, alpha=0.5, zorder=1)
         for m, v in ident[k].items():
-            ax_id.scatter([v], [y], s=9, marker=MARKERS[m], facecolors="none", edgecolors=c,
-                          linewidths=0.5, alpha=0.8, zorder=2)
-        ax_id.scatter([mean[k]], [y], s=26, color=c, marker=P.marker(k[0]),
+            ax_id.scatter([v], [y], s=24, marker=MARKERS[m], facecolors="none", edgecolors=c,
+                          linewidths=1.0, alpha=0.85, zorder=2)
+        ax_id.scatter([mean[k]], [y], s=60, color=c, marker=P.marker(k[0]),
                       edgecolors="white", linewidths=0.5, zorder=3)
     ax_id.set_xlim(0, 1.03)
     ax_id.set_xlabel("Identification (share of other references beaten)\n"
@@ -140,21 +140,21 @@ def main(argv=None) -> int:
             tick.set_fontweight("bold")
     ax_id.tick_params(axis="y", length=0)
     ax_id.set_ylim(-0.7, n - 0.3)
-    ax_id.set_title("a  Identification by four methods", loc="left", fontsize=7,
+    ax_id.set_title("a  Identification by four methods", loc="left", fontsize=9.5,
                     fontweight="bold", x=-0.45)
     for ax in (ax_id,):
-        ax.grid(axis="x", alpha=0.25, lw=0.4)
+        ax.grid(axis="x", alpha=0.3, lw=0.6)
         ax.set_axisbelow(True)
         for sp in ("top", "right", "left"):
             ax.spines[sp].set_visible(False)
         ax.spines["bottom"].set_color(RULE)
 
-    handles = [Line2D([], [], ls="", marker=MARKERS[m], mfc="none", mec=MUTED, ms=3.6,
+    handles = [Line2D([], [], ls="", marker=MARKERS[m], mfc="none", mec=MUTED, ms=5.5, mew=1.0,
                       label=SHORT[m]) for m in MARKERS]
-    handles.append(Line2D([], [], ls="", marker="o", color=MUTED, mec="white", ms=4.5,
+    handles.append(Line2D([], [], ls="", marker="o", color=MUTED, mec="white", ms=7,
                           label="mean"))
-    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.01, 0.0), ncol=5,
-               frameon=False, fontsize=5.8, handletextpad=0.2, columnspacing=0.9)
+    fig.legend(handles=handles, loc="lower left", bbox_to_anchor=(0.01, -0.045), ncol=5,
+               frameon=False, fontsize=7.5, handletextpad=0.2, columnspacing=1.0)
 
     # panels b and c: two reliable hard cases
     cmap = LinearSegmentedColormap.from_list("ramp", RAMP)
@@ -172,8 +172,8 @@ def main(argv=None) -> int:
                 ("other", f"{other} reference\nr = {ex['tool_other']:+.2f} with the "
                           f"{ex['method']} map", P.colour(ex["closest"][0])))
         x0 = 0.455 + col * 0.275
-        grid = fig.add_gridspec(3, 1, left=x0, right=x0 + 0.255, top=0.90, bottom=0.11,
-                                hspace=0.45)
+        grid = fig.add_gridspec(3, 1, left=x0, right=x0 + 0.255, top=0.86, bottom=0.03,
+                                hspace=0.55)
         for i, (key, title, colour) in enumerate(rows):
             ax = fig.add_subplot(grid[i])
             ax.axis("off")
@@ -181,8 +181,8 @@ def main(argv=None) -> int:
             plotting.plot_glass_brain(img, display_mode="ortho", threshold=thr, vmax=vmax,
                                       cmap=cmap, plot_abs=False, colorbar=False, axes=ax,
                                       annotate=False, black_bg=False, alpha=0.35)
-            ax.set_title(title, fontsize=5.8, loc="left", pad=2, color=colour)
-        fig.text(x0, 0.955, f"{letter}  {name}", fontsize=7, fontweight="bold", ha="left",
+            ax.set_title(title, fontsize=7.5, loc="left", pad=2, color=colour)
+        fig.text(x0, 0.955, f"{letter}  {name}", fontsize=9.5, fontweight="bold", ha="left",
                  va="bottom")
 
     out = REPO / "results" / "figures"
