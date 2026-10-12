@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Figure: which references are hard for automated methods, and that the hard ones are not bad.
 
-PANEL A -- difficulty profile. One row per evaluable reference (31), hardest at the top, sorted
+PANEL A -- difficulty profile. One row per evaluable reference with split-half reliability of at
+least 0.5 (references below that are omitted as too noisy to call hard; each target is still
+scored against all 30 other references), hardest at the top, sorted
 by identification averaged over the four methods (the share of the other 30 references a
 method's map correlates with less than with the correct one; 0.5 is chance). Open marks are the
 individual methods, the filled dot their mean, coloured by project
@@ -44,6 +46,7 @@ SHORT = {"NeuroQuery": "NQ", "NeuroVLM": "NVLM", "Neurosynth association": "NS a
 EXEMPLAR = ("emotion_regulation_2022", "decrease")
 CONFUSED_WITH = ("executive_function", "all")
 TOP_FRACTION = 0.05
+MIN_RELIABILITY = 0.5     # rows shown: references at least this reliable (scores are unchanged)
 
 
 def profile_data():
@@ -52,7 +55,7 @@ def profile_data():
         ident[(r["project"], r["target"])][r["method"]] = float(r["identification"])
     rel = {(r["project"], r["target"]): float(r["reliability_mean"])
            for r in csv.DictReader(open(REPO / "results" / "reference_reliability.csv"))}
-    keys = list(ident)
+    keys = [k for k in ident if rel[k] >= MIN_RELIABILITY]
     mean = {k: np.mean(list(ident[k].values())) for k in keys}
     keys.sort(key=lambda k: mean[k])                       # hardest first
     return keys, ident, mean, rel
@@ -131,7 +134,7 @@ def main() -> int:
     ax_rel.set_xlim(0, 1)
     ax_rel.set_xticks([0, 0.5, 1], ["0", ".5", "1"])
     ax_rel.set_title("Reliability", fontsize=6.3, loc="left")
-    ax_rel.set_xlabel("split-half", color=MUTED, fontsize=5.8)
+    ax_rel.set_xlabel(f"split-half\n(only ≥ {MIN_RELIABILITY} shown)", color=MUTED, fontsize=5.8)
     ax_rel.tick_params(axis="y", left=False, labelleft=False)
     for ax in (ax_id, ax_rel):
         ax.grid(axis="x", alpha=0.25, lw=0.4)

@@ -9,7 +9,9 @@ correlates with less than with the target's own reference (0.5 is chance;
 results/specificity_scores.csv, scripts/eval_specificity.py). Open marks are the individual
 methods, the filled dot their mean, coloured by project (scripts/project_palette.py).
 
-A target has only one to four siblings, so a single method's score takes few values (with three
+Rows are limited to references with split-half reliability of at least 0.5; scores are
+unchanged, each target still being compared with all of its evaluable siblings, which the
+"sib." column counts. A target has only one to four siblings, so a single method's score takes few values (with three
 siblings: 0, 1/3, 2/3 or 1); the "sib." column gives the count. Siblings are the other evaluable
 targets of the project, umbrella targets included. Right column: split-half reliability, as in
 figure_difficulty_profile.
@@ -27,7 +29,8 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import project_palette as P  # noqa: E402
-from make_difficulty_profile_figure import INK, MARKERS, MUTED, RULE, SHORT  # noqa: E402
+from make_difficulty_profile_figure import (INK, MARKERS, MIN_RELIABILITY, MUTED,  # noqa: E402
+                                            RULE, SHORT)
 
 
 def main() -> int:
@@ -49,7 +52,8 @@ def main() -> int:
             sib[k][r["method"]] = float(r["sibling_win"])
     rel = {(r["project"], r["target"]): float(r["reliability_mean"])
            for r in csv.DictReader(open(REPO / "results" / "reference_reliability.csv"))}
-    keys = sorted(sib, key=lambda k: np.mean(list(sib[k].values())))   # hardest first
+    keys = sorted((k for k in sib if rel[k] >= MIN_RELIABILITY),
+                  key=lambda k: np.mean(list(sib[k].values())))   # hardest first
     n = len(keys)
     ys = np.arange(n)[::-1]
 
@@ -82,7 +86,8 @@ def main() -> int:
         tick.set_color(P.colour(k[0]))
     ax.tick_params(axis="y", length=0)
     ax.set_ylim(-0.7, n - 0.3)
-    ax.set_title("Sibling discrimination by four methods", loc="left", fontsize=7,
+    ax.set_title(f"Sibling discrimination (references with reliability ≥ {MIN_RELIABILITY})",
+                 loc="left", fontsize=7,
                  fontweight="bold", x=-0.55)
     ax_n.set_xlim(0, 1)
     ax_n.set_xticks([])
