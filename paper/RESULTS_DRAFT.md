@@ -145,14 +145,23 @@ share restricted to the target's siblings within its project. Dashed lines mark 
 Brackets join pairs of methods that differ after Holm correction (exact sign-flip test on
 per-project mean differences).
 
-**Figure 4. Reference reliability and identification.** Each point is one evaluable target;
-x, split-half reliability of its reference; y, identification averaged over the four methods,
-with the vertical line spanning the four methods. The solid line is the least-squares trend over
-all 31 targets (Spearman ρ = 0.50, p = 0.004; 95% CI −0.07 to 0.87 from a bootstrap over
-projects). Dotted lines mark the medians; the shaded region contains targets with above-median
-reliability and below-median identification. Emotion regulation (orange) is shown as an example
-of reliable references that differ only in the contrasts taken from shared studies; executive
-function (blue), as reliable references that are recovered. Cue reactivity (magenta) is
-highlighted because two of its targets fall in the shaded region, but its targets are nested —
-the reward-cue target contains the studies of the other two — so they are not independent
-sibling contrasts. Triangles, structural (VBM) targets.
+**Figure 4. Reliable references that automated methods fail to identify.** (a) Identification
+of each reference by four automated methods: the share of the other 30 evaluable references that
+a method's map correlates with less than with the correct reference (0.5, dashed line, is
+chance; 1 means the method's map is closer to its own reference than to any other). Open symbols
+are the individual methods — NeuroQuery (circle), NeuroVLM (square), and Neurosynth association
+(diamond) and uniformity (triangle), both recomputed with every benchmark study removed from the
+Neurosynth corpus — and the filled symbol is their mean; colour indicates project. Rows show the
+20 references with split-half reliability of at least 0.5, hardest first; every reference was
+scored against all 31. The methods largely agree on which references are hard (Kendall's
+W = 0.71 across all 31). (b, c) Two reliable references that are hard to identify, each shown
+with NeuroQuery's map for the target's query and with the other reference that NeuroQuery map
+correlates with most. (b) Emotion regulation decrease (86 studies, reliability 0.84):
+NeuroQuery's map for "decreasing negative emotion" correlates r = 0.07 with the reference but
+r = 0.32 with the combined executive function reference, and is closer to its own reference than
+to only 2 of the other 30. (c) Cue reactivity reward (160 studies, reliability 0.77):
+NeuroQuery's map for "cue reactivity" correlates r = 0.23 with the reference and r = 0.45 with
+the emotion regulation maintain reference; it still beats 26 of the other 30 references, so its
+closest match is wrong even though its overall ranking is high. Glass brains show each map's top
+5% of in-brain voxels (positive values only), so maps on different scales are comparable;
+correlations are between the unthresholded maps within the brain mask.
