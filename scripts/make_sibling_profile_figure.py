@@ -9,7 +9,7 @@ correlates with less than with the target's own reference (0.5 is chance;
 results/specificity_scores.csv, scripts/eval_specificity.py). Open marks are the individual
 methods, the filled dot their mean, coloured by project (scripts/project_palette.py).
 
-Rows are limited to references with split-half reliability of at least 0.5; scores are
+Rows are limited to references with split-half reliability of at least 0.6; scores are
 unchanged, each target still being compared with all of its evaluable siblings, which the
 "sib." column counts. A target has only one to four siblings, so a single method's score takes few values (with three
 siblings: 0, 1/3, 2/3 or 1); the "sib." column gives the count. Siblings are the other evaluable
