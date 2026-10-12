@@ -8,11 +8,9 @@ by identification averaged over the four methods (the share of the other 30 refe
 method's map correlates with less than with the correct one; 0.5 is chance). Open marks are the
 individual methods, the filled dot their mean, coloured by project
 (scripts/project_palette.py). The methods agree on which targets are hard (Kendall's W = 0.71
-over the 31 targets), so difficulty is a property of the target, not of one tool. The right
-column is each reference's split-half reliability (study-level halves, Spearman-Brown;
-results/reference_reliability.csv): some hard references are unreliable (decision-making adm,
-VBM of substance use alcohol, dementia functional), but others -- emotion regulation decrease and
-the cue-reactivity targets -- are as reliable as the references the methods recover.
+over the 31 targets), so difficulty is a property of the target, not of one tool. Rows are
+limited to references with split-half reliability of at least 0.5, so every hard case shown is a
+reproducible reference, not a noisy one.
 
 PANEL B -- one of those reliable hard cases, emotion regulation decrease. Its reference map;
 NeuroQuery's map for the target's query; and the reference that map most resembles (executive
@@ -101,11 +99,9 @@ def main() -> int:
     n = len(keys)
     ys = np.arange(n)[::-1]                                # hardest at the top
 
-    fig = plt.figure(figsize=(7.2, 6.2))
-    left = fig.add_gridspec(1, 2, left=0.19, right=0.60, top=0.93, bottom=0.11,
-                            width_ratios=(2.4, 0.8), wspace=0.10)
+    fig = plt.figure(figsize=(6.6, 6.2))
+    left = fig.add_gridspec(1, 1, left=0.19, right=0.56, top=0.93, bottom=0.11)
     ax_id = fig.add_subplot(left[0])
-    ax_rel = fig.add_subplot(left[1], sharey=ax_id)
 
     # panel a: identification by four methods
     ax_id.axvline(0.5, color=MUTED, lw=0.7, ls="--", zorder=1)
@@ -119,9 +115,9 @@ def main() -> int:
                           linewidths=0.5, alpha=0.8, zorder=2)
         ax_id.scatter([mean[k]], [y], s=26, color=c, marker=P.marker(k[0]),
                       edgecolors="white", linewidths=0.5, zorder=3)
-        ax_rel.barh(y, rel[k], height=0.62, color=c, alpha=0.75)
     ax_id.set_xlim(0, 1.03)
-    ax_id.set_xlabel("Identification\n(share of other references beaten)")
+    ax_id.set_xlabel("Identification (share of other references beaten)\n"
+                     f"references with split-half reliability ≥ {MIN_RELIABILITY}")
     ax_id.set_yticks(ys, [f"{P.PROJECTS[k[0]][1]} · {P.target_label(*k)}" for k in keys])
     for tick, k in zip(ax_id.get_yticklabels(), keys):
         tick.set_color(P.colour(k[0]))
@@ -131,12 +127,7 @@ def main() -> int:
     ax_id.set_ylim(-0.7, n - 0.3)
     ax_id.set_title("a  Identification by four methods", loc="left", fontsize=7,
                     fontweight="bold", x=-0.45)
-    ax_rel.set_xlim(0, 1)
-    ax_rel.set_xticks([0, 0.5, 1], ["0", ".5", "1"])
-    ax_rel.set_title("Reliability", fontsize=6.3, loc="left")
-    ax_rel.set_xlabel(f"split-half\n(only ≥ {MIN_RELIABILITY} shown)", color=MUTED, fontsize=5.8)
-    ax_rel.tick_params(axis="y", left=False, labelleft=False)
-    for ax in (ax_id, ax_rel):
+    for ax in (ax_id,):
         ax.grid(axis="x", alpha=0.25, lw=0.4)
         ax.set_axisbelow(True)
         for sp in ("top", "right", "left"):
@@ -159,7 +150,7 @@ def main() -> int:
              INK),
             ("other", f"EF · all reference\nr = {stats['tool_other']:+.2f} with the "
                       f"NeuroQuery map", ef_c))
-    right = fig.add_gridspec(3, 1, left=0.64, right=0.995, top=0.90, bottom=0.11, hspace=0.45)
+    right = fig.add_gridspec(3, 1, left=0.61, right=0.995, top=0.90, bottom=0.11, hspace=0.45)
     for i, (key, title, colour) in enumerate(rows):
         ax = fig.add_subplot(right[i])
         ax.axis("off")
@@ -168,7 +159,7 @@ def main() -> int:
                                   cmap=cmap, plot_abs=False, colorbar=False, axes=ax,
                                   annotate=False, black_bg=False, alpha=0.35)
         ax.set_title(title, fontsize=6.0, loc="left", pad=2, color=colour)
-    fig.text(0.64, 0.955, "b  A reliable reference mapped elsewhere", fontsize=7,
+    fig.text(0.61, 0.955, "b  A reliable reference mapped elsewhere", fontsize=7,
              fontweight="bold", ha="left", va="bottom")
 
     out = REPO / "results" / "figures"

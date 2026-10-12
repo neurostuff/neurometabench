@@ -13,8 +13,7 @@ Rows are limited to references with split-half reliability of at least 0.5; scor
 unchanged, each target still being compared with all of its evaluable siblings, which the
 "sib." column counts. A target has only one to four siblings, so a single method's score takes few values (with three
 siblings: 0, 1/3, 2/3 or 1); the "sib." column gives the count. Siblings are the other evaluable
-targets of the project, umbrella targets included. Right column: split-half reliability, as in
-figure_difficulty_profile.
+targets of the project, umbrella targets included.
 """
 
 from __future__ import annotations
@@ -57,12 +56,11 @@ def main() -> int:
     n = len(keys)
     ys = np.arange(n)[::-1]
 
-    fig = plt.figure(figsize=(4.6, 6.0))
-    gs = fig.add_gridspec(1, 3, left=0.30, right=0.98, top=0.93, bottom=0.12,
-                          width_ratios=(2.4, 0.3, 0.8), wspace=0.08)
+    fig = plt.figure(figsize=(4.0, 6.0))
+    gs = fig.add_gridspec(1, 2, left=0.34, right=0.98, top=0.93, bottom=0.12,
+                          width_ratios=(2.4, 0.3), wspace=0.06)
     ax = fig.add_subplot(gs[0])
     ax_n = fig.add_subplot(gs[1], sharey=ax)
-    ax_rel = fig.add_subplot(gs[2], sharey=ax)
 
     ax.axvline(0.5, color=MUTED, lw=0.7, ls="--", zorder=1)
     ax.text(0.515, n - 0.35, "chance", fontsize=5.6, color=MUTED, va="bottom")
@@ -78,7 +76,6 @@ def main() -> int:
                    linewidths=0.5, zorder=3)
         ax_n.text(0.5, y, str(len(per_project[k[0]]) - 1), ha="center", va="center",
                   fontsize=6, color=MUTED)
-        ax_rel.barh(y, rel[k], height=0.62, color=c, alpha=0.75)
     ax.set_xlim(-0.03, 1.03)
     ax.set_xlabel("Sibling discrimination\n(share of own-project siblings beaten)")
     ax.set_yticks(ys, [f"{P.PROJECTS[k[0]][1]} · {P.target_label(*k)}" for k in keys])
@@ -93,17 +90,12 @@ def main() -> int:
     ax_n.set_xticks([])
     ax_n.set_title("sib.", fontsize=6.0, color=MUTED)
     ax_n.tick_params(axis="y", left=False, labelleft=False)
-    ax_rel.set_xlim(0, 1)
-    ax_rel.set_xticks([0, 0.5, 1], ["0", ".5", "1"])
-    ax_rel.set_title("Reliability", fontsize=6.3, loc="left")
-    ax_rel.set_xlabel("split-half", color=MUTED, fontsize=5.8)
-    ax_rel.tick_params(axis="y", left=False, labelleft=False)
-    for a in (ax, ax_n, ax_rel):
+    for a in (ax, ax_n):
         for sp in ("top", "right", "left"):
             a.spines[sp].set_visible(False)
         a.spines["bottom"].set_color(RULE)
     ax_n.spines["bottom"].set_visible(False)
-    for a in (ax, ax_rel):
+    for a in (ax,):
         a.grid(axis="x", alpha=0.25, lw=0.4)
         a.set_axisbelow(True)
 
