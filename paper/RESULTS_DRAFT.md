@@ -152,7 +152,7 @@ chance; 1 means the method's map is closer to its own reference than to any othe
 are the individual methods — NeuroQuery (circle), NeuroVLM (square), and Neurosynth association
 (diamond) and uniformity (triangle), both recomputed with every benchmark study removed from the
 Neurosynth corpus — and the filled symbol is their mean; colour indicates project. Rows show the
-17 references with split-half reliability of at least 0.6, hardest first; every reference was
+12 references with split-half reliability of at least 0.7, hardest first; every reference was
 scored against all 31. The methods largely agree on which references are hard (Kendall's
 W = 0.71 across all 31). (b, c) Two reliable references that are hard to identify, each shown
 with NeuroQuery's map for the target's query and with the other reference that NeuroQuery map

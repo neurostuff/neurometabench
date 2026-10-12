@@ -2,14 +2,14 @@
 """Figure: which references are hard for automated methods, and that the hard ones are not bad.
 
 PANEL A -- difficulty profile. One row per evaluable reference with split-half reliability of at
-least 0.6 (references below that are omitted as too noisy to call hard; each target is still
+least 0.7 (references below that are omitted as too noisy to call hard; each target is still
 scored against all 30 other references), hardest at the top, sorted
 by identification averaged over the four methods (the share of the other 30 references a
 method's map correlates with less than with the correct one; 0.5 is chance). Open marks are the
 individual methods, the filled dot their mean, coloured by project
 (scripts/project_palette.py). The methods agree on which targets are hard (Kendall's W = 0.71
 over the 31 targets), so difficulty is a property of the target, not of one tool. Rows are
-limited to references with split-half reliability of at least 0.6, so every hard case shown is a
+limited to references with split-half reliability of at least 0.7, so every hard case shown is a
 reproducible reference, not a noisy one.
 
 PANELS B AND C -- two reliable hard cases: emotion regulation decrease and cue reactivity
@@ -45,7 +45,7 @@ SHORT = {"NeuroQuery": "NQ", "NeuroVLM": "NVLM", "Neurosynth association": "NS a
 EXEMPLARS = (("emotion_regulation_2022", "decrease"),
              ("cue_reactivity", "1_reward_neutral_2020_wbonly"))
 TOP_FRACTION = 0.05
-MIN_RELIABILITY = 0.6     # rows shown: references at least this reliable (scores are unchanged)
+MIN_RELIABILITY = 0.7     # rows shown: references at least this reliable (scores are unchanged)
 
 
 def profile_data():
