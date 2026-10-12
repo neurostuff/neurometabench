@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
 """Figure: which references are hard for automated methods, and that the hard ones are not bad.
 
-PANEL A -- difficulty profile. One row per evaluable reference with split-half reliability of at
-least 0.7 (references below that are omitted as too noisy to call hard; each target is still
-scored against all 30 other references), hardest at the top, sorted
-by identification averaged over the four methods (the share of the other 30 references a
-method's map correlates with less than with the correct one; 0.5 is chance). Open marks are the
-individual methods, the filled dot their mean, coloured by project
-(scripts/project_palette.py). The methods agree on which targets are hard (Kendall's W = 0.71
-over the 31 targets), so difficulty is a property of the target, not of one tool. Rows are
-limited to references with split-half reliability of at least 0.7, so every hard case shown is a
-reproducible reference, not a noisy one.
+CATCH-ALL TARGETS ARE LEFT OUT. Targets that pool their siblings -- executive function all,
+social all, problem solving global, dementia all, VBM of substance use all drug classes, and cue
+reactivity reward (which contains every drug-cue and natural-cue study) -- are excluded both as
+rows and as competitors: a catch-all overlaps its own sub-targets by construction, which would
+make those sub-targets look harder to identify than they are, and would turn up as the
+"mistaken for" map. VBM of PTSD stays as a competitor: it is a single contrast that is an
+umbrella only because its project has one target. That leaves 25 references; identification
+is recomputed among them here, so values differ from figure_method_specificity (all 31).
 
-PANELS B AND C -- two reliable hard cases: emotion regulation decrease and cue reactivity
-reward, shown with the same method for both (--method, default NeuroQuery): the reference map;
-that method's map for the target; and the other reference that map correlates with most -- the
-reference it is mistaken for. Each glass brain shows the map's top 5% of in-mask
-voxels (positive values), so maps on different scales are comparable; r values are voxelwise
+PANEL A -- difficulty profile. One row per remaining reference with split-half reliability of at
+least MIN_RELIABILITY (lower ones are too noisy to call hard), hardest at the top, sorted by
+identification averaged over the four methods: the share of the other 24 references a method's
+map correlates with less than with the correct one (0.5 is chance). Open marks are the
+individual methods, the filled dot their mean, coloured by project (scripts/project_palette.py).
+
+PANELS B AND C -- emotion regulation decrease, and the worst-identified remaining cue-reactivity
+target, both with the same method (--method, default NeuroQuery): the reference map; that
+method's map for the target; and the other reference (of the 24) that map correlates with most
+-- the reference it is mistaken for. Each glass brain shows the map's top 5% of in-mask voxels
+(positive values), so maps on different scales are comparable; r values are voxelwise
 correlations of the unthresholded maps inside the brain mask.
 """
 
@@ -25,7 +29,6 @@ from __future__ import annotations
 import csv
 import inspect
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -42,55 +45,74 @@ MARKERS = {"NeuroQuery": "o", "NeuroVLM": "s", "Neurosynth association": "D",
            "Neurosynth uniformity": "^"}
 SHORT = {"NeuroQuery": "NQ", "NeuroVLM": "NVLM", "Neurosynth association": "NS assoc",
          "Neurosynth uniformity": "NS unif"}
-EXEMPLARS = (("emotion_regulation_2022", "decrease"),
-             ("cue_reactivity", "1_reward_neutral_2020_wbonly"))
+CATCH_ALL = {("executive_function", "all"), ("social", "all_merged"),
+             ("problem_solving", "global_calculationandvisuospatialandword_mni_final"),
+             ("dementia", "all"), ("vbm_of_substance_use", "all_drug_classes"),
+             ("cue_reactivity", "1_reward_neutral_2020_wbonly")}
+FIRST_EXEMPLAR = ("emotion_regulation_2022", "decrease")
+SECOND_EXEMPLAR_PROJECT = "cue_reactivity"      # its worst-identified remaining target
 TOP_FRACTION = 0.05
-MIN_RELIABILITY = 0.7     # rows shown: references at least this reliable (scores are unchanged)
+MIN_RELIABILITY = 0.6     # rows shown: references at least this reliable (scores are unchanged)
 
 
 def profile_data():
-    ident = defaultdict(dict)
-    for r in csv.DictReader(open(REPO / "results" / "specificity_scores.csv")):
-        ident[(r["project"], r["target"])][r["method"]] = float(r["identification"])
-    rel = {(r["project"], r["target"]): float(r["reliability_mean"])
-           for r in csv.DictReader(open(REPO / "results" / "reference_reliability.csv"))}
-    keys = [k for k in ident if rel[k] >= MIN_RELIABILITY]
-    mean = {k: np.mean(list(ident[k].values())) for k in keys}
-    keys.sort(key=lambda k: mean[k])                       # hardest first
-    return keys, ident, mean, rel
-
-
-def exemplar_maps(target, ident, method):
-    """Reference, the method's map, and the other reference that map resembles most."""
+    """Identification among the non-catch-all references, from the maps themselves."""
     import nibabel as nib
     from nilearn.image import resample_to_img
     E._RESAMPLE_PARAMS = set(inspect.signature(resample_to_img).parameters)
     ev = {(r["project"], r["target"]): r
           for r in csv.DictReader(open(REPO / "results" / "text_to_map_baselines.csv"))}
+    sel = [(r["project"], r["target"])
+           for r in csv.DictReader(open(REPO / "data" / "selected_targets.csv"))]
+    cands = [k for k in sel if ev[k]["reference_degenerate"] == "0" and k not in CATCH_ALL]
+    rel = {(r["project"], r["target"]): float(r["reliability_mean"])
+           for r in csv.DictReader(open(REPO / "results" / "reference_reliability.csv"))}
+    grid = nib.load(str(E.reference_dir(*cands[0]) / "z.nii.gz"))
+    brain = np.asarray(E.resample(nib.load(str(REPO / "data" / "brain_mask_mni152_2mm.nii.gz")),
+                                  grid).dataobj) > 0.5
+
+    def vec(path):
+        a = np.asarray(E.resample(nib.load(str(path)), grid).dataobj, dtype=float)[brain]
+        a[~np.isfinite(a)] = 0.0
+        return a
+
+    R = np.array([vec(E.reference_dir(*k) / "z.nii.gz") for k in cands])
+    X = {m: np.array([vec(S.method_path(m, *k, ev[k]["neurosynth_term"])) for k in cands])
+         for m in S.METHODS}
+    C = {m: S.corr_matrix(X[m], R) for m in S.METHODS}
+    n = len(cands)
+    ident = {k: {m: float((C[m][i] < C[m][i, i]).sum() / (n - 1)) for m in S.METHODS}
+             for i, k in enumerate(cands)}
+    keys = [k for k in cands if rel[k] >= MIN_RELIABILITY]
+    mean = {k: float(np.mean(list(ident[k].values()))) for k in keys}
+    keys.sort(key=lambda k: mean[k])                       # hardest first
+    cache = dict(cands=cands, R=R, X=X, C=C, brain=brain, grid=grid, ev=ev)
+    return keys, ident, mean, rel, cache
+
+
+def exemplar_maps(target, ident, method, cache):
+    """Reference, the method's map, and the other reference that map resembles most."""
+    import nibabel as nib
+    cands, C, brain, grid, ev = (cache[k] for k in ("cands", "C", "brain", "grid", "ev"))
     n_studies = {(r["project"], r["target"]): int(r["n_studies"])
                  for r in csv.DictReader(open(REPO / "results" / "pooled_vs_overlap.csv"))}
-    ref_img = nib.load(str(E.reference_dir(*target) / "z.nii.gz"))
-    brain = np.asarray(E.resample(nib.load(str(REPO / "data" / "brain_mask_mni152_2mm.nii.gz")),
-                                  ref_img).dataobj) > 0.5
-    load = lambda img: np.nan_to_num(np.asarray(E.resample(img, ref_img).dataobj, dtype=float))
-    term = ev[target]["neurosynth_term"]
-    tool = load(nib.load(str(S.method_path(method, *target, term))))
-    others = {k: load(nib.load(str(E.reference_dir(*k) / "z.nii.gz")))
-              for k in ident if k != target}
-    r = lambda a, b: float(np.corrcoef(a[brain], b[brain])[0, 1])
-    closest = max(others, key=lambda k: r(tool, others[k]))
-    arr = {"ref": load(ref_img), "tool": tool, "other": others[closest]}
+    i = cands.index(target)
+    row = np.where(np.arange(len(cands)) == i, -np.inf, C[method][i])
+    j = int(np.argmax(row))
+    arr = {"ref": cache["R"][i], "tool": cache["X"][method][i], "other": cache["R"][j]}
     shown = {}
-    for k, a in arr.items():
-        pos = np.where(brain, np.clip(a, 0, None), 0.0)
-        thr = np.quantile(a[brain], 1 - TOP_FRACTION)
-        shown[k] = (nib.Nifti1Image(pos.astype(np.float32), ref_img.affine), thr,
-                    np.quantile(pos[brain & (pos > thr)], 0.99))
+    for k, v in arr.items():
+        vol = np.zeros(brain.shape, dtype=np.float32)
+        vol[brain] = np.clip(v, 0, None)
+        thr = np.quantile(v, 1 - TOP_FRACTION)
+        shown[k] = (nib.Nifti1Image(vol, grid.affine), thr,
+                    np.quantile(vol[brain & (vol > thr)], 0.99))
+    term = ev[target]["neurosynth_term"]
     query = (f"term \u201c{term}\u201d" if method.startswith("Neurosynth")
              else f"\u201c{ev[target]['query']}\u201d")
-    return dict(shown=shown, method=method, query=query, closest=closest,
+    return dict(shown=shown, method=method, query=query, closest=cands[j],
                 ident=ident[target][method], n_studies=n_studies[target],
-                tool_ref=r(tool, arr["ref"]), tool_other=r(tool, arr["other"]))
+                tool_ref=float(C[method][i, i]), tool_other=float(C[method][i, j]))
 
 
 def main(argv=None) -> int:
@@ -110,7 +132,9 @@ def main(argv=None) -> int:
                          "text.color": INK, "axes.labelcolor": INK,
                          "xtick.color": MUTED, "ytick.color": INK,
                          "xtick.labelsize": 7.5, "ytick.labelsize": 8.0})
-    keys, ident, mean, rel = profile_data()
+    keys, ident, mean, rel, cache = profile_data()
+    cue = [k for k in keys if k[0] == SECOND_EXEMPLAR_PROJECT]
+    EXEMPLARS = (FIRST_EXEMPLAR, min(cue, key=lambda k: mean[k]))
     n = len(keys)
     ys = np.arange(n)[::-1]                                # hardest at the top
 
@@ -131,7 +155,7 @@ def main(argv=None) -> int:
         ax_id.scatter([mean[k]], [y], s=60, color=c, marker=P.marker(k[0]),
                       edgecolors="white", linewidths=0.5, zorder=3)
     ax_id.set_xlim(0, 1.03)
-    ax_id.set_xlabel("Identification (share of other references beaten)\n"
+    ax_id.set_xlabel(f"Identification (share of {len(cache['cands']) - 1} other references beaten)\n"
                      f"references with split-half reliability ≥ {MIN_RELIABILITY}")
     ax_id.set_yticks(ys, [f"{P.PROJECTS[k[0]][1]} · {P.target_label(*k)}" for k in keys])
     for tick, k in zip(ax_id.get_yticklabels(), keys):
@@ -160,7 +184,7 @@ def main(argv=None) -> int:
     cmap = LinearSegmentedColormap.from_list("ramp", RAMP)
     summary = {}
     for col, (target, letter) in enumerate(zip(EXEMPLARS, "bc")):
-        ex = exemplar_maps(target, ident, args.method)
+        ex = exemplar_maps(target, ident, args.method, cache)
         summary[target] = {k: ex[k] for k in ("method", "closest", "ident", "tool_ref",
                                               "tool_other")}
         name = f"{P.PROJECTS[target[0]][1]} \u00b7 {P.target_label(*target)}"
