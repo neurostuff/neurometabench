@@ -13,9 +13,9 @@ limited to references with split-half reliability of at least 0.5, so every hard
 reproducible reference, not a noisy one.
 
 PANELS B AND C -- two reliable hard cases: emotion regulation decrease and cue reactivity
-reward. For each, chosen by one rule: the reference map; the map from the method that identifies
-it worst (lowest identification); and the other reference that method's map correlates with
-most -- the reference it is mistaken for. Each glass brain shows the map's top 5% of in-mask
+reward, shown with the same method for both (--method, default NeuroQuery): the reference map;
+that method's map for the target; and the other reference that map correlates with most -- the
+reference it is mistaken for. Each glass brain shows the map's top 5% of in-mask
 voxels (positive values), so maps on different scales are comparable; r values are voxelwise
 correlations of the unthresholded maps inside the brain mask.
 """
@@ -60,8 +60,8 @@ def profile_data():
     return keys, ident, mean, rel
 
 
-def exemplar_maps(target, ident):
-    """Reference, worst method's map, and the other reference that map resembles most."""
+def exemplar_maps(target, ident, method):
+    """Reference, the method's map, and the other reference that map resembles most."""
     import nibabel as nib
     from nilearn.image import resample_to_img
     E._RESAMPLE_PARAMS = set(inspect.signature(resample_to_img).parameters)
@@ -73,7 +73,6 @@ def exemplar_maps(target, ident):
     brain = np.asarray(E.resample(nib.load(str(REPO / "data" / "brain_mask_mni152_2mm.nii.gz")),
                                   ref_img).dataobj) > 0.5
     load = lambda img: np.nan_to_num(np.asarray(E.resample(img, ref_img).dataobj, dtype=float))
-    method = min(ident[target], key=ident[target].get)
     term = ev[target]["neurosynth_term"]
     tool = load(nib.load(str(S.method_path(method, *target, term))))
     others = {k: load(nib.load(str(E.reference_dir(*k) / "z.nii.gz")))
@@ -94,7 +93,12 @@ def exemplar_maps(target, ident):
                 tool_ref=r(tool, arr["ref"]), tool_other=r(tool, arr["other"]))
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--method", default="NeuroQuery", choices=S.METHODS)
+    args = ap.parse_args(argv)
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -156,7 +160,7 @@ def main() -> int:
     cmap = LinearSegmentedColormap.from_list("ramp", RAMP)
     summary = {}
     for col, (target, letter) in enumerate(zip(EXEMPLARS, "bc")):
-        ex = exemplar_maps(target, ident)
+        ex = exemplar_maps(target, ident, args.method)
         summary[target] = {k: ex[k] for k in ("method", "closest", "ident", "tool_ref",
                                               "tool_other")}
         name = f"{P.PROJECTS[target[0]][1]} \u00b7 {P.target_label(*target)}"
@@ -182,10 +186,11 @@ def main() -> int:
                  va="bottom")
 
     out = REPO / "results" / "figures"
+    suffix = "" if args.method == "NeuroQuery" else "_" + args.method.lower().replace(" ", "_")
     for ext in ("pdf", "png"):
-        fig.savefig(out / f"figure_difficulty_profile.{ext}", dpi=400, bbox_inches="tight",
-                    facecolor="white")
-    print(f"  wrote results/figures/figure_difficulty_profile.{{pdf,png}}")
+        fig.savefig(out / f"figure_difficulty_profile{suffix}.{ext}", dpi=400,
+                    bbox_inches="tight", facecolor="white")
+    print(f"  wrote results/figures/figure_difficulty_profile{suffix}.{{pdf,png}}")
     for t, v in summary.items():
         print(f"    {t}: {v}")
     return 0
