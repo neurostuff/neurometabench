@@ -145,9 +145,6 @@ def main() -> int:
     for sp in ax.spines.values():
         sp.set_color(RULE)
     ax.set_xlabel("MDS 1", color=MUTED); ax.set_ylabel("MDS 2", color=MUTED)
-    ax.text(0.01, 0.01, f"distance = 1 − r between reference maps; "
-            f"mean r {r_within:.2f} within a project, {r_between:.2f} between",
-            transform=ax.transAxes, fontsize=5.6, color=MUTED, ha="left", va="bottom")
     handles = [Line2D([], [], ls="", marker=mk, color=c, mec="white", ms=5.5, label=lab)
                for key, (lab, _, c, mk) in P.PROJECTS.items() if key in set(projects)]
     handles.append(Line2D([], [], ls="", marker=AGGREGATE_MARKER, color=MUTED, mec="white",
