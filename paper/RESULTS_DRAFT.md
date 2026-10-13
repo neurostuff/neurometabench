@@ -124,8 +124,12 @@ y, the Jaccard overlap of the analyses they use. Colour indicates project. On th
 diagonal, a pair shares studies and analyses equally; below it, the two targets take different
 results from the same papers. Umbrella targets (≥ 95% of their project's analyses) are excluded
 because they contain their siblings by construction; VBM of PTSD has a single target. Every pair
-from executive function, decision making and VBM of substance use lies at the origin. Pairs:
-selected targets, n = 40.
+from executive function, decision making and VBM of substance use lies at the origin. Labels
+name notable pairs by their two targets: emotion regulation decrease vs maintain and maintain vs
+reappraisal share most of their studies but no analyses, whereas decrease vs reappraisal shares
+both; in cue reactivity, the reward target contains the drug- and natural-cue studies, while
+drug vs natural share almost none; social self vs others is the most overlapping social pair.
+Pairs: selected targets, n = 40.
 
 **Figure 2. Reference maps in brain-map space.** Each point is one of the 31 evaluable reference
 maps, coloured by project and placed by metric multidimensional scaling of the correlation
