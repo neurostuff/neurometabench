@@ -27,6 +27,8 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 METHODS = ("NeuroQuery", "NeuroVLM", "Neurosynth association", "Neurosynth uniformity")
 SHORT = {"NeuroQuery": "NQ", "NeuroVLM": "NVLM", "Neurosynth association": "NS assoc",
          "Neurosynth uniformity": "NS unif"}
@@ -47,13 +49,8 @@ PROJECT_ABBR = {"executive_function": "EF", "problem_solving": "PS",
 
 
 def label(project: str, target: str) -> str:
-    t = target
-    for suf in ("_2020_wbonly", "_mni_final", "_merged", "_july2019"):
-        t = t.replace(suf, "")
-    if t.startswith("global_"):
-        t = "global (all tasks)"
-    t = t.replace("nonptsdgtptsd", "non-PTSD > PTSD").replace("_", " ")
-    return f"{PROJECT_ABBR.get(project, project)} · {t}"
+    import project_palette as P
+    return f"{P.PROJECTS[project][1]} · {P.target_label(project, target)}"
 
 
 def _style(ax):

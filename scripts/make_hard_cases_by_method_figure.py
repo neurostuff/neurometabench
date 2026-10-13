@@ -27,6 +27,7 @@ import numpy as np
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_hard_cases_figure as H  # noqa: E402  (shared colours and names)
+import project_palette as P  # noqa: E402
 
 METHODS = ("NeuroQuery", "NeuroVLM", "Neurosynth association", "Neurosynth uniformity")
 N_BOOT = 5000
@@ -97,7 +98,7 @@ def main() -> int:
                        marker="^" if k[0].startswith("vbm") else "o")
             # every point is passed so labels avoid all of them; only ER gets text
             lab_xy.append((xi, yi))
-            lab_txt.append(H.NAMES[k].replace("ER ", "") if k[0] in LABELLED else "")
+            lab_txt.append(P.target_label(*k) if k[0] in LABELLED else "")
             lab_col.append(c)
         ax.set_xlim(0.1, 1.0)
         ax.set_ylim(0.0, 1.05)

@@ -31,6 +31,9 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import project_palette as P  # noqa: E402
 RAMP = ["#8ABADB", "#6EA7CE", "#5392BF", "#3A7CAC", "#246495", "#124D79", "#06365A"]
 INK, MUTED, RULE = "#1A1A1A", "#5A5A5A", "#D8D8D8"
 STRUCTURAL = {"vbm_of_ptsd", "vbm_of_substance_use"}
@@ -137,14 +140,15 @@ def main(argv=None) -> int:
     axb.text(0.68, 0.13, "floor: no sibling contamination\n(annotated analyses only)", ha="right",
              va="center", fontsize=5.4, color=MUTED, linespacing=1.3)
     draw(axb, [p["dep"] for p in sub], [p["art"] for p in sub], sub)
-    lab = {("emotion_regulation_2022", "maintain"): ("ER maintain", (-6, 3), "right"),
-           ("emotion_regulation_2022", "increase"): ("ER increase", (6, -2), "left"),
-           ("emotion_regulation_2022", "decrease"): ("ER decrease", (6, 2), "left"),
-           ("emotion_regulation_2022", "reappraisal"): ("ER reappraisal", (-6, 4), "right"),
-           ("executive_function", "flexibility"): ("EF flexibility", (2, 7), "left"),
-           ("problem_solving", "visuospatialreasoning_mni_final"):
-               ("PS visuospatial", (-14, 9), "center"),
-           ("problem_solving", "demand_mni_final"): ("PS demand", (6, 0), "left")}
+    offsets = {("emotion_regulation_2022", "maintain"): ((-6, 3), "right"),
+               ("emotion_regulation_2022", "increase"): ((6, -2), "left"),
+               ("emotion_regulation_2022", "decrease"): ((6, 2), "left"),
+               ("emotion_regulation_2022", "reappraisal"): ((-6, 4), "right"),
+               ("executive_function", "flexibility"): ((2, 7), "left"),
+               ("problem_solving", "visuospatialreasoning_mni_final"): ((-14, 9), "center"),
+               ("problem_solving", "demand_mni_final"): ((6, 0), "left")}
+    lab = {k: (f"{P.PROJECTS[k[0]][1]} {P.target_label(*k)}", off, ha)
+           for k, (off, ha) in offsets.items()}
     for p in sub:
         if p["k"] in lab:
             text, off, ha = lab[p["k"]]

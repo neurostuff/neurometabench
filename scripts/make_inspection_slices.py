@@ -35,6 +35,9 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import project_palette as P  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from map_mask import brain_mask  # noqa: E402
 import eval_text_to_map as E  # noqa: E402
@@ -142,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
         flags = ("  [umbrella]" if umb else "") + \
                 ("  [degenerate]" if e.get("reference_degenerate") == "1" else "")
         label = (f"{SHORT.get(proj, proj)} (project NQ mean {proj_nq.get(proj, float('nan')):.3f})\n"
-                 f"  {(targ[:34] + '…') if len(targ) > 35 else targ}{flags}\n"
+                 f"  {P.target_label(proj, targ)}{flags}\n"
                  f"r²  NQ {fmt(e.get('neuroquery_r2'))}  NVLM {fmt(e.get('neurovlm_r2'))}  "
                  f"NS a/u {fmt(e.get('neurosynth_assoc_r2'))}/{fmt(e.get('neurosynth_unif_r2'))}"
                  + (f"   ceiling {rel[(proj, targ)]:.2f}" if (proj, targ) in rel else "")

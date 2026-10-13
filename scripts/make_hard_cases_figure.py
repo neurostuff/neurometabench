@@ -38,28 +38,32 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import project_palette as P  # noqa: E402
 # legend labels are names only; what each group illustrates is in the figure caption
 GROUPS = {"emotion_regulation_2022": ("Emotion regulation", "#D55E00"),
           "cue_reactivity": ("Cue reactivity", "#A0479A"),
           "executive_function": ("Executive function", "#0072B2")}
 OTHER = "#B5B5B5"
 INK, MUTED, RULE, SHADE = "#1A1A1A", "#5A5A5A", "#D8D8D8", "#F3EDE8"
-NAMES = {("emotion_regulation_2022", "decrease"): "ER decrease",
-         ("emotion_regulation_2022", "increase"): "ER increase",
-         ("emotion_regulation_2022", "maintain"): "ER maintain",
-         ("emotion_regulation_2022", "reappraisal"): "ER reappraisal",
-         ("cue_reactivity", "1_reward_neutral_2020_wbonly"): "Cue reward",
-         ("cue_reactivity", "2_drug_neutral_2020_wbonly"): "Cue drug",
-         ("cue_reactivity", "3_natural_neutral_2020_wbonly"): "Cue natural",
-         ("executive_function", "working_memory"): "EF working memory",
-         ("executive_function", "all"): "EF all",
-         ("executive_function", "inhibition"): "EF inhibition",
-         ("executive_function", "flexibility"): "EF flexibility"}
+_LABELLED = (("emotion_regulation_2022", "decrease"), ("emotion_regulation_2022", "increase"),
+             ("emotion_regulation_2022", "maintain"), ("emotion_regulation_2022", "reappraisal"),
+             ("cue_reactivity", "1_reward_neutral_2020_wbonly"),
+             ("cue_reactivity", "2_drug_neutral_2020_wbonly"),
+             ("cue_reactivity", "3_natural_neutral_2020_wbonly"),
+             ("executive_function", "working_memory"), ("executive_function", "all"),
+             ("executive_function", "inhibition"), ("executive_function", "flexibility"))
+NAMES = {k: f"{P.PROJECTS[k[0]][1]} {P.target_label(*k)}" for k in _LABELLED}
 # label offsets in points: (dx, dy, ha)
-OFFSETS = {"ER decrease": (6, 0, "left"), "ER increase": (-6, 0, "right"),
-           "ER maintain": (-6, -6, "right"), "ER reappraisal": (6, -6, "left"),
-           "Cue reward": (6, -2, "left"), "Cue drug": (-8, -10, "right"),
-           "Cue natural": (0, 10, "center"), "EF flexibility": (-6, -10, "right")}
+OFFSETS = {("emotion_regulation_2022", "decrease"): (6, 0, "left"),
+           ("emotion_regulation_2022", "increase"): (-6, 0, "right"),
+           ("emotion_regulation_2022", "maintain"): (-6, -6, "right"),
+           ("emotion_regulation_2022", "reappraisal"): (6, -6, "left"),
+           ("cue_reactivity", "1_reward_neutral_2020_wbonly"): (6, -2, "left"),
+           ("cue_reactivity", "2_drug_neutral_2020_wbonly"): (-8, -10, "right"),
+           ("cue_reactivity", "3_natural_neutral_2020_wbonly"): (0, 10, "center"),
+           ("executive_function", "flexibility"): (-6, -10, "right")}
 EF_CLUSTER = ("executive_function", ("working_memory", "inhibition", "all"))
 
 def main() -> int:
@@ -120,14 +124,14 @@ def main() -> int:
                    linewidths=0.6, zorder=4 if hl else 3,
                    marker="^" if p.startswith("vbm") else "o")
         name = NAMES.get(key(rows[i]))
-        if name in OFFSETS:
-            dx, dy, ha = OFFSETS[name]
+        if key(rows[i]) in OFFSETS:
+            dx, dy, ha = OFFSETS[key(rows[i])]
             ax.annotate(name, (rel[i], y[i]), xytext=(dx, dy), textcoords="offset points",
                         ha=ha, va="center", fontsize=5.8, color=c, fontweight="bold")
     # the three predicted EF targets sit together at the top: one label for the cluster
     ef = [i for i, r in enumerate(rows)
           if r["project"] == EF_CLUSTER[0] and r["target"] in EF_CLUSTER[1]]
-    ax.text(np.mean(rel[ef]), 1.035, "EF working memory, inhibition, all", ha="center",
+    ax.text(np.mean(rel[ef]), 1.035, "EF working memory, inhibition, all tasks", ha="center",
             va="bottom", fontsize=5.8, color=GROUPS[EF_CLUSTER[0]][1], fontweight="bold")
     ax.set_xlim(0.1, 1.0)
     ax.set_ylim(*ylim)
