@@ -6,27 +6,28 @@ Author's structure; gaps filled from the repository's results. Numbers are from
 ## Composition of the analysis-level collection
 
 The initial nine projects with analysis-level records represent a diverse range of topics and
-modalities in neuroimaging meta-analysis (Table 3). Together they comprise 1,047 study records
-(1,033 distinct publications; 14 appear in more than one project), 2,219 individually reported
-analyses and 22,991 coordinates.
+modalities in neuroimaging meta-analysis (Table 3). Together they comprise 35 meta-analytic targets, 1,016 study
+records (1,002 distinct publications; 14 appear in more than one project), 2,165 individually
+reported analyses and 22,582 coordinates.
 
 Projects differed in the number of meta-analytic targets they reported, from a single primary
-target (VBM of PTSD) to six (cue reactivity and VBM of substance use). Cue reactivity's six
-targets are three contrasts — reward, drug and natural cues, each against neutral — each
-recorded in a full and a whole-brain-only version; the evaluation uses the whole-brain-only
-version of each. Individual articles frequently contribute more than
+target (VBM of PTSD) to six (VBM of substance use). Individual articles frequently contribute more than
 one result to a synthesis. Across the collection, 49% of studies contribute more than one
-annotated analysis (mean 2.12 analyses per study; range 1–13). The mean varies across projects,
+annotated analysis (mean 2.13 analyses per study; range 1–13). The mean varies across projects,
 from 1.07 in dementia to 2.76 in emotion regulation and 3.60 in social cognition. These
 differences describe the recovered expert records and reflect both the literature and the
 original reviewers' selection practices. For example, the social cognition meta-analysis
 explicitly allowed an analysis to qualify for more than one social target.
 
-**Table 3. Composition of the analysis-level collection**
+**Table 3. Counts cover the analyses contributing to the 35 benchmark targets. Studies are summed
+across projects; 14 publications appear in two projects, giving 1,002 distinct publications.
+Analyses per study is analyses divided by studies. Dementia combines functional and structural
+targets, and its source pooled coordinates across contributing studies. VBM, voxel-based
+morphometry; PTSD, post-traumatic stress disorder.**
 
 | Project | Modality | Studies | Analyses | Coordinates | Targets | Analyses per study |
 |---|---|---|---|---|---|---|
-| Cue reactivity | fMRI | 191 | 275 | 3,270 | 6 | 1.44 |
+| Cue reactivity | fMRI | 160 | 221 | 2,861 | 3 | 1.38 |
 | Decision making | fMRI | 90 | 144 | 1,223 | 3 | 1.60 |
 | Dementia | fMRI and structural MRI | 29 | 31 | 1,410 | 4 | 1.07 |
 | Emotion regulation | fMRI | 90 | 248 | 2,829 | 4 | 2.76 |
@@ -35,7 +36,7 @@ explicitly allowed an analysis to qualify for more than one social target.
 | Social cognition | fMRI | 238 | 856 | 7,185 | 5 | 3.60 |
 | VBM of PTSD | Structural MRI (VBM) | 22 | 25 | 159 | 1 | 1.14 |
 | VBM of substance use | Structural MRI (VBM) | 80 | 87 | 673 | 6 | 1.09 |
-| **Total** | | **1,047** | **2,219** | **22,991** | **38** | **2.12** |
+| **Total** | | **1,016** | **2,165** | **22,582** | **35** | **2.13** |
 
 *Table 3. Counts are from the v1 inventory (24 September 2026). Studies are summed across
 projects; 14 publications appear in two projects, giving 1,033 distinct publications. Analyses
@@ -82,7 +83,7 @@ NeuroQuery and NeuroVLM [3–5]. Neurosynth contributes two maps per term — as
 inference, the map Neurosynth presents to users) and uniformity (forward inference) — each
 recomputed with every benchmark study removed from its corpus, so that no Neurosynth map
 contains a target's own studies. The comparison includes 31 evaluable targets from nine
-projects: the 35 selected targets less four substance-use references whose split-half
+projects: the 35 benchmark targets less four substance-use references whose split-half
 reliability is near zero. Every method produced a map for all 31 targets.
 
 Across the evaluated targets, automated maps generally showed limited spatial correspondence
@@ -142,8 +143,9 @@ Pairs: n = 35.
 **Figure 2. Reference maps in brain-map space.** Each point is one of 26 evaluable reference
 maps, coloured by project and placed by metric multidimensional scaling of the correlation
 distance (1 − r) between unthresholded maps within the brain mask. Distances between points
-approximate distances between maps; axes have no units. As in Figure 4, targets containing
-≥ 95% of their project's analyses are omitted; the two aggregates of sibling targets (emotion
+approximate distances between maps; axes have no units. As in Figure 4, the five "all" targets that pool
+their entire project (executive function, social, problem solving, dementia and substance use)
+are omitted; the two aggregates of sibling targets (emotion
 regulation reappraisal, containing every decrease and increase analysis, and cue reactivity
 reward, containing every drug- and natural-cue analysis) are shown as diamonds. Multidimensional
 scaling was preferred to t-SNE because it preserves the global arrangement of the maps (Shepard
@@ -167,10 +169,10 @@ method's map correlates with less than with the correct reference (dashed line, 
 Open symbols show NeuroQuery (circle), NeuroVLM (square), Neurosynth association (diamond) and
 Neurosynth uniformity (triangle); both Neurosynth maps were recomputed with all benchmark
 studies removed from the corpus. Filled symbols show the mean across methods; colour indicates
-project. Targets containing ≥ 95% of their project's analyses ("all" targets: executive function,
-social, problem solving global, dementia, substance use all drug classes) were excluded,
-leaving 26 references among which identification was computed; aggregate sub-targets are
-labelled as such (reappraisal, dec + inc; cue reward, all). Rows show the 14
+project. The five "all" targets that pool their entire project (executive function, social,
+problem solving, dementia and substance use) were excluded, leaving 26 references among which
+identification was computed; aggregate sub-targets are labelled as such (reappraisal, dec + inc;
+cue reward, all). Rows show the 14
 references with split-half reliability ≥ 0.6, ordered from hardest to easiest. Methods largely
 agree on which references are hard (Kendall's W = 0.69). (b, c) Two reliable references shown
 with NeuroQuery's map for the target's query and the other reference that map most resembles.

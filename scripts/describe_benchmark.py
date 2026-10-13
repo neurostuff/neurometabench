@@ -29,6 +29,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 
+# The benchmark's targets (data/selected_targets.csv). The cue-reactivity source also recorded
+# versions of its three contrasts that add region-of-interest analyses; those are not benchmark
+# targets, and analyses that belong only to them are not counted.
+SELECTED = {(r["project"], r["target"].lower())
+            for r in csv.DictReader(open(REPO / "data" / "selected_targets.csv"))}
+
+
 def load_layer_c() -> list[dict]:
     rows = []
     for ss_path in sorted(REPO.glob("data/nimads/*/merged/nimads_studyset.json")):
@@ -37,13 +44,19 @@ def load_layer_c() -> list[dict]:
         ann_path = ss_path.parent / "nimads_annotation.json"
         ann = json.loads(ann_path.read_text()) if ann_path.exists() else {}
         ann = ann[0] if isinstance(ann, list) else ann
-        cols = sorted(k for k, v in (ann.get("note_keys") or {}).items() if v == "boolean")
+        cols = sorted(k for k, v in (ann.get("note_keys") or {}).items() if v == "boolean"
+                      and (project, k.lower().replace("-", "_")) in SELECTED)
+        # an analysis belongs to the collection if it contributes to at least one benchmark target
+        keep = {n.get("analysis") for n in ann.get("notes", []) or []
+                if any((n.get("note") or {}).get(c) for c in cols)}
 
         per_study = collections.Counter()
         n_an = n_pt = 0
         for study in ss.get("studies", []):
             pmid = str(study.get("pmid") or study.get("id"))
             for an in study.get("analyses", []) or []:
+                if an.get("id") not in keep:
+                    continue
                 n_an += 1
                 per_study[pmid] += 1
                 n_pt += len(an.get("points") or [])

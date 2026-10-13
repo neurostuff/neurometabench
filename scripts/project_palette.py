@@ -36,16 +36,13 @@ def marker(project: str) -> str:
     return PROJECTS[project][3]
 
 
-# Display names for every annotated target, used by every figure. Aggregates of sibling targets
+# Display names for the 35 benchmark targets, used by every figure. Aggregates of sibling targets
 # are named as such: reappraisal contains all of the decrease and increase analyses (152 of its
 # 154); the reward-cue target contains every drug- and natural-cue study.
 NICE_NAMES = {
     ("cue_reactivity", "1_reward_neutral_2020_wbonly"): "reward cues (all)",
     ("cue_reactivity", "2_drug_neutral_2020_wbonly"): "drug cues",
     ("cue_reactivity", "3_natural_neutral_2020_wbonly"): "natural reward cues",
-    ("cue_reactivity", "1_reward_neutral_2020"): "reward cues (all), incl. ROI",
-    ("cue_reactivity", "2_drug_neutral_2020"): "drug cues, incl. ROI",
-    ("cue_reactivity", "3_natural_neutral_2020"): "natural reward cues, incl. ROI",
     ("decision_making", "adm_july2019"): "ambiguous decisions",
     ("decision_making", "rdm_july2019"): "risky decisions",
     ("decision_making", "perceptual_dm_july2019"): "perceptual decisions",
