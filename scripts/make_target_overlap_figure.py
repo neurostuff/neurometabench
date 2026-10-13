@@ -10,7 +10,7 @@ origin are drawn from separate literatures.
 
 Data: results/target_study_overlap_pairs.csv (scripts/describe_target_overlap.py). Umbrella
 targets are excluded (they contain their siblings by construction); VBM of PTSD has a single
-target and no pairs. Colour identifies the project (legend); text labels point out notable
+target and no pairs. Catch-alls are those taking >= 80% of the project's selected analyses. Colour identifies the project (legend); text labels point out notable
 pairs, named by their two targets. What the diagonal means and which projects sit entirely at
 the origin are stated in the caption, not on the plot.
 """
@@ -38,10 +38,6 @@ NOTABLE = {
         ("maintain vs reappraisal", (0.83, 0.11), "center"),
     ("emotion_regulation_2022", "decrease", "reappraisal"):
         ("decrease vs reappraisal", (0.95, 0.83), "right"),
-    ("cue_reactivity", "1_reward_neutral_2020_wbonly", "2_drug_neutral_2020_wbonly"):
-        ("reward vs drug", (0.735, 0.62), "left"),
-    ("cue_reactivity", "1_reward_neutral_2020_wbonly", "3_natural_neutral_2020_wbonly"):
-        ("reward vs natural", (0.285, 0.38), "right"),
     ("cue_reactivity", "2_drug_neutral_2020_wbonly", "3_natural_neutral_2020_wbonly"):
         ("drug vs natural", (0.005, 0.27), "left"),
     ("social", "self_merged", "others_merged"):

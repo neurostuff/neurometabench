@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Figure: which references are hard for automated methods, and that the hard ones are not bad.
 
-CATCH-ALL TARGETS ARE LEFT OUT. Targets that pool their siblings -- executive function all,
-social all, problem solving global, dementia all, VBM of substance use all drug classes, and cue
-reactivity reward (which contains every drug-cue and natural-cue study) -- are excluded both as
+CATCH-ALL TARGETS ARE LEFT OUT. Targets that take at least 80% of the analyses used by their
+project's selected targets (scripts/describe_target_overlap.py) -- executive function all, social
+all, problem solving global, dementia all and decrease, VBM of substance use all drug classes,
+and cue reactivity reward -- are excluded both as
 rows and as competitors: a catch-all overlaps its own sub-targets by construction, which would
 make those sub-targets look harder to identify than they are, and would turn up as the
 "mistaken for" map. VBM of PTSD stays as a competitor: it is a single contrast that is an
-umbrella only because its project has one target. That leaves 25 references; identification
-is recomputed among them here, so values differ from figure_method_specificity (all 31).
+umbrella only because its project has one target. Identification is recomputed among the
+remaining references here, so values differ from figure_method_specificity (all 31).
 
 PANEL A -- difficulty profile. One row per remaining reference with split-half reliability of at
 least MIN_RELIABILITY (lower ones are too noisy to call hard), hardest at the top, sorted by
@@ -45,10 +46,18 @@ MARKERS = {"NeuroQuery": "o", "NeuroVLM": "s", "Neurosynth association": "D",
            "Neurosynth uniformity": "^"}
 SHORT = {"NeuroQuery": "NQ", "NeuroVLM": "NVLM", "Neurosynth association": "NS assoc",
          "Neurosynth uniformity": "NS unif"}
-CATCH_ALL = {("executive_function", "all"), ("social", "all_merged"),
-             ("problem_solving", "global_calculationandvisuospatialandword_mni_final"),
-             ("dementia", "all"), ("vbm_of_substance_use", "all_drug_classes"),
-             ("cue_reactivity", "1_reward_neutral_2020_wbonly")}
+def _catch_all() -> set:
+    """Catch-all targets from results/target_study_overlap_targets.csv (>= 80% of the project's
+    selected analyses), in projects with more than one target -- a single-target project's
+    only target is not a catch-all of anything."""
+    rows = list(csv.DictReader(open(REPO / "results" / "target_study_overlap_targets.csv")))
+    n = {}
+    for r in rows:
+        n[r["project"]] = n.get(r["project"], 0) + 1
+    return {(r["project"], r["target"]) for r in rows if r["umbrella"] == "1" and n[r["project"]] > 1}
+
+
+CATCH_ALL = _catch_all()
 FIRST_EXEMPLAR = ("emotion_regulation_2022", "decrease")
 SECOND_EXEMPLAR_PROJECT = "cue_reactivity"      # its worst-identified remaining target
 TOP_FRACTION = 0.05

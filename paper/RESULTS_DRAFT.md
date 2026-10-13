@@ -45,21 +45,22 @@ PTSD, post-traumatic stress disorder.*
 
 To characterize how the meta-analytic targets were composed, we computed, for every project with
 at least two targets, the overlap between each pair of sibling targets in the studies they draw
-on and in the individual analyses they use (Jaccard index; umbrella targets containing ≥ 95% of
-their project's analyses are excluded because they contain their siblings by construction;
-Figure 1). This revealed wide differences in how the original authors constructed their
+on and in the individual analyses they use (Jaccard index; Figure 1). Catch-all targets, which take at least 80% of the analyses used by
+their project's targets (executive function all, social all, problem solving global, dementia
+all and decrease, substance use all drug classes, and cue reactivity reward), are excluded
+because they contain their siblings. This revealed wide differences in how the original authors constructed their
 meta-analyses. At one extreme, emotion regulation showed high study-level but low
 analysis-level overlap (mean study Jaccard 0.47, analysis Jaccard 0.16), and 98% of its studies
 contributed analyses to more than one target. The decrease and maintain targets, for example,
 share 55 of maintain's 59 studies but not a single analysis. In other words, this project
 targeted a single literature and split it by contrast into several meta-analytic targets. At
-the other extreme, executive function, VBM of substance use and decision making had almost no
-overlap between their targets at either level (mean study Jaccard ≤ 0.01). Each target was built
+the other extreme, executive function, VBM of substance use, decision making and cue reactivity
+had almost no overlap between their targets at either level (mean study Jaccard ≤ 0.02). Each target was built
 from its own studies: the working-memory, inhibition and flexibility targets of executive
-function share at most 2% of their studies, and each substance-use target covers a different
-drug class. Social cognition and problem solving fell between (mean study Jaccard 0.10 and 0.07),
-while dementia and cue reactivity shared studies and analyses alike — in cue reactivity because
-the reward-cue target contains every study of the drug-cue and natural-cue targets.
+function share at most 2% of their studies, each substance-use target covers a different
+drug class, and the drug-cue and natural-cue targets share 3 of their 160 studies. Social
+cognition and problem solving fell between (mean study Jaccard 0.10 and 0.07), and the dementia
+functional and structural targets shared studies and analyses alike (0.21 and 0.19).
 
 Across projects, the reference maps covered a wide range of brain responses (Figure 2). Maps from
 the same project were more similar to each other than to maps from other projects (mean
@@ -122,14 +123,14 @@ analyses, not only articles, can be tested.
 targets from the same project; x, the Jaccard overlap of the studies the two targets draw on;
 y, the Jaccard overlap of the analyses they use. Colour indicates project. On the dashed
 diagonal, a pair shares studies and analyses equally; below it, the two targets take different
-results from the same papers. Umbrella targets (≥ 95% of their project's analyses) are excluded
-because they contain their siblings by construction; VBM of PTSD has a single target. Every pair
-from executive function, decision making and VBM of substance use lies at the origin. Labels
+results from the same papers. Catch-all targets (≥ 80% of the analyses used by their project's
+targets) are excluded because they contain their siblings; VBM of PTSD has a single target.
+Every pair from executive function, decision making and VBM of substance use, and the one
+remaining cue-reactivity pair, lies at or near the origin. Labels
 name notable pairs by their two targets: emotion regulation decrease vs maintain and maintain vs
 reappraisal share most of their studies but no analyses, whereas decrease vs reappraisal shares
-both; in cue reactivity, the reward target contains the drug- and natural-cue studies, while
-drug vs natural share almost none; social self vs others is the most overlapping social pair.
-Pairs: selected targets, n = 40.
+both; cue reactivity drug vs natural share almost no studies; social self vs others is the
+most overlapping social pair. Pairs: selected targets, n = 36.
 
 **Figure 2. Reference maps in brain-map space.** Each point is one of the 31 evaluable reference
 maps, coloured by project and placed by metric multidimensional scaling of the correlation
@@ -150,23 +151,24 @@ Brackets join pairs of methods that differ after Holm correction (exact sign-fli
 per-project mean differences).
 
 **Figure 4. Reliable references that automated methods fail to identify.** (a) Identification
-of each reference by four automated methods: the share of the other 24 references that a
+of each reference by four automated methods: the share of the other 23 references that a
 method's map correlates with less than with the correct reference (dashed line, chance = 0.5).
 Open symbols show NeuroQuery (circle), NeuroVLM (square), Neurosynth association (diamond) and
 Neurosynth uniformity (triangle); both Neurosynth maps were recomputed with all benchmark
 studies removed from the corpus. Filled symbols show the mean across methods; colour indicates
-project. Catch-all targets that pool their siblings (executive function all, social all,
-problem solving global, dementia all, substance use all drug classes and cue reactivity reward)
-were excluded, leaving 25 references among which identification was computed. Rows show the 13
+project. Catch-all targets (≥ 80% of the analyses used by their project's targets: executive function
+all, social all, problem solving global, dementia all and decrease, substance use all drug
+classes and cue reactivity reward) were excluded, leaving 24 references among which
+identification was computed. Rows show the 13
 references with split-half reliability ≥ 0.6, ordered from hardest to easiest. Methods largely
-agree on which references are hard (Kendall's W = 0.70). (b, c) Two reliable references shown
+agree on which references are hard (Kendall's W = 0.68). (b, c) Two reliable references shown
 with NeuroQuery's map for the target's query and the other reference that map most resembles.
 (b) Emotion regulation decrease (86 studies, reliability 0.84). NeuroQuery's map for "decreasing
 negative emotion" correlates r = 0.07 with the reference but r = 0.31 with the executive
-function working memory reference; it is closer to its own reference than to only 2 of the 24
+function working memory reference; it is closer to its own reference than to only 2 of the 23
 others. (c) Cue reactivity natural cues, the least well identified cue reactivity target
 (50 studies, reliability 0.72). NeuroQuery's map for "natural reward cue reactivity" correlates
-r = 0.21 with the reference and r = 0.34 with the drug cue reference; it outranks 20 of the 24
+r = 0.21 with the reference and r = 0.34 with the drug cue reference; it outranks 20 of the 23
 others, so the error is confusion with a sibling contrast rather than with another topic. Glass
 brains show the top 5% of positive in-brain voxels of each map; correlations were computed
 between unthresholded maps within the brain mask.
