@@ -11,8 +11,8 @@ origin are drawn from separate literatures.
 Data: results/target_study_overlap_pairs.csv (scripts/describe_target_overlap.py). Umbrella
 targets are excluded (they contain their siblings by construction); VBM of PTSD has a single
 target and no pairs. Colour identifies the project (legend); text labels point out notable
-pairs, named by their two targets, and the projects whose pairs all sit at the origin are listed
-beside the plot.
+pairs, named by their two targets. What the diagonal means and which projects sit entirely at
+the origin are stated in the caption, not on the plot.
 """
 
 from __future__ import annotations
@@ -72,8 +72,6 @@ def main() -> int:
     ax.plot([0, 1], [0, 1], color=RULE, lw=0.8, ls="--", zorder=1)
     ax.text(0.90, 0.94, "shared equally", rotation=45, rotation_mode="anchor", ha="center",
             va="bottom", fontsize=5.8, color=MUTED)
-    ax.text(0.99, 0.30, "below the line:\nsame papers,\ndifferent results", ha="right",
-            va="center", fontsize=5.8, color=MUTED, fontstyle="italic")
     origin = []
     for p in P.PROJECTS:
         if p not in pairs:
@@ -91,10 +89,6 @@ def main() -> int:
                     bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.85),
                     arrowprops=dict(arrowstyle="-", color=P.colour(key[0]), lw=0.5,
                                     shrinkA=1, shrinkB=3) if lead else None)
-    ax.text(1.04, 0.28, "At the origin (no overlap),\nevery pair from:\n" +
-            "\n".join(P.PROJECTS[p][0] for p in origin) +
-            "\n— each target from its own papers", transform=ax.transAxes, ha="left",
-            va="top", fontsize=6.0, color=MUTED)
     ax.set_xlim(-0.03, 1.02)
     ax.set_ylim(-0.03, 1.02)
     ax.set_aspect("equal")
@@ -109,8 +103,7 @@ def main() -> int:
     handles = [Line2D([], [], ls="", marker=P.marker(p), color=P.colour(p), mec="white",
                       ms=5, label=P.PROJECTS[p][0]) for p in P.PROJECTS if p in pairs]
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.02, 1.0), frameon=False,
-              fontsize=6, handletextpad=0.3, labelspacing=0.45,
-              title="one point per pair\nof sibling targets", title_fontsize=5.8)
+              fontsize=6, handletextpad=0.3, labelspacing=0.45)
     out = REPO / "results" / "figures"
     for ext in ("pdf", "png"):
         fig.savefig(out / f"figure_target_overlap.{ext}", dpi=400, bbox_inches="tight",
