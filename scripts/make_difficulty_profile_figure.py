@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """Figure: which references are hard for automated methods, and that the hard ones are not bad.
 
-CATCH-ALL TARGETS ARE LEFT OUT. Targets that take at least 80% of the analyses used by their
-project's selected targets (scripts/describe_target_overlap.py) -- executive function all, social
-all, problem solving global, dementia all and decrease, VBM of substance use all drug classes,
-and cue reactivity reward -- are excluded both as
-rows and as competitors: a catch-all overlaps its own sub-targets by construction, which would
-make those sub-targets look harder to identify than they are, and would turn up as the
-"mistaken for" map. VBM of PTSD stays as a competitor: it is a single contrast that is an
-umbrella only because its project has one target. Identification is recomputed among the
-remaining references here, so values differ from figure_method_specificity (all 31).
+"ALL" TARGETS ARE LEFT OUT. Targets that pool their whole project -- executive function all,
+social all, problem solving global, dementia all, VBM of substance use all drug classes -- are
+excluded both as rows and as competitors: they overlap their own sub-targets by construction.
+Aggregate sub-targets stay in and are labelled as such: emotion regulation reappraisal (contains
+every decrease and increase analysis) and cue reactivity reward (contains every drug- and
+natural-cue study). VBM of PTSD stays as a competitor (a single contrast; an umbrella only
+because its project has one target). Identification is recomputed among the remaining 26
+references, so values differ from figure_method_specificity (all 31).
 
 PANEL A -- difficulty profile. One row per remaining reference with split-half reliability of at
 least MIN_RELIABILITY (lower ones are too noisy to call hard), hardest at the top, sorted by
@@ -17,8 +16,8 @@ identification averaged over the four methods: the share of the other 24 referen
 map correlates with less than with the correct one (0.5 is chance). Open marks are the
 individual methods, the filled dot their mean, coloured by project (scripts/project_palette.py).
 
-PANELS B AND C -- emotion regulation decrease, and the worst-identified remaining cue-reactivity
-target, both with the same method (--method, default NeuroQuery): the reference map; that
+PANELS B AND C -- emotion regulation decrease, and the worst-identified cue-reactivity target
+that is not an aggregate, both with the same method (--method, default NeuroQuery): the reference map; that
 method's map for the target; and the other reference (of the 24) that map correlates with most
 -- the reference it is mistaken for. Each glass brain shows the map's top 5% of in-mask voxels
 (positive values), so maps on different scales are comparable; r values are voxelwise
@@ -46,18 +45,11 @@ MARKERS = {"NeuroQuery": "o", "NeuroVLM": "s", "Neurosynth association": "D",
            "Neurosynth uniformity": "^"}
 SHORT = {"NeuroQuery": "NQ", "NeuroVLM": "NVLM", "Neurosynth association": "NS assoc",
          "Neurosynth uniformity": "NS unif"}
-def _catch_all() -> set:
-    """Catch-all targets from results/target_study_overlap_targets.csv (>= 80% of the project's
-    selected analyses), in projects with more than one target -- a single-target project's
-    only target is not a catch-all of anything."""
-    rows = list(csv.DictReader(open(REPO / "results" / "target_study_overlap_targets.csv")))
-    n = {}
-    for r in rows:
-        n[r["project"]] = n.get(r["project"], 0) + 1
-    return {(r["project"], r["target"]) for r in rows if r["umbrella"] == "1" and n[r["project"]] > 1}
-
-
-CATCH_ALL = _catch_all()
+# the "all" targets, which pool their whole project; the aggregate sub-targets (reappraisal,
+# cue reward) stay in and are labelled as aggregates (project_palette.AGGREGATE_LABELS)
+CATCH_ALL = {("executive_function", "all"), ("social", "all_merged"),
+             ("problem_solving", "global_calculationandvisuospatialandword_mni_final"),
+             ("dementia", "all"), ("vbm_of_substance_use", "all_drug_classes")}
 FIRST_EXEMPLAR = ("emotion_regulation_2022", "decrease")
 SECOND_EXEMPLAR_PROJECT = "cue_reactivity"      # its worst-identified remaining target
 TOP_FRACTION = 0.05
@@ -142,7 +134,7 @@ def main(argv=None) -> int:
                          "xtick.color": MUTED, "ytick.color": INK,
                          "xtick.labelsize": 7.5, "ytick.labelsize": 8.0})
     keys, ident, mean, rel, cache = profile_data()
-    cue = [k for k in keys if k[0] == SECOND_EXEMPLAR_PROJECT]
+    cue = [k for k in keys if k[0] == SECOND_EXEMPLAR_PROJECT and k not in P.AGGREGATE_LABELS]
     EXEMPLARS = (FIRST_EXEMPLAR, min(cue, key=lambda k: mean[k]))
     n = len(keys)
     ys = np.arange(n)[::-1]                                # hardest at the top

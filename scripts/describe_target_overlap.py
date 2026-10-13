@@ -14,10 +14,8 @@ For every pair of targets in a project, from the studies (PMIDs) each target dra
     analysis_jaccard   the same Jaccard on analyses, for comparison: a pair can share studies
                        but not analyses (different contrasts from the same papers)
 
-Catch-all targets (>= 80% of the analyses used by the project's selected targets: executive
-function all, social all, problem solving global, dementia all and decrease, substance use all
-drug classes, cue reactivity reward) contain their siblings, so pairs involving one are flagged
-(umbrella_pair = 1) and kept out of the project summary. Per target, `shared_share` is the fraction of its studies that also feed at least one
+The "all" targets and the two supersets of siblings (see EXCLUDED) contain other targets, so pairs
+involving one are flagged (umbrella_pair = 1) and kept out of the project summary. Per target, `shared_share` is the fraction of its studies that also feed at least one
 non-umbrella sibling. Per project, `multi_target_share` is the fraction of the project's studies
 (over non-umbrella targets) that feed more than one target.
 
@@ -35,10 +33,16 @@ import statistics as st
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-# A catch-all target takes at least this share of the analyses used by the project's selected
-# targets: it contains (nearly) all of its siblings, so pairs with it measure nesting, not how
-# the experts split a literature.
-CATCH_ALL_FRACTION = 0.8
+# Excluded from the pairwise comparison: the "all" targets, which pool their project, and the two
+# supersets of siblings -- emotion regulation reappraisal (contains every decrease and increase
+# analysis) and cue reactivity reward (contains every drug- and natural-cue study). Pairs with
+# them measure nesting, not how the experts split a literature.
+EXCLUDED = {("executive_function", "all"), ("social", "all_merged"),
+            ("problem_solving", "global_calculationandvisuospatialandword_mni_final"),
+            ("dementia", "all"), ("vbm_of_substance_use", "all_drug_classes"),
+            ("vbm_of_ptsd", "nonptsdgtptsd_merged"),
+            ("emotion_regulation_2022", "reappraisal"),
+            ("cue_reactivity", "1_reward_neutral_2020_wbonly")}
 
 
 def load_project(project: str):
@@ -85,8 +89,7 @@ def main() -> int:
         col = {t: lower[t.lower()] for t in targets}
         an = {t: analyses[col[t]] for t in targets}
         stu = {t: {study_of[a] for a in an[t]} for t in targets}
-        pool = set().union(*an.values())
-        umb = {t: len(an[t]) / len(pool) >= CATCH_ALL_FRACTION for t in targets}
+        umb = {t: (project, t) in EXCLUDED for t in targets}
         core = [t for t in targets if not umb[t]]
 
         for a, b in itertools.combinations(targets, 2):

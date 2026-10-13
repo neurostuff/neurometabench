@@ -36,8 +36,17 @@ def marker(project: str) -> str:
     return PROJECTS[project][3]
 
 
+# Targets that aggregate sibling targets, named so in every figure: reappraisal contains all of
+# the decrease and increase analyses (152 of its 154), cue reward contains every drug- and
+# natural-cue study.
+AGGREGATE_LABELS = {("emotion_regulation_2022", "reappraisal"): "reappraisal (dec + inc)",
+                    ("cue_reactivity", "1_reward_neutral_2020_wbonly"): "reward (all)"}
+
+
 def target_label(project: str, target: str) -> str:
     """Short, human-readable target name without the project prefix."""
+    if (project, target) in AGGREGATE_LABELS:
+        return AGGREGATE_LABELS[(project, target)]
     t = target
     for suf in ("_2020_wbonly", "_mni_final", "_merged", "_july2019"):
         t = t.replace(suf, "")
