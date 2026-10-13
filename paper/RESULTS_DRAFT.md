@@ -6,28 +6,30 @@ Author's structure; gaps filled from the repository's results. Numbers are from
 ## Composition of the analysis-level collection
 
 The initial nine projects with analysis-level records represent a diverse range of topics and
-modalities in neuroimaging meta-analysis (Table 3). Together they comprise 35 meta-analytic targets, 1,016 study
-records (1,002 distinct publications; 14 appear in more than one project), 2,165 individually
-reported analyses and 22,582 coordinates.
+modalities in neuroimaging meta-analysis (Table 3). Together they comprise 35 meta-analytic targets, 1,047 study
+records (1,033 distinct publications; 14 appear in more than one project), 2,219 individually
+reported analyses and 22,991 coordinates.
 
 Projects differed in the number of meta-analytic targets they reported, from a single primary
 target (VBM of PTSD) to six (VBM of substance use). Individual articles frequently contribute more than
 one result to a synthesis. Across the collection, 49% of studies contribute more than one
-annotated analysis (mean 2.13 analyses per study; range 1–13). The mean varies across projects,
+annotated analysis (mean 2.12 analyses per study; range 1–13). The mean varies across projects,
 from 1.07 in dementia to 2.76 in emotion regulation and 3.60 in social cognition. These
 differences describe the recovered expert records and reflect both the literature and the
 original reviewers' selection practices. For example, the social cognition meta-analysis
 explicitly allowed an analysis to qualify for more than one social target.
 
-**Table 3. Counts cover the analyses contributing to the 35 benchmark targets. Studies are summed
-across projects; 14 publications appear in two projects, giving 1,002 distinct publications.
-Analyses per study is analyses divided by studies. Dementia combines functional and structural
-targets, and its source pooled coordinates across contributing studies. VBM, voxel-based
-morphometry; PTSD, post-traumatic stress disorder.**
+**Table 3. Counts cover all analyses recorded for each project. In cue reactivity, 54 analyses
+from 42 studies report only region-of-interest coordinates and contribute to none of its three
+targets; all other analyses contribute to at least one target. Studies are summed across
+projects; 14 publications appear in two projects, giving 1,033 distinct publications. Analyses
+per study is analyses divided by studies. Dementia combines functional and structural targets,
+and its source pooled coordinates across contributing studies. VBM, voxel-based morphometry;
+PTSD, post-traumatic stress disorder.**
 
 | Project | Modality | Studies | Analyses | Coordinates | Targets | Analyses per study |
 |---|---|---|---|---|---|---|
-| Cue reactivity | fMRI | 160 | 221 | 2,861 | 3 | 1.38 |
+| Cue reactivity | fMRI | 191 | 275 | 3,270 | 3 | 1.44 |
 | Decision making | fMRI | 90 | 144 | 1,223 | 3 | 1.60 |
 | Dementia | fMRI and structural MRI | 29 | 31 | 1,410 | 4 | 1.07 |
 | Emotion regulation | fMRI | 90 | 248 | 2,829 | 4 | 2.76 |
@@ -36,7 +38,7 @@ morphometry; PTSD, post-traumatic stress disorder.**
 | Social cognition | fMRI | 238 | 856 | 7,185 | 5 | 3.60 |
 | VBM of PTSD | Structural MRI (VBM) | 22 | 25 | 159 | 1 | 1.14 |
 | VBM of substance use | Structural MRI (VBM) | 80 | 87 | 673 | 6 | 1.09 |
-| **Total** | | **1,016** | **2,165** | **22,582** | **35** | **2.13** |
+| **Total** | | **1,047** | **2,219** | **22,991** | **35** | **2.12** |
 
 *Table 3. Counts are from the v1 inventory (24 September 2026). Studies are summed across
 projects; 14 publications appear in two projects, giving 1,033 distinct publications. Analyses

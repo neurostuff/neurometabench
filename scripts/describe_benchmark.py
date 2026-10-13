@@ -29,14 +29,15 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 
 
-# The benchmark's targets (data/selected_targets.csv). The cue-reactivity source also recorded
-# versions of its three contrasts that add region-of-interest analyses; those are not benchmark
-# targets, and analyses that belong only to them are not counted.
+# The benchmark's targets (data/selected_targets.csv). Composition counts cover every recorded
+# analysis by default; 54 cue-reactivity analyses (from 42 studies) report only region-of-interest
+# coordinates and contribute to none of the 35 targets. --benchmark-targets-only counts just the analyses that
+# contribute to at least one target.
 SELECTED = {(r["project"], r["target"].lower())
             for r in csv.DictReader(open(REPO / "data" / "selected_targets.csv"))}
 
 
-def load_layer_c() -> list[dict]:
+def load_layer_c(benchmark_only: bool = False) -> list[dict]:
     rows = []
     for ss_path in sorted(REPO.glob("data/nimads/*/merged/nimads_studyset.json")):
         project = ss_path.parent.parent.name
@@ -55,7 +56,7 @@ def load_layer_c() -> list[dict]:
         for study in ss.get("studies", []):
             pmid = str(study.get("pmid") or study.get("id"))
             for an in study.get("analyses", []) or []:
-                if an.get("id") not in keep:
+                if benchmark_only and an.get("id") not in keep:
                     continue
                 n_an += 1
                 per_study[pmid] += 1
@@ -91,9 +92,11 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--output", type=Path,
                     default=REPO / "results" / "benchmark_descriptives.csv")
+    ap.add_argument("--benchmark-targets-only", action="store_true",
+                    help="count only analyses that contribute to at least one benchmark target")
     args = ap.parse_args(argv)
 
-    rows = load_layer_c()
+    rows = load_layer_c(args.benchmark_targets_only)
     if not rows:
         print("no NiMADS studysets found", file=sys.stderr)
         return 1
