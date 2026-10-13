@@ -33,11 +33,11 @@ NEAR_ZERO = 0.05
 # notable pairs: (project, target_a, target_b) -> (label, label xy in data units, ha)
 NOTABLE = {
     ("emotion_regulation_2022", "decrease", "maintain"):
-        ("decrease vs maintain", (0.75, 0.11), "center"),
+        ("decrease vs maintain", (0.555, 0.105), "center"),
     ("emotion_regulation_2022", "increase", "maintain"):
-        ("increase vs maintain,\nincrease vs decrease", (0.33, 0.065), "left"),
+        ("increase vs maintain,\nincrease vs decrease", (0.235, 0.045), "left"),
     ("cue_reactivity", "2_drug_neutral_2020_wbonly", "3_natural_neutral_2020_wbonly"):
-        ("drug vs natural", (0.005, 0.27), "left"),
+        ("drug vs natural", (0.0, 0.185), "left"),
     ("social", "self_merged", "others_merged"):
         ("self vs others", (0.28, 0.15), "left"),
 }
@@ -64,7 +64,7 @@ def main() -> int:
 
     fig, ax = plt.subplots(figsize=(4.4, 4.0))
     ax.plot([0, 1], [0, 1], color=RULE, lw=0.8, ls="--", zorder=1)
-    ax.text(0.90, 0.94, "shared equally", rotation=45, rotation_mode="anchor", ha="center",
+    ax.text(0.40, 0.425, "shared equally", rotation=45, rotation_mode="anchor", ha="center",
             va="bottom", fontsize=5.8, color=MUTED)
     origin = []
     for p in P.PROJECTS:
@@ -83,8 +83,9 @@ def main() -> int:
                     bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.85),
                     arrowprops=dict(arrowstyle="-", color=P.colour(key[0]), lw=0.5,
                                     shrinkA=1, shrinkB=3) if lead else None)
-    ax.set_xlim(-0.03, 1.02)
-    ax.set_ylim(-0.03, 1.02)
+    # zoomed to the data (max 0.61 studies, 0.57 analyses); equal axes keep the diagonal at 45 deg
+    ax.set_xlim(-0.02, 0.65)
+    ax.set_ylim(-0.02, 0.65)
     ax.set_aspect("equal")
     ax.set_xlabel("Studies shared by the two targets (Jaccard)")
     ax.set_ylabel("Analyses shared by the two targets (Jaccard)")
