@@ -69,11 +69,11 @@ and 0.44).
 
 Across projects, the reference maps covered a wide range of brain responses (Figure 2). Maps from
 the same project were more similar to each other than to maps from other projects (mean
-voxelwise correlation 0.60 within projects, 0.21 between), so the benchmark spans distinct
+voxelwise correlation 0.50 within projects, 0.20 between), so the benchmark spans distinct
 regions of map space rather than variants of a single generic map. Executive function, problem
-solving and decision making occupied neighbouring regions; the dementia and structural (VBM)
-references lay apart from the task-based maps; and the emotion regulation maintain target sat
-closer to cue reactivity than to its own siblings.
+solving and perceptual decision making occupied neighbouring regions; the dementia references
+lay together on one side; and the emotion regulation maintain target sat beside the
+cue-reactivity maps, far from its own siblings.
 
 ## Automated maps show limited correspondence with expert references
 
@@ -139,13 +139,17 @@ decrease vs maintain share most of their studies but no analyses — while cue r
 natural share almost no studies, and social self vs others is the most overlapping social pair.
 Pairs: n = 35.
 
-**Figure 2. Reference maps in brain-map space.** Each point is one of the 31 evaluable reference
+**Figure 2. Reference maps in brain-map space.** Each point is one of 26 evaluable reference
 maps, coloured by project and placed by metric multidimensional scaling of the correlation
 distance (1 − r) between unthresholded maps within the brain mask. Distances between points
-approximate distances between maps; axes have no units. Multidimensional scaling was preferred
-to t-SNE because it preserves the global arrangement of the 31 maps (Shepard correlation 0.84
-versus 0.67–0.77 for t-SNE across perplexities 5–12) while keeping local neighbourhoods
-comparably well. Maps correlate 0.60 on average within a project and 0.21 between projects.
+approximate distances between maps; axes have no units. As in Figure 4, targets containing
+≥ 95% of their project's analyses are omitted; the two aggregates of sibling targets (emotion
+regulation reappraisal, containing every decrease and increase analysis, and cue reactivity
+reward, containing every drug- and natural-cue analysis) are shown as diamonds. Multidimensional
+scaling was preferred to t-SNE because it preserves the global arrangement of the maps (Shepard
+correlation 0.83 versus 0.48–0.75 for t-SNE across perplexities 5–12) while keeping local
+neighbourhoods comparably well. Maps correlate 0.50 on average within a project and 0.20
+between projects.
 
 **Figure 3. Performance of automated methods against expert references.** Means over the 31
 evaluable targets (30 for panel c, which requires a sibling) for Neurosynth association,
