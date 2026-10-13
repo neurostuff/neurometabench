@@ -12,7 +12,7 @@ only distances carry meaning.
 WHY MDS, NOT t-SNE. With 31 maps the global layout -- which topics sit near which -- is the point
 of the figure, and t-SNE does not preserve it. Shepard rho between map distance and plotted
 distance is 0.83 for MDS against 0.48-0.75 for t-SNE (perplexity 5-12); local neighbourhoods
-are kept about equally (trustworthiness at k = 5: 0.90 MDS, 0.93-0.95 t-SNE).
+are kept about equally (trustworthiness at k = 5: 0.88 MDS, 0.87-0.95 t-SNE).
 
 What it shows: maps cluster by project (mean r = 0.50 within a project, 0.20 between), so the
 benchmark spans distinct regions of brain space rather than variants of one generic map, and
