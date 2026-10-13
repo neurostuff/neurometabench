@@ -36,23 +36,55 @@ def marker(project: str) -> str:
     return PROJECTS[project][3]
 
 
-# Targets that aggregate sibling targets, named so in every figure: reappraisal contains all of
-# the decrease and increase analyses (152 of its 154), cue reward contains every drug- and
-# natural-cue study.
-AGGREGATE_LABELS = {("emotion_regulation_2022", "reappraisal"): "reappraisal (dec + inc)",
-                    ("cue_reactivity", "1_reward_neutral_2020_wbonly"): "reward (all)"}
+# Display names for every annotated target, used by every figure. Aggregates of sibling targets
+# are named as such: reappraisal contains all of the decrease and increase analyses (152 of its
+# 154); the reward-cue target contains every drug- and natural-cue study.
+NICE_NAMES = {
+    ("cue_reactivity", "1_reward_neutral_2020_wbonly"): "reward cues (all)",
+    ("cue_reactivity", "2_drug_neutral_2020_wbonly"): "drug cues",
+    ("cue_reactivity", "3_natural_neutral_2020_wbonly"): "natural reward cues",
+    ("cue_reactivity", "1_reward_neutral_2020"): "reward cues (all), incl. ROI",
+    ("cue_reactivity", "2_drug_neutral_2020"): "drug cues, incl. ROI",
+    ("cue_reactivity", "3_natural_neutral_2020"): "natural reward cues, incl. ROI",
+    ("decision_making", "adm_july2019"): "ambiguous decisions",
+    ("decision_making", "rdm_july2019"): "risky decisions",
+    ("decision_making", "perceptual_dm_july2019"): "perceptual decisions",
+    ("dementia", "all"): "all findings",
+    ("dementia", "decrease"): "decreases",
+    ("dementia", "functional"): "functional",
+    ("dementia", "structural"): "structural",
+    ("emotion_regulation_2022", "decrease"): "decrease",
+    ("emotion_regulation_2022", "increase"): "increase",
+    ("emotion_regulation_2022", "maintain"): "maintain",
+    ("emotion_regulation_2022", "reappraisal"): "reappraisal (dec + inc)",
+    ("executive_function", "all"): "all tasks",
+    ("executive_function", "working_memory"): "working memory",
+    ("executive_function", "inhibition"): "inhibition",
+    ("executive_function", "flexibility"): "flexibility",
+    ("problem_solving", "global_calculationandvisuospatialandword_mni_final"): "all tasks",
+    ("problem_solving", "calculation_mni_final"): "calculation",
+    ("problem_solving", "wordproblems_mni_final"): "word problems",
+    ("problem_solving", "visuospatialreasoning_mni_final"): "visuospatial reasoning",
+    ("problem_solving", "demand_mni_final"): "high > low demand",
+    ("social", "all_merged"): "all domains",
+    ("social", "self_merged"): "self",
+    ("social", "others_merged"): "others",
+    ("social", "affiliation_merged"): "affiliation",
+    ("social", "soccomm_merged"): "social communication",
+    ("vbm_of_ptsd", "nonptsdgtptsd_merged"): "non-PTSD > PTSD",
+    ("vbm_of_substance_use", "all_drug_classes"): "all drug classes",
+    ("vbm_of_substance_use", "alcohol"): "alcohol",
+    ("vbm_of_substance_use", "cannabis"): "cannabis",
+    ("vbm_of_substance_use", "nicotine"): "nicotine",
+    ("vbm_of_substance_use", "opioids"): "opioids",
+    ("vbm_of_substance_use", "stimulants"): "stimulants",
+}
+AGGREGATE_LABELS = {k: NICE_NAMES[k] for k in (("emotion_regulation_2022", "reappraisal"),
+                                                ("cue_reactivity", "1_reward_neutral_2020_wbonly"))}
 
 
 def target_label(project: str, target: str) -> str:
-    """Short, human-readable target name without the project prefix."""
-    if (project, target) in AGGREGATE_LABELS:
-        return AGGREGATE_LABELS[(project, target)]
-    t = target
-    for suf in ("_2020_wbonly", "_mni_final", "_merged", "_july2019"):
-        t = t.replace(suf, "")
-    if t.startswith("global_"):
-        t = "global"
-    t = t.replace("nonptsdgtptsd", "non-PTSD > PTSD").replace("_dm", " DM")
-    t = t.replace("1_reward_neutral", "reward").replace("2_drug_neutral", "drug") \
-         .replace("3_natural_neutral", "natural")
-    return t.replace("_", " ")
+    """Display name for a target, without the project prefix."""
+    if (project, target) in NICE_NAMES:
+        return NICE_NAMES[(project, target)]
+    return target.replace("_", " ")

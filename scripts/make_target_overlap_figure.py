@@ -37,7 +37,7 @@ NOTABLE = {
     ("emotion_regulation_2022", "increase", "maintain"):
         ("increase vs maintain,\nincrease vs decrease", (0.235, 0.045), "left"),
     ("cue_reactivity", "2_drug_neutral_2020_wbonly", "3_natural_neutral_2020_wbonly"):
-        ("drug vs natural", (0.0, 0.185), "left"),
+        ("drug cues vs\nnatural reward cues", (0.0, 0.28), "left"),
     ("social", "self_merged", "others_merged"):
         ("self vs others", (0.28, 0.15), "left"),
 }
