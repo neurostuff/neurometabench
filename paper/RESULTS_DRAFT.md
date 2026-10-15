@@ -139,7 +139,8 @@ VBM of PTSD has a single target. Every pair from executive function, decision ma
 substance use, and the remaining cue reactivity pair, lies at or near the origin. Labels name
 notable pairs by their two targets: all three emotion regulation pairs lie on the x-axis —
 decrease vs maintain share most of their studies but no analyses — while cue reactivity drug vs
-natural share almost no studies, and social self vs others is the most overlapping social pair.
+natural share almost no studies, social self vs others is the most overlapping social pair, and
+the dementia pairs lie on the diagonal, sharing studies and analyses alike.
 Pairs: n = 35.
 
 **Figure 2. Reference maps in brain-map space.** Each point is one of 26 evaluable reference

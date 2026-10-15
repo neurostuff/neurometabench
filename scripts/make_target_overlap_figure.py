@@ -41,10 +41,22 @@ NOTABLE = {
     ("social", "self_merged", "others_merged"):
         ("self vs others", (0.28, 0.15), "left"),
 }
+# dementia pairs, labelled by default (--no-dementia-labels to omit)
+DEMENTIA = {
+    ("dementia", "decrease", "functional"):
+        ("decreases vs functional,\ndecreases vs structural", (0.515, 0.60), "right"),
+    ("dementia", "functional", "structural"):
+        ("functional vs structural", (0.30, 0.235), "left"),
+}
 LEADER_MIN = 0.03   # draw a leader line when the label sits this far from its point
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-dementia-labels", action="store_true")
+    ap.add_argument("--output-dir", type=Path, default=REPO / "results" / "figures")
+    args = ap.parse_args(argv)
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -75,7 +87,8 @@ def main() -> int:
                    edgecolors="white", linewidths=0.6, zorder=3, alpha=0.95)
         if (xy.max(axis=1) < NEAR_ZERO).all():
             origin.append(p)
-    for key, (text, (lx, ly), ha) in NOTABLE.items():
+    labels = {**NOTABLE, **({} if args.no_dementia_labels else DEMENTIA)}
+    for key, (text, (lx, ly), ha) in labels.items():
         px, py = where[key]
         lead = np.hypot(lx - px, ly - py) > LEADER_MIN + 0.03
         ax.annotate(text, (px, py), xytext=(lx, ly), textcoords="data", ha=ha, va="center",
@@ -99,11 +112,11 @@ def main() -> int:
                       ms=5, label=P.PROJECTS[p][0]) for p in P.PROJECTS if p in pairs]
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.02, 1.0), frameon=False,
               fontsize=6, handletextpad=0.3, labelspacing=0.45)
-    out = REPO / "results" / "figures"
+    out = args.output_dir
     for ext in ("pdf", "png"):
         fig.savefig(out / f"figure_target_overlap.{ext}", dpi=400, bbox_inches="tight",
                     facecolor="white")
-    print(f"  wrote results/figures/figure_target_overlap.{{pdf,png}} (at origin: {origin})")
+    print(f"  wrote {out}/figure_target_overlap.{{pdf,png}} (at origin: {origin})")
     return 0
 
 
