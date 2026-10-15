@@ -16,6 +16,7 @@ FIGURES = {
     2: "figure_target_map_embedding",    # MDS of the reference maps
     3: "figure_method_specificity",      # raw r2, identification, sibling discrimination
     4: "figure_difficulty_profile",      # difficulty profile + exemplars (NeuroQuery)
+    "S1": "figure_reliability_distribution",  # split-half reliability of every reference
 }
 
 
