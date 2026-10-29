@@ -21,7 +21,7 @@ For studies sourced from Dr. Laird’s lab, we additionally provide the original
 The MKDA reference maps are built into `analysis/<project>/<target>/` (not tracked) with
 `pixi run -e nimare021 python scripts/run_meta_analyses.py`. `scripts/` also holds the curation
 tools that produce `data/`. The data paper's analyses, figures and manuscript drafts live in the
-companion repo [nmb-paper](../nmb-paper). It expects this checkout beside it as
+companion repo [nmb-paper](https://github.com/adelavega/nmb-paper). It expects this checkout beside it as
 `../neurometabench`, or at the path in `NMB_ROOT`.
 
 ---
