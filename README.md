@@ -18,6 +18,12 @@ For each study, the dataset includes:
 For studies sourced from Dr. Laird’s lab, we additionally provide the original analyses and corresponding coordinate data, enabling direct replication of published results.
 *(TODO: Convert these analyses to NiMADS format for replication within NiMARE.)*
 
+The MKDA reference maps are built into `analysis/<project>/<target>/` (not tracked) with
+`pixi run -e nimare021 python scripts/run_meta_analyses.py`. `scripts/` also holds the curation
+tools that produce `data/`. The data paper's analyses, figures and manuscript drafts live in the
+companion repo [nmb-paper](../nmb-paper). It expects this checkout beside it as
+`../neurometabench`, or at the path in `NMB_ROOT`.
+
 ---
 
 ## Repository structure
