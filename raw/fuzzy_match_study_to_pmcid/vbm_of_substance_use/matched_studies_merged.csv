@@ -4,7 +4,6 @@ nimads_study_id,nimads_name,match_status,matched_pmid,matched_author,matched_yea
 "(8) Kuhn, 2010","(8) Kuhn, 2010",fuzzy_match,20875635,Kühn,2010,Reduced thickness of medial orbitofrontal cortex in smokers.,0.95,1
 "(9) Kuhn, 2012","(9) Kuhn, 2012",fuzzy_match,21909705,Kühn,2012,Brain grey matter deficits in smokers: focus on the cerebellum.,0.95,1
 "(16) Shen, 2017","(16) Shen, 2017",fuzzy_match,29065207,Shen,2018,Cerebellar Gray Matter Reductions Associate With Decreased Functional Connectivity in Nicotine-Dependent Individuals.,0.95,1
-"(19) Liao, 2011","(19) Liao, 2011",fuzzy_match,20731627,Liao,2012,Differences between smokers and non-smokers in regional gray matter volumes: a voxel-based morphometry study.,0.95,1
 "(1) Asensio, 2015","(1) Asensio, 2015",fuzzy_match,25988724,Asensio,2016,Magnetic resonance imaging structural alterations in brain of alcohol abusers and its association with impulsivity.,0.95,1
 "(6) Galliant, 2006","(6) Galliant, 2006",fuzzy_match,17004938,Gallinat,2006,Smoking and structural brain deficits: a volumetric MR investigation.,0.875,1
 "(12) Stoeckel, 2015","(12) Stoeckel, 2015",fuzzy_match,25990865,Stoeckel,2016,Lower gray matter density and functional connectivity in the anterior insula in smokers compared with never smokers.,0.95,1

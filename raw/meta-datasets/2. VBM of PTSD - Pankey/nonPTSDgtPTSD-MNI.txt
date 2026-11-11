@@ -45,7 +45,7 @@
 
 //Chen et al., 2012; HCs > PTSD		
 // Subjects=10		
--6	26	20
+-6	26	20Z
 
 //Eckart et al., 2011; HCs > PTSD		
 // Subjects=13		
