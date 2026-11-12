@@ -32,7 +32,7 @@ Notes:
 - Hsu et al. 2005's gamble > certain contrast is in both the risky and the ambiguous file. The
   ambiguous file had one peak as -18, -21, 51; its supplement (Table S9) says -18, -12, 51, and
   the ambiguous file is corrected.
-- 13 contrasts from 12 papers are left out, so the risky set stays short of the paper's: 11 of the
+- 13 contrasts from 13 papers are left out, so the risky set stays short of the paper's: 11 of the
   146 included studies have no coordinates.
 
 `review.html` and `supplements/` (ignored by git) hold the review page and the papers' files:
