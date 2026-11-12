@@ -119,6 +119,15 @@
     {
       "note": {
         "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "12948701_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
         "perceptual_dm_july2019": true,
         "rdm_july2019": false
       },
@@ -146,10 +155,37 @@
     {
       "note": {
         "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "15327927_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "15327927_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
         "perceptual_dm_july2019": true,
         "rdm_july2019": false
       },
       "analysis": "15483614_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "15588617_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -159,6 +195,15 @@
         "rdm_july2019": false
       },
       "analysis": "15784440_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "15795134_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -201,9 +246,18 @@
       "note": {
         "adm_july2019": true,
         "perceptual_dm_july2019": false,
-        "rdm_july2019": false
+        "rdm_july2019": true
       },
       "analysis": "16339445_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "16339445_3",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -257,7 +311,43 @@
         "perceptual_dm_july2019": false,
         "rdm_july2019": true
       },
+      "analysis": "17274020_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
       "analysis": "17475792_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "17475792_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "17475792_3",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "17475792_4",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -308,6 +398,33 @@
     {
       "note": {
         "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "18295984_4",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "18295984_5",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "18295984_6",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
         "perceptual_dm_july2019": true,
         "rdm_july2019": false
       },
@@ -326,6 +443,15 @@
     {
       "note": {
         "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "18582578_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
         "perceptual_dm_july2019": true,
         "rdm_july2019": false
       },
@@ -338,7 +464,52 @@
         "perceptual_dm_july2019": false,
         "rdm_july2019": true
       },
+      "analysis": "18710652_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
       "analysis": "18787233_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "18787233_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "18804540_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "18804540_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "18842669_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -416,10 +587,28 @@
     {
       "note": {
         "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "19576868_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
         "perceptual_dm_july2019": true,
         "rdm_july2019": false
       },
       "analysis": "19587274_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "19812332_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -515,6 +704,24 @@
     {
       "note": {
         "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "20877644_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "20877644_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
         "perceptual_dm_july2019": true,
         "rdm_july2019": false
       },
@@ -546,6 +753,24 @@
         "rdm_july2019": false
       },
       "analysis": "21325535_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "21334351_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "21354189_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -617,6 +842,15 @@
         "perceptual_dm_july2019": false,
         "rdm_july2019": true
       },
+      "analysis": "21766170_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
       "analysis": "21864197_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
@@ -644,6 +878,15 @@
         "perceptual_dm_july2019": false,
         "rdm_july2019": true
       },
+      "analysis": "21995446_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
       "analysis": "22194728_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
@@ -654,6 +897,15 @@
         "rdm_july2019": false
       },
       "analysis": "22250647_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "22250647_2",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -681,6 +933,24 @@
         "rdm_july2019": true
       },
       "analysis": "22339607_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "22339607_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "22707378_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -802,6 +1072,15 @@
     },
     {
       "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23345243_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
         "adm_july2019": true,
         "perceptual_dm_july2019": false,
         "rdm_july2019": false
@@ -847,6 +1126,15 @@
     },
     {
       "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23392532_3",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
         "adm_july2019": true,
         "perceptual_dm_july2019": false,
         "rdm_july2019": false
@@ -866,6 +1154,87 @@
     {
       "note": {
         "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23644912_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23644912_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23684860_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23707590_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23723089_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23723089_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23723089_3",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23773952_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "23966584_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
         "perceptual_dm_july2019": true,
         "rdm_july2019": false
       },
@@ -879,6 +1248,24 @@
         "rdm_july2019": false
       },
       "analysis": "23982589_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24137106_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24137106_2",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -937,6 +1324,33 @@
     },
     {
       "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24367286_4",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24367286_5",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24367286_6",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
         "adm_july2019": true,
         "perceptual_dm_july2019": false,
         "rdm_july2019": false
@@ -946,11 +1360,92 @@
     },
     {
       "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24754451_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24857827_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24867804_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24867804_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24867804_3",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "24867804_4",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
         "adm_july2019": true,
         "perceptual_dm_july2019": false,
         "rdm_july2019": false
       },
       "analysis": "25055179_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25067816_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25067816_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25100220_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -1013,6 +1508,69 @@
         "perceptual_dm_july2019": false,
         "rdm_july2019": true
       },
+      "analysis": "25206656_4",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25206656_5",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25277841_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25277841_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25277841_3",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25277841_4",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25281799_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
       "analysis": "25498405_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
@@ -1023,6 +1581,24 @@
         "rdm_july2019": true
       },
       "analysis": "25498405_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25632132_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "25632132_2",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -1049,6 +1625,51 @@
         "perceptual_dm_july2019": false,
         "rdm_july2019": true
       },
+      "analysis": "25819606_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "26052943_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "26071624_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "26076493_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "26076493_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
       "analysis": "26176860_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
@@ -1059,6 +1680,42 @@
         "rdm_july2019": true
       },
       "analysis": "26176860_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "26238384_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "26269638_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "26269638_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "26500486_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -1104,6 +1761,33 @@
         "rdm_july2019": false
       },
       "analysis": "26640434_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "26780575_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "26879047_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "27001826_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -1163,10 +1847,46 @@
     {
       "note": {
         "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "27989774_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "27989774_2",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "28129057_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
         "perceptual_dm_july2019": true,
         "rdm_july2019": false
       },
       "analysis": "28131862_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "28131889_1",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -1194,6 +1914,24 @@
         "rdm_july2019": false
       },
       "analysis": "28250149_3",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "28429160_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": false,
+        "rdm_july2019": true
+      },
+      "analysis": "28429160_2",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -1280,10 +2018,19 @@
     {
       "note": {
         "adm_july2019": false,
-        "perceptual_dm_july2019": false,
-        "rdm_july2019": true
+        "perceptual_dm_july2019": true,
+        "rdm_july2019": false
       },
-      "analysis": "3_Bolla_2003_1",
+      "analysis": "33247212_1",
+      "annotation": "annotation_decision_making_merged_studyset"
+    },
+    {
+      "note": {
+        "adm_july2019": false,
+        "perceptual_dm_july2019": true,
+        "rdm_july2019": false
+      },
+      "analysis": "33247212_2",
       "annotation": "annotation_decision_making_merged_studyset"
     },
     {
@@ -1293,24 +2040,6 @@
         "rdm_july2019": false
       },
       "analysis": "21_Georgie_2018_1",
-      "annotation": "annotation_decision_making_merged_studyset"
-    },
-    {
-      "note": {
-        "adm_july2019": false,
-        "perceptual_dm_july2019": true,
-        "rdm_july2019": false
-      },
-      "analysis": "32_Yeon_and_Rahnev_2018_1",
-      "annotation": "annotation_decision_making_merged_studyset"
-    },
-    {
-      "note": {
-        "adm_july2019": false,
-        "perceptual_dm_july2019": true,
-        "rdm_july2019": false
-      },
-      "analysis": "32_Yeon_and_Rahnev_2018_2",
       "annotation": "annotation_decision_making_merged_studyset"
     }
   ]
