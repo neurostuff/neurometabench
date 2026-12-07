@@ -1,0 +1,5 @@
+//Reference=Talairach
+//Reiss et al., 2008
+// Subjects=10
+-16	6	-4
+40	-9	-18

@@ -1,0 +1,5 @@
+//Reference=Talairach
+//Kennedy et al., 2006
+// Subjects=12
+15	20	-12
+38	-72	12

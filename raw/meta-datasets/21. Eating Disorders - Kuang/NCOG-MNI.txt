@@ -1,0 +1,14 @@
+//Reference=MNI
+//Bell et al., 2019
+// Subjects=12
+-9	56	10
+
+//Dan et al., 2019
+// Subjects=24
+18	-82	2
+
+//Lee TM et al., 2013
+// Subjects=12
+-36	23	-2
+-21	11	40
+-45	-10	28
